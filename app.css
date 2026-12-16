@@ -382,3 +382,15 @@ html body #Attribution1 img,html body .widget.Attribution img{max-height:16px;wi
 @media(max-width:480px){html.static-page #toolspy-static-seo{padding:22px 14px 4px}}
 
 html body #Attribution1 svg,html body .widget.Attribution svg{height:16px!important;width:auto!important;max-height:16px!important}
+
+/* UX: drop anything, favorites, Cmd+K */
+.drop-any{margin-top:6px}
+.fav-star{font-size:20px;line-height:1;color:var(--accent,#65a30d);cursor:pointer;padding:2px 4px}
+.cmdk{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:8vh 14px 14px}
+.cmdk[hidden]{display:none}
+.cmdk-card{background:var(--surface,#fff);color:var(--ink,#14201a);border-radius:16px;padding:16px;width:100%;max-width:560px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.cmdk-list{margin-top:10px;display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto}
+.cmdk-item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:11px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.cmdk-item.on{border-color:var(--accent,#65a30d);background:var(--surface-muted,rgba(101,163,13,.12))}
+mark{background:#fde68a;color:#111;border-radius:3px;padding:0 1px}
+.mono-out{white-space:pre-wrap;word-break:break-word;background:var(--surface-muted,rgba(0,0,0,.05));border:1px solid var(--line,#ddd);border-radius:12px;padding:12px;min-height:90px;font-size:13px}

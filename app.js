@@ -610,6 +610,87 @@ var TOOLS=[
   desc:"Draw or type your signature, drag it to the right spot on the page, and download the signed PDF. Self-signing, no upload, no account.",
   how:["Add your PDF, or tap “Try sample PDF” to test.","Draw your signature in the box, or type your name to create one.","Pick the page, drag the signature on the preview to position it, and set its size.","Tap Sign & Download PDF."],
   faq:[["Is this a legal e-signature service?","No. This places your handwritten-style signature image onto the PDF, like signing a printout and scanning it. It does not create a certified digital signature or send signing requests to other people — for contracts that need that, use a dedicated e-signature provider."],["Is my signature uploaded or stored?","No. It is drawn and placed entirely on your device and is not saved between visits."],["Can I sign more than one page?","Sign one page, download, then add the signed file again to sign another page."]]}
+,
+ {id:"csv-to-json",name:"CSV to JSON Converter",cat:"Developer",icon:"json",color:"#0369a1",pop:0,isNew:1,keys:"csv to json converter spreadsheet data parse",
+  desc:"Convert CSV data to clean JSON in your browser. Handles quoted fields, commas and headers.",
+  how:["Paste CSV text or drop a .csv file.","Check the header row option.","Tap Convert, then copy or download the JSON."],
+  faq:[["Is my data uploaded?","No. Conversion runs entirely in your browser."],["Are numbers kept as numbers?","Yes — numeric and true/false values are converted automatically."]]},
+ {id:"json-to-csv",name:"JSON to CSV Converter",cat:"Developer",icon:"json",color:"#0e7490",pop:0,isNew:1,keys:"json to csv converter spreadsheet export data",
+  desc:"Turn a JSON array into a CSV spreadsheet file, with proper quoting for commas and quotes.",
+  how:["Paste a JSON array of objects.","Tap Convert.","Copy the CSV or download it as a .csv file."],
+  faq:[["What JSON shape works?","An array of objects, like [{\"name\":\"A\",\"age\":3}]. Columns come from all keys found."],["Is my data uploaded?","No. Everything runs in your browser."]]},
+ {id:"regex-tester",name:"Regex Tester",cat:"Developer",icon:"code",color:"#7c2d12",pop:0,isNew:1,keys:"regex tester regular expression test match pattern",
+  desc:"Test regular expressions live with match highlighting, groups and match count.",
+  how:["Type your pattern and flags.","Paste test text.","Matches highlight live — check the list and groups below."],
+  faq:[["Which regex flavour?","JavaScript regular expressions, the same engine browsers and Node use."],["Is my text uploaded?","No. Testing runs in your browser."]]},
+ {id:"jwt-decoder",name:"JWT Decoder",cat:"Developer",icon:"lock",color:"#831843",pop:0,isNew:1,keys:"jwt decoder decode token header payload expiry",
+  desc:"Decode a JWT header and payload locally and check its expiry. The signature is not verified.",
+  how:["Paste your JWT token.","Read the decoded header and payload.","Check the expiry status — never paste production secrets into any website, including this one."],
+  faq:[["Is the signature verified?","No. This only decodes the readable parts. Verification needs the secret or public key."],["Is my token uploaded?","No. Decoding happens in your browser, but still avoid pasting live production tokens anywhere."]]},
+ {id:"hash-generator",name:"Hash Generator",cat:"Developer",icon:"lock",color:"#365314",pop:0,isNew:1,keys:"hash generator sha256 sha1 sha512 checksum text file",
+  desc:"Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or a file, locally.",
+  how:["Type text, or drop a file to hash it.","Hashes update automatically.","Tap any hash to copy it."],
+  faq:[["What is SHA-256 used for?","File checksums, integrity checks and fingerprints. It is one-way — the original cannot be recovered from the hash."],["Is my file uploaded?","No. Hashing uses your browser's built-in crypto on your device."]]},
+ {id:"zip-creator",name:"ZIP Creator",cat:"Utility",icon:"layers",color:"#854d0e",pop:0,isNew:1,keys:"zip creator create zip archive compress files bundle",
+  desc:"Bundle multiple files into one ZIP archive in your browser. No upload, no size cap from us.",
+  how:["Add the files you want to bundle.","Remove any you added by mistake.","Tap Create ZIP and download."],
+  faq:[["Are files compressed smaller?","Files are stored as-is inside the ZIP (store method), so already-compressed files like photos stay the same size. The win is one tidy file."],["Is there a file limit?","Only your device memory. Very large bundles may be slow on phones."]]},
+ {id:"zip-extractor",name:"ZIP Extractor",cat:"Utility",icon:"layers",color:"#713f12",pop:0,isNew:1,keys:"zip extractor unzip extract archive open zip online",
+  desc:"Open a ZIP file in your browser, see every file inside, and download the ones you need.",
+  how:["Drop or choose a .zip file.","See the full file list with sizes.","Download single files, or all of them."],
+  faq:[["Which ZIPs work?","Standard ZIPs with stored or deflated files. Password-protected and exotic-method ZIPs are reported honestly."],["Is my ZIP uploaded?","No. It is opened inside your browser."]]},
+ {id:"batch-image",name:"Batch Image Resize & Convert",cat:"Image",icon:"collage",color:"#9d174d",pop:0,isNew:1,keys:"batch image resize convert multiple images bulk webp jpg png",
+  desc:"Resize and convert many images at once, then download them together as one ZIP.",
+  how:["Add multiple images.","Set max width, format and quality.","Tap Process, then download the ZIP."],
+  faq:[["How many images at once?","As many as your device can handle — 50 typical photos is comfortable on most phones."],["Are originals changed?","No. You download new copies; originals stay untouched."]]},
+ {id:"exif-remover",name:"EXIF Remover",cat:"Image",icon:"spy",color:"#134e4a",pop:0,isNew:1,keys:"exif remover remove metadata location gps photo privacy strip",
+  desc:"Strip EXIF metadata — location, device, date — from a photo before sharing it.",
+  how:["Add your photo.","See what metadata Spy Mode-style scanning finds.","Download the clean copy with metadata removed."],
+  faq:[["Does the picture change?","It is re-encoded cleanly; visually it stays the same. JPG quality is kept high."],["What is removed?","EXIF, GPS, comments and embedded text blocks — the clean copy is rebuilt from pixels only."]]},
+ {id:"gradient-generator",name:"Gradient Generator",cat:"Developer",icon:"palette",color:"#6d28d9",pop:0,isNew:1,keys:"gradient generator css linear radial color background",
+  desc:"Create CSS gradients with live preview. Copy the CSS or download a PNG.",
+  how:["Pick two or three colours.","Choose linear or radial and set the angle.","Copy the CSS code or download a PNG."],
+  faq:[["Can I use it in my website?","Yes — copy the CSS background line into your stylesheet."],["Is it free for commercial use?","Yes, gradients you create are yours."]]},
+ {id:"timestamp-converter",name:"Timestamp Converter",cat:"Developer",icon:"stopwatch",color:"#1e40af",pop:0,isNew:1,keys:"timestamp converter unix epoch time date convert",
+  desc:"Convert Unix timestamps to readable dates and back, in seconds or milliseconds.",
+  how:["Paste a timestamp, or pick a date and time.","See both directions update live.","Copy the value you need."],
+  faq:[["Seconds or milliseconds?","Both are detected automatically by length."],["Which timezone?","Your device timezone, with UTC shown too."]]},
+ {id:"cron-helper",name:"Cron Expression Helper",cat:"Developer",icon:"stopwatch",color:"#155e75",pop:0,isNew:1,keys:"cron expression helper schedule crontab explain next run",
+  desc:"Understand any cron expression in plain words and see its next run times.",
+  how:["Type a 5-field cron expression.","Read the plain-English explanation.","Check the next five run times."],
+  faq:[["Which format?","Standard 5-field cron: minute hour day-of-month month day-of-week."],["Are times local?","Yes, next runs are shown in your device timezone."]]},
+ {id:"sql-formatter",name:"SQL Formatter",cat:"Developer",icon:"code",color:"#7f1d1d",pop:0,isNew:1,keys:"sql formatter beautify query format uppercase keywords",
+  desc:"Format messy SQL queries with keyword highlighting structure and clean indentation.",
+  how:["Paste your SQL query.","Tap Format.","Copy the cleaned query."],
+  faq:[["Does it run my SQL?","No. It only reformats the text — nothing connects to a database."],["Is my query uploaded?","No. Formatting runs in your browser."]]},
+ {id:"yaml-to-json",name:"YAML to JSON Converter",cat:"Developer",icon:"json",color:"#3f6212",pop:0,isNew:1,keys:"yaml to json converter config parse yml",
+  desc:"Convert YAML config to JSON in your browser. Supports maps, lists and common scalars.",
+  how:["Paste your YAML.","Tap Convert.","Copy or download the JSON."],
+  faq:[["What YAML features work?","Nested maps, lists, strings, numbers, booleans and null. Anchors and multi-line blocks are reported if unsupported."],["Is my config uploaded?","No. Conversion is local."]]},
+ {id:"markdown-preview",name:"Markdown Preview",cat:"Developer",icon:"book",color:"#44403c",pop:0,isNew:1,keys:"markdown preview editor render md live",
+  desc:"Write Markdown and see the rendered preview live. Copy the HTML when ready.",
+  how:["Type or paste Markdown on the left.","Watch the preview update.","Copy the generated HTML if needed."],
+  faq:[["Is raw HTML allowed?","Raw HTML is escaped for safety, so only Markdown formatting renders."],["Is my text saved?","No. It stays in this tab only."]]},
+ {id:"image-to-base64",name:"Image to Base64",cat:"Developer",icon:"code",color:"#581c87",pop:0,isNew:1,keys:"image to base64 encode data uri embed html css",
+  desc:"Encode an image as a Base64 data URI for HTML, CSS or code. Copy in one tap.",
+  how:["Add your image.","Copy the data URI, HTML img tag or CSS snippet.","Paste it into your project."],
+  faq:[["When is Base64 useful?","Small icons and logos embedded directly in code, avoiding an extra file request."],["Does it make files bigger?","Base64 text is about 33% larger than the image file, so keep it for small images."]]},
+ {id:"contrast-checker",name:"Contrast Checker",cat:"Developer",icon:"color",color:"#111827",pop:0,isNew:1,keys:"contrast checker wcag accessibility color ratio text background",
+  desc:"Check text/background colour contrast against WCAG AA and AAA accessibility levels.",
+  how:["Pick text and background colours.","Read the contrast ratio.","Check AA/AAA pass or fail for normal and large text."],
+  faq:[["What ratio do I need?","WCAG AA needs 4.5:1 for normal text and 3:1 for large text. AAA needs 7:1 and 4.5:1."],["Why does it matter?","Readable contrast helps everyone, including people with low vision and anyone in bright sunlight."]]},
+ {id:"wifi-qr-generator",name:"Wi-Fi QR Generator",cat:"Utility",icon:"qr",color:"#0c4a6e",pop:0,isNew:1,keys:"wifi qr generator code share password guest network",
+  desc:"Create a QR code guests scan to join your Wi-Fi — no typing the password.",
+  how:["Enter your network name and password.","Pick the security type.","Download or print the QR code."],
+  faq:[["Is my password uploaded?","No. The QR code is generated in your browser and the password only lives inside the code image."],["Do all phones support it?","Most modern phone cameras offer to join the network when scanning."]]},
+ {id:"loan-calculator",name:"Loan Calculator",cat:"Finance",icon:"wallet",color:"#166534",pop:0,isNew:1,keys:"loan calculator monthly payment interest amortization personal loan",
+  desc:"Work out monthly loan payments, total interest and payoff date for any loan.",
+  how:["Enter loan amount, interest rate and term.","See monthly payment and total interest.","Adjust values to compare offers."],
+  faq:[["Is this exact?","It is a standard amortisation estimate. Lender fees and exact day counts can change real payments slightly."],["What rate should I enter?","The annual percentage rate (APR) from the lender, if you have it."]]},
+ {id:"og-image-maker",name:"OG Image Maker",cat:"Developer",icon:"social",color:"#9a3412",pop:0,isNew:1,keys:"og image maker open graph social share thumbnail 1200x630",
+  desc:"Design a 1200×630 social share image with title, subtitle and brand colours.",
+  how:["Type your title and subtitle.","Pick background and text colours.","Download the PNG and add it as your og:image."],
+  faq:[["What size is an OG image?","1200×630 pixels is the recommended size for link previews."],["Can I add my logo?","Use your brand name in the footer line; the design keeps text large and readable in feeds."]]}
 
 ];
 function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null}
@@ -5844,7 +5925,7 @@ BUILDERS["barcode-generator"]=function(root){
     +"114131 311141 411131 211412 211214 211232 2331112").split(" ");
   root.innerHTML='<div class="panel">'
     +'<label class="flabel" for="bcText">Text or number to encode</label>'
-    +'<input class="inp" id="bcText" type="text" value="TOOLSPY-81" maxlength="60">'
+    +'<input class="inp" id="bcText" type="text" value="TOOLSPY-101" maxlength="60">'
     +'<div class="cols" style="margin-top:14px">'
     +'<div><label class="flabel" for="bcSize">Bar width</label><select class="inp" id="bcSize">'
     +'<option value="2">Small</option><option value="3" selected>Medium</option><option value="4">Large</option></select></div>'
@@ -7989,6 +8070,618 @@ BUILDERS["sign-pdf"]=function(root){
 };
 
 
+
+/* ---------- builders: developer/data/design batch (101) ---------- */
+function ntPanel(root,html){root.innerHTML='<div class="panel">'+html+'</div>'}
+function ntStatus(root,id,msg,ok){var s=$("#"+id,root);if(s){s.className="status"+(ok===true?" ok":ok===false?" err":"");s.textContent=msg}}
+function ntCopyBtn(root,id,get){var b=$("#"+id,root);if(b)b.addEventListener("click",function(){var v=get();if(v)copyText(v);else toast("Nothing to copy yet")})}
+function parseCSV(text){
+  var rows=[],row=[],cur="",q=false,i,c;
+  text=String(text||"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  for(i=0;i<text.length;i++){c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"'&&cur==="")q=true;
+    else if(c===","){row.push(cur);cur=""}
+    else if(c==="\n"){row.push(cur);cur="";rows.push(row);row=[]}
+    else cur+=c;}
+  if(cur!==""||row.length){row.push(cur);rows.push(row)}
+  return rows.filter(function(r){return r.length>1||String(r[0]).trim()!==""});
+}
+function csvCell(v){v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csvVal(v){if(v==="")return "";if(/^-?\d+(\.\d+)?$/.test(v))return Number(v);if(v==="true")return true;if(v==="false")return false;if(v==="null")return null;return v}
+BUILDERS["csv-to-json"]=function(root){
+  ntPanel(root,'<label class="flabel" for="cjIn">CSV input</label><textarea class="inp mono" id="cjIn" style="min-height:150px">name,age,city\n"Ana, A.",28,Dhaka\nBen,34,Berlin</textarea>'
+   +'<label class="checkrow"><input type="checkbox" id="cjHead" checked> First row is header</label>'
+   +'<div class="row mt"><button class="btn primary" id="cjGo">Convert to JSON</button><label class="btn" for="cjFile">📁 Load .csv</label><input type="file" id="cjFile" accept=".csv,text/csv,text/plain" hidden></div>'
+   +'<p class="status" id="cjSt"></p><label class="flabel" for="cjOut">JSON result</label><textarea class="inp mono" id="cjOut" style="min-height:150px" readonly></textarea>'
+   +'<div class="row mt"><button class="btn dark" id="cjCopy">📋 Copy</button><button class="btn" id="cjDl">⬇ Download .json</button></div>');
+  function go(){try{var rows=parseCSV($("#cjIn",root).value);if(!rows.length)throw new Error("No CSV rows found.");
+    var out;
+    if($("#cjHead",root).checked){var head=rows[0].map(function(h,i){return String(h).trim()||("col"+(i+1))});
+      out=rows.slice(1).map(function(r){var o={};head.forEach(function(h,i){o[h]=csvVal(r[i]==null?"":r[i])});return o});}
+    else out=rows.map(function(r){return r.map(csvVal)});
+    $("#cjOut",root).value=JSON.stringify(out,null,2);
+    ntStatus(root,"cjSt","✓ Converted "+out.length+" row"+(out.length===1?"":"s"),true);
+  }catch(e){$("#cjOut",root).value="";ntStatus(root,"cjSt","✗ "+e.message,false)}}
+  $("#cjGo",root).addEventListener("click",go);go();
+  $("#cjFile",root).addEventListener("change",function(){var f=this.files[0];if(f)f.text().then(function(t){$("#cjIn",root).value=t;go()})});
+  ntCopyBtn(root,"cjCopy",function(){return $("#cjOut",root).value});
+  $("#cjDl",root).addEventListener("click",function(){if($("#cjOut",root).value)downloadBlob(new Blob([$("#cjOut",root).value],{type:"application/json"}),"data.json")});
+};
+BUILDERS["json-to-csv"]=function(root){
+  ntPanel(root,'<label class="flabel" for="jcIn">JSON input (array of objects)</label><textarea class="inp mono" id="jcIn" style="min-height:150px">[{"name":"Ana, A.","age":28},{"name":"Ben","age":34,"city":"Berlin"}]</textarea>'
+   +'<div class="row mt"><button class="btn primary" id="jcGo">Convert to CSV</button></div><p class="status" id="jcSt"></p>'
+   +'<label class="flabel" for="jcOut">CSV result</label><textarea class="inp mono" id="jcOut" style="min-height:150px" readonly></textarea>'
+   +'<div class="row mt"><button class="btn dark" id="jcCopy">📋 Copy</button><button class="btn" id="jcDl">⬇ Download .csv</button></div>');
+  function go(){try{var data=JSON.parse($("#jcIn",root).value);
+    if(!Array.isArray(data)||!data.length)throw new Error("Paste a JSON array with at least one item.");
+    var cols=[];data.forEach(function(r){if(r&&typeof r==="object"&&!Array.isArray(r))Object.keys(r).forEach(function(k){if(cols.indexOf(k)<0)cols.push(k)})});
+    if(!cols.length)throw new Error("Items must be objects, like {\"name\":\"Ana\"}.");
+    var lines=[cols.map(csvCell).join(",")];
+    data.forEach(function(r){lines.push(cols.map(function(k){var v=r?r[k]:"";return csvCell(v&&typeof v==="object"?JSON.stringify(v):v)}).join(","))});
+    $("#jcOut",root).value=lines.join("\n");
+    ntStatus(root,"jcSt","✓ Converted "+data.length+" rows · "+cols.length+" columns",true);
+  }catch(e){$("#jcOut",root).value="";ntStatus(root,"jcSt","✗ "+e.message,false)}}
+  $("#jcGo",root).addEventListener("click",go);go();
+  ntCopyBtn(root,"jcCopy",function(){return $("#jcOut",root).value});
+  $("#jcDl",root).addEventListener("click",function(){if($("#jcOut",root).value)downloadBlob(new Blob([$("#jcOut",root).value],{type:"text/csv"}),"data.csv")});
+};
+BUILDERS["regex-tester"]=function(root){
+  ntPanel(root,'<div class="cols"><div><label class="flabel" for="rxPat">Pattern</label><input class="inp mono" id="rxPat" value="\\b\\w+@\\w+\\.\\w+\\b"></div>'
+   +'<div><label class="flabel" for="rxFlags">Flags</label><input class="inp mono" id="rxFlags" value="gi" maxlength="8"></div></div>'
+   +'<label class="flabel" for="rxText" style="margin-top:14px">Test text</label><textarea class="inp" id="rxText" style="min-height:110px">Contact ana@example.com or ben@test.org for details.</textarea>'
+   +'<p class="status" id="rxSt"></p><label class="flabel">Highlighted matches</label><div class="panel" id="rxHi" style="white-space:pre-wrap;word-break:break-word"></div>'
+   +'<label class="flabel" style="margin-top:14px">Matches</label><div id="rxList"></div>');
+  function go(){var pat=$("#rxPat",root).value,flags=$("#rxFlags",root).value.replace(/[^gimsuy]/g,""),text=$("#rxText",root).value;
+    try{if(flags.indexOf("g")<0)flags+="g";var re=new RegExp(pat,flags),ms=[],m,guard=0;
+      while((m=re.exec(text))&&guard++<500){ms.push(m);if(m[0]==="")re.lastIndex++}
+      var hi="",last=0;ms.forEach(function(mm){hi+=esc(text.slice(last,mm.index))+"<mark>"+esc(mm[0])+"</mark>";last=mm.index+mm[0].length});
+      hi+=esc(text.slice(last));$("#rxHi",root).innerHTML=hi||esc(text);
+      $("#rxList",root).innerHTML=ms.length?ms.map(function(mm,i){return '<div class="find"><span class="mono">'+(i+1)+". "+esc(mm[0])+(mm.length>1?" · groups: "+mm.slice(1).map(function(g){return esc(g==null?"(none)":g)}).join(", "):"")+'</span><span class="tag">at '+mm.index+"</span></div>"}).join(""):'<p class="status">No matches.</p>';
+      ntStatus(root,"rxSt","✓ "+ms.length+" match"+(ms.length===1?"":"es"),true);
+    }catch(e){$("#rxHi",root).textContent=text;$("#rxList",root).innerHTML="";ntStatus(root,"rxSt","✗ Invalid pattern: "+e.message,false)}}
+  ["rxPat","rxFlags","rxText"].forEach(function(id){$("#"+id,root).addEventListener("input",go)});go();
+};
+function b64urlDecode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s),b=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)}
+BUILDERS["jwt-decoder"]=function(root){
+  ntPanel(root,'<label class="flabel" for="jwtIn">JWT token</label><textarea class="inp mono" id="jwtIn" style="min-height:110px" placeholder="eyJhbGciOi…">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiQW5hIiwiZXhwIjo0MTAyNDQ0ODAwfQ.signature-not-verified</textarea>'
+   +'<div class="row mt"><button class="btn primary" id="jwtGo">Decode</button></div><p class="status" id="jwtSt"></p>'
+   +'<div class="cols"><div><label class="flabel">Header</label><pre class="mono-out" id="jwtHead"></pre></div>'
+   +'<div><label class="flabel">Payload</label><pre class="mono-out" id="jwtPay"></pre></div></div>'
+   +'<p class="status">⚠ Signature is NOT verified. Never paste live production tokens into any website.</p>');
+  function go(){try{var parts=$("#jwtIn",root).value.trim().split(".");
+    if(parts.length!==3)throw new Error("A JWT has 3 parts separated by dots.");
+    var head=JSON.parse(b64urlDecode(parts[0])),pay=JSON.parse(b64urlDecode(parts[1]));
+    $("#jwtHead",root).textContent=JSON.stringify(head,null,2);
+    $("#jwtPay",root).textContent=JSON.stringify(pay,null,2);
+    var msg="✓ Decoded locally · algorithm: "+(head.alg||"unknown");
+    if(pay.exp){var d=new Date(pay.exp*1000);msg+=" · expires "+d.toLocaleString()+(d.getTime()<Date.now()?" (EXPIRED)":" (still valid)")}
+    ntStatus(root,"jwtSt",msg,true);
+  }catch(e){$("#jwtHead",root).textContent="";$("#jwtPay",root).textContent="";ntStatus(root,"jwtSt","✗ "+e.message,false)}}
+  $("#jwtGo",root).addEventListener("click",go);go();
+};
+BUILDERS["hash-generator"]=function(root){
+  ntPanel(root,'<label class="flabel" for="hsIn">Text to hash</label><textarea class="inp" id="hsIn" style="min-height:90px">Hello, ToolSpy!</textarea>'
+   +'<div class="row mt"><label class="btn" for="hsFile">📁 Hash a file instead</label><input type="file" id="hsFile" hidden></div>'
+   +'<p class="status" id="hsSt"></p><div id="hsOut"></div>');
+  var algos=["SHA-1","SHA-256","SHA-384","SHA-512"];
+  function render(buf,label){
+    if(!crypto||!crypto.subtle){ntStatus(root,"hsSt","✗ This browser context cannot use Web Crypto. Open the tool over HTTPS.",false);return}
+    Promise.all(algos.map(function(a){return crypto.subtle.digest(a,buf).then(function(h){
+      return [a,Array.prototype.map.call(new Uint8Array(h),function(b){return ("0"+b.toString(16)).slice(-2)}).join("")];})}))
+    .then(function(rows){
+      $("#hsOut",root).innerHTML=rows.map(function(r){return '<div class="find"><span class="mono" style="word-break:break-all"><b>'+r[0]+"</b><br>"+r[1]+'</span><button class="btn sm" data-copy="'+r[1]+'">Copy</button></div>'}).join("");
+      wireCopyButtons(root);ntStatus(root,"hsSt","✓ Hashed "+label+" locally",true);
+    }).catch(function(e){ntStatus(root,"hsSt","✗ "+e.message,false)});
+  }
+  function fromText(){render(new TextEncoder().encode($("#hsIn",root).value),"text")}
+  $("#hsIn",root).addEventListener("input",fromText);fromText();
+  $("#hsFile",root).addEventListener("change",function(){var f=this.files[0];if(f)f.arrayBuffer().then(function(b){render(b,"file “"+f.name+"” ("+fmtBytes(f.size)+")")})});
+};
+/* Minimal ZIP: store writer + store/deflate reader (no library needed). */
+var CRC_TABLE=null;
+function crc32(bytes){if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABLE[n]=c>>>0}}
+  var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0}
+function zipStore(files){ /* files: [{name,bytes:Uint8Array}] -> Blob */
+  var enc=new TextEncoder(),parts=[],central=[],offset=0;
+  function u16(v){return [v&255,(v>>8)&255]} function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255]}
+  files.forEach(function(f){
+    var name=enc.encode(f.name),crc=crc32(f.bytes),size=f.bytes.length;
+    var local=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(crc),u32(size),u32(size),u16(name.length),u16(0)));
+    parts.push(local,name,f.bytes);
+    var cen=new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(crc),u32(size),u32(size),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset)));
+    central.push(cen,name);offset+=local.length+name.length+size;
+  });
+  var cenSize=central.reduce(function(s,p){return s+p.length},0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cenSize),u32(offset),u16(0)));
+  return new Blob(parts.concat(central,[end]),{type:"application/zip"});
+}
+function zipList(buf){
+  var b=new Uint8Array(buf),dv=new DataView(buf),dec=new TextDecoder();
+  var eocd=-1;for(var i=b.length-22;i>=Math.max(0,b.length-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0)throw new Error("That does not look like a ZIP file.");
+  var count=dv.getUint16(eocd+10,true),off=dv.getUint32(eocd+16,true),out=[];
+  for(var n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    var method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),usize=dv.getUint32(off+24,true);
+    var nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true);
+    var lho=dv.getUint32(off+42,true),name=dec.decode(b.slice(off+46,off+46+nlen));
+    out.push({name:name,method:method,csize:csize,usize:usize,lho:lho});
+    off+=46+nlen+elen+clen;
+  }
+  return out;
+}
+function zipExtract(buf,entry){
+  var b=new Uint8Array(buf),dv=new DataView(buf);
+  var nlen=dv.getUint16(entry.lho+26,true),elen=dv.getUint16(entry.lho+28,true);
+  var start=entry.lho+30+nlen+elen,data=b.slice(start,start+entry.csize);
+  if(entry.method===0)return Promise.resolve(data);
+  if(entry.method===8){
+    if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("This browser cannot inflate ZIP data. Try a newer browser."));
+    var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).arrayBuffer().then(function(x){return new Uint8Array(x)});
+  }
+  return Promise.reject(new Error("Unsupported ZIP method "+entry.method+" (password or exotic compression)."));
+}
+BUILDERS["zip-creator"]=function(root){
+  ntPanel(root,'<div class="drop" id="zcDrop" role="button" tabindex="0"><strong>📁 Tap to add files</strong><span>or drag &amp; drop multiple files here</span></div>'
+   +'<input type="file" id="zcFile" multiple hidden><div id="zcList" style="margin-top:12px"></div>'
+   +'<div class="row mt"><button class="btn primary" id="zcGo">Create ZIP</button><button class="btn" id="zcClear">Clear</button></div><p class="status" id="zcSt">No files yet.</p>');
+  var files=[];
+  function render(){$("#zcList",root).innerHTML=files.map(function(f,i){return '<div class="find"><span>'+esc(f.name)+' <small>('+fmtBytes(f.size)+')</small></span><button class="btn sm" data-rm="'+i+'">Remove</button></div>'}).join("");
+    $$("[data-rm]",root).forEach(function(b){b.addEventListener("click",function(){files.splice(Number(b.getAttribute("data-rm")),1);render()})});
+    ntStatus(root,"zcSt",files.length?files.length+" file(s) · "+fmtBytes(files.reduce(function(s,f){return s+f.size},0))+" total":"No files yet.",files.length?true:null)}
+  function add(list){Array.prototype.forEach.call(list,function(f){files.push(f)});render()}
+  var dz=$("#zcDrop",root),fi=$("#zcFile",root);
+  dz.addEventListener("click",function(){fi.click()});
+  fi.addEventListener("change",function(){add(fi.files);fi.value=""});
+  ["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over")})});
+  dz.addEventListener("drop",function(e){add(e.dataTransfer.files)});
+  $("#zcClear",root).addEventListener("click",function(){files=[];render()});
+  $("#zcGo",root).addEventListener("click",function(){
+    if(!files.length){toast("Add files first");return}
+    ntStatus(root,"zcSt","Building ZIP…");
+    Promise.all(files.map(function(f){return f.arrayBuffer().then(function(b){return{name:f.name,bytes:new Uint8Array(b)}})}))
+    .then(function(items){downloadBlob(zipStore(items),"toolspy-files.zip");ntStatus(root,"zcSt","✓ ZIP created with "+items.length+" files",true)})
+    .catch(function(e){ntStatus(root,"zcSt","✗ "+e.message,false)});
+  });
+  render();
+};
+BUILDERS["zip-extractor"]=function(root){
+  ntPanel(root,'<div class="drop" id="zeDrop" role="button" tabindex="0"><strong>📁 Tap to choose a .zip</strong><span>or drag &amp; drop it here</span></div>'
+   +'<input type="file" id="zeFile" accept=".zip,application/zip" hidden><p class="status" id="zeSt"></p><div id="zeList"></div>');
+  var buf=null,entries=[];
+  function open(f){f.arrayBuffer().then(function(b){buf=b;
+    try{entries=zipList(b).filter(function(e){return !/\/$/.test(e.name)});
+      ntStatus(root,"zeSt","✓ "+entries.length+" file(s) inside “"+f.name+"”",true);
+      $("#zeList",root).innerHTML=entries.map(function(e,i){return '<div class="find"><span>'+esc(e.name)+' <small>('+fmtBytes(e.usize)+')</small></span><button class="btn sm" data-dl="'+i+'">Download</button></div>'}).join("")
+        +(entries.length?'<div class="row mt"><button class="btn primary" id="zeAll">Download all files</button></div>':"");
+      $$("[data-dl]",root).forEach(function(btn){btn.addEventListener("click",function(){save(entries[Number(btn.getAttribute("data-dl"))])})});
+      var all=$("#zeAll",root);if(all)all.addEventListener("click",function(){entries.forEach(function(e,i){setTimeout(function(){save(e)},i*350)})});
+    }catch(err){entries=[];$("#zeList",root).innerHTML="";ntStatus(root,"zeSt","✗ "+err.message,false)}
+  })}
+  function save(e){zipExtract(buf,e).then(function(bytes){
+      downloadBlob(new Blob([bytes]),e.name.split("/").pop()||"file");
+    }).catch(function(err){ntStatus(root,"zeSt","✗ "+e.name+": "+err.message,false)})}
+  var dz=$("#zeDrop",root),fi=$("#zeFile",root);
+  dz.addEventListener("click",function(){fi.click()});
+  fi.addEventListener("change",function(){if(fi.files[0])open(fi.files[0]);fi.value=""});
+  ["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over")})});
+  dz.addEventListener("drop",function(e){if(e.dataTransfer.files[0])open(e.dataTransfer.files[0])});
+};
+BUILDERS["batch-image"]=function(root){
+  ntPanel(root,'<div class="drop" id="biDrop" role="button" tabindex="0"><strong>📁 Tap to add images</strong><span>or drag &amp; drop many images</span></div>'
+   +'<input type="file" id="biFile" accept="image/*" multiple hidden>'
+   +'<div class="cols" style="margin-top:14px"><div><label class="flabel" for="biW">Max width (px, 0 = keep)</label><input class="inp" id="biW" type="number" value="1600" min="0"></div>'
+   +'<div><label class="flabel" for="biFmt">Format</label><select class="inp" id="biFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>'
+   +'<div><label class="flabel" for="biQ">Quality %</label><input class="inp" id="biQ" type="number" value="82" min="10" max="100"></div></div>'
+   +'<div class="row mt"><button class="btn primary" id="biGo">Process &amp; Download ZIP</button></div><p class="status" id="biSt">No images yet.</p><div id="biList"></div>');
+  var files=[];
+  function render(){$("#biList",root).innerHTML=files.map(function(f){return '<div class="find"><span>'+esc(f.name)+' <small>('+fmtBytes(f.size)+')</small></span></div>'}).join("");
+    ntStatus(root,"biSt",files.length?files.length+" image(s) ready":"No images yet.",files.length?true:null)}
+  var dz=$("#biDrop",root),fi=$("#biFile",root);
+  dz.addEventListener("click",function(){fi.click()});
+  fi.addEventListener("change",function(){files=files.concat(Array.prototype.slice.call(fi.files));fi.value="";render()});
+  ["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over")})});
+  dz.addEventListener("drop",function(e){files=files.concat(Array.prototype.slice.call(e.dataTransfer.files));render()});
+  $("#biGo",root).addEventListener("click",function(){
+    if(!files.length){toast("Add images first");return}
+    var maxW=Number($("#biW",root).value)||0,fmt=$("#biFmt",root).value,q=Math.min(100,Math.max(10,Number($("#biQ",root).value)||82))/100;
+    var ext=fmt==="image/png"?"png":fmt==="image/webp"?"webp":"jpg",done=0,failed=[];
+    ntStatus(root,"biSt","Processing 0 / "+files.length+"…");
+    Promise.all(files.map(function(f){
+      return loadImage(f).then(function(r){
+        var scale=maxW&&r.width>maxW?maxW/r.width:1;
+        var c=imgToCanvas(r.img,Math.max(1,Math.round(r.width*scale)),Math.max(1,Math.round(r.height*scale)));
+        if(fmt==="image/jpeg"){var c2=document.createElement("canvas");c2.width=c.width;c2.height=c.height;var x=c2.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(c,0,0);c=c2}
+        return new Promise(function(res){c.toBlob(function(b){res(b)},fmt,q)}).then(function(blob){
+          if(!blob)throw new Error("encode failed");
+          return blob.arrayBuffer().then(function(b){
+            done++;ntStatus(root,"biSt","Processing "+done+" / "+files.length+"…");
+            return {name:f.name.replace(/\.[^.]+$/,"")+"."+ext,bytes:new Uint8Array(b)};
+          });
+        });
+      }).catch(function(){failed.push(f.name);return null});
+    })).then(function(items){
+      items=items.filter(Boolean);
+      if(!items.length){ntStatus(root,"biSt","✗ None of those files could be read as images.",false);return}
+      downloadBlob(zipStore(items),"toolspy-images.zip");
+      ntStatus(root,"biSt","✓ "+items.length+" image(s) in ZIP"+(failed.length?" · skipped: "+failed.join(", "):""),true);
+    });
+  });
+  render();
+};
+BUILDERS["exif-remover"]=function(root){
+  ntPanel(root,dropzoneHTML("exDrop","Choose a photo to clean")
+   +'<p class="status" id="exSt"></p><div id="exInfo"></div>'
+   +'<div class="row mt"><button class="btn primary" id="exGo" disabled>Download Clean Copy</button></div>');
+  var current=null;
+  wireDropzone(root,"exDrop",function(f){
+    current=null;$("#exGo",root).disabled=true;
+    f.arrayBuffer().then(function(buf){
+      var meta=parseMetadata(buf,f);
+      var rows=meta.rows.filter(function(r){return r[0]!=="File modified"});
+      $("#exInfo",root).innerHTML=(rows.length?rows.map(function(r){return '<div class="find"><span><b>'+esc(r[0])+"</b>: "+esc(r[1])+"</span></div>"}).join("")
+        :'<p class="status ok">✓ No EXIF metadata found in this file.</p>')
+        +meta.notes.map(function(n){return '<p class="status">'+esc(n)+"</p>"}).join("");
+      return loadImage(f);
+    }).then(function(r){current={file:f,img:r.img};
+      ntStatus(root,"exSt","Ready — clean copy will be rebuilt from pixels only ("+r.width+"×"+r.height+").",true);
+      $("#exGo",root).disabled=false;
+    }).catch(function(e){ntStatus(root,"exSt","✗ "+e.message,false)});
+  });
+  $("#exGo",root).addEventListener("click",function(){
+    if(!current)return;
+    var isPng=/png/i.test(current.file.type);
+    var c=imgToCanvas(current.img,current.img.naturalWidth,current.img.naturalHeight);
+    c.toBlob(function(b){
+      if(!b){ntStatus(root,"exSt","✗ Could not encode the clean copy.",false);return}
+      downloadBlob(b,current.file.name.replace(/\.[^.]+$/,"")+"-clean."+(isPng?"png":"jpg"));
+      ntStatus(root,"exSt","✓ Clean copy downloaded — no EXIF, GPS or comments inside.",true);
+    },isPng?"image/png":"image/jpeg",0.92);
+  });
+};
+BUILDERS["gradient-generator"]=function(root){
+  ntPanel(root,'<div class="cols"><div><label class="flabel" for="gr1">Colour 1</label><input class="inp" id="gr1" type="color" value="#65a30d"></div>'
+   +'<div><label class="flabel" for="gr2">Colour 2</label><input class="inp" id="gr2" type="color" value="#0f766e"></div>'
+   +'<div><label class="flabel" for="gr3">Colour 3 (optional)</label><input class="inp" id="gr3" type="color" value="#f59e0b"></div></div>'
+   +'<label class="checkrow"><input type="checkbox" id="grUse3"> Use third colour</label>'
+   +'<div class="cols"><div><label class="flabel" for="grType">Type</label><select class="inp" id="grType"><option value="linear">Linear</option><option value="radial">Radial</option></select></div>'
+   +'<div><label class="flabel" for="grAng">Angle <span id="grAngV">135°</span></label><input class="inp" id="grAng" type="range" min="0" max="360" value="135"></div></div>'
+   +'<div id="grPrev" style="height:180px;border-radius:14px;margin:14px 0;border:1px solid var(--line)"></div>'
+   +'<label class="flabel" for="grCss">CSS</label><textarea class="inp mono" id="grCss" readonly style="min-height:70px"></textarea>'
+   +'<div class="row mt"><button class="btn dark" id="grCopy">📋 Copy CSS</button><button class="btn" id="grPng">⬇ Download PNG</button><button class="btn" id="grRand">🎲 Random</button></div>');
+  function css(){var cols=[$("#gr1",root).value,$("#gr2",root).value];
+    if($("#grUse3",root).checked)cols.splice(1,0,$("#gr3",root).value);
+    return $("#grType",root).value==="radial"?"radial-gradient(circle, "+cols.join(", ")+")"
+      :"linear-gradient("+$("#grAng",root).value+"deg, "+cols.join(", ")+")"}
+  function go(){$("#grAngV",root).textContent=$("#grAng",root).value+"°";
+    $("#grPrev",root).style.background=css();
+    $("#grCss",root).value="background: "+css()+";"}
+  ["gr1","gr2","gr3","grUse3","grType","grAng"].forEach(function(id){$("#"+id,root).addEventListener("input",go)});go();
+  ntCopyBtn(root,"grCopy",function(){return $("#grCss",root).value});
+  $("#grRand",root).addEventListener("click",function(){
+    ["gr1","gr2","gr3"].forEach(function(id){$("#"+id,root).value="#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0")});go()});
+  $("#grPng",root).addEventListener("click",function(){
+    var c=document.createElement("canvas");c.width=1200;c.height=630;var x=c.getContext("2d");
+    var cols=[$("#gr1",root).value,$("#gr2",root).value];if($("#grUse3",root).checked)cols.splice(1,0,$("#gr3",root).value);
+    var g;
+    if($("#grType",root).value==="radial"){g=x.createRadialGradient(600,315,50,600,315,700)}
+    else{var a=(Number($("#grAng",root).value)-90)*Math.PI/180,dx=Math.cos(a)*700,dy=Math.sin(a)*700;
+      g=x.createLinearGradient(600-dx,315-dy,600+dx,315+dy)}
+    cols.forEach(function(col,i){g.addColorStop(cols.length===1?0:i/(cols.length-1),col)});
+    x.fillStyle=g;x.fillRect(0,0,1200,630);
+    c.toBlob(function(b){if(b)downloadBlob(b,"gradient.png")},"image/png");
+  });
+};
+BUILDERS["timestamp-converter"]=function(root){
+  ntPanel(root,'<div class="cols"><div><label class="flabel" for="tsIn">Unix timestamp</label><input class="inp mono" id="tsIn" inputmode="numeric"></div>'
+   +'<div><label class="flabel" for="tsDate">Date &amp; time</label><input class="inp" id="tsDate" type="datetime-local"></div></div>'
+   +'<div class="row mt"><button class="btn" id="tsNow">Use current time</button></div><div id="tsOut" style="margin-top:12px"></div>');
+  function show(d){
+    if(isNaN(d.getTime())){$("#tsOut",root).innerHTML='<p class="status err">✗ That is not a valid timestamp or date.</p>';return}
+    var sec=Math.floor(d.getTime()/1000);
+    var rows=[["Local time",d.toLocaleString()],["UTC",d.toUTCString()],["ISO 8601",d.toISOString()],["Seconds",String(sec)],["Milliseconds",String(d.getTime())]];
+    $("#tsOut",root).innerHTML=rows.map(function(r){return '<div class="find"><span><b>'+r[0]+"</b><br><span class=\"mono\">"+esc(r[1])+'</span></span><button class="btn sm" data-copy="'+esc(r[1])+'">Copy</button></div>'}).join("");
+    wireCopyButtons(root);
+  }
+  function fromTs(){var v=$("#tsIn",root).value.trim();if(!/^-?\d+$/.test(v)){show(new Date(NaN));return}
+    var n=Number(v);show(new Date(Math.abs(n)>1e12?n:n*1000))}
+  function fromDate(){var v=$("#tsDate",root).value;if(v){var d=new Date(v);$("#tsIn",root).value=Math.floor(d.getTime()/1000);show(d)}}
+  $("#tsIn",root).addEventListener("input",fromTs);
+  $("#tsDate",root).addEventListener("input",fromDate);
+  $("#tsNow",root).addEventListener("click",function(){$("#tsIn",root).value=Math.floor(Date.now()/1000);fromTs()});
+  $("#tsIn",root).value=Math.floor(Date.now()/1000);fromTs();
+};
+BUILDERS["cron-helper"]=function(root){
+  ntPanel(root,'<label class="flabel" for="crIn">Cron expression (minute hour day month weekday)</label><input class="inp mono" id="crIn" value="30 9 * * 1-5">'
+   +'<div class="row mt"><button class="btn" data-cr="* * * * *">Every minute</button><button class="btn" data-cr="0 0 * * *">Daily midnight</button><button class="btn" data-cr="0 9 * * 1">Mondays 9:00</button><button class="btn" data-cr="*/15 * * * *">Every 15 min</button></div>'
+   +'<p class="status" id="crSt"></p><div id="crOut"></div>');
+  var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function fieldVals(f,min,max){
+    var out={};
+    f.split(",").forEach(function(part){
+      var step=1,range=part;
+      if(part.indexOf("/")>-1){var sp=part.split("/");range=sp[0];step=Number(sp[1])}
+      var lo,hi;
+      if(range==="*"){lo=min;hi=max}
+      else if(range.indexOf("-")>-1){var rp=range.split("-");lo=Number(rp[0]);hi=Number(rp[1])}
+      else{lo=hi=Number(range)}
+      if(isNaN(lo)||isNaN(hi)||isNaN(step)||step<1||lo<min||hi>max||lo>hi)throw new Error("Bad cron field: "+part);
+      for(var v=lo;v<=hi;v+=step)out[v]=1;
+    });
+    return out;
+  }
+  function go(){try{
+    var f=$("#crIn",root).value.trim().split(/\s+/);
+    if(f.length!==5)throw new Error("Cron needs exactly 5 fields: minute hour day-of-month month day-of-week.");
+    var mins=fieldVals(f[0],0,59),hrs=fieldVals(f[1],0,23),doms=fieldVals(f[2],1,31),mons=fieldVals(f[3],1,12),dows=fieldVals(f[4],0,7);
+    if(dows[7])dows[0]=1;
+    function descField(raw,vals,names,unit){
+      if(raw==="*")return "every "+unit;
+      var list=Object.keys(vals).map(Number).sort(function(a,b){return a-b});
+      return unit+" "+list.map(function(v){return names?names[v%names.length]:v}).join(", ");
+    }
+    var explain="Runs at "+descField(f[0],mins,null,"minute")+", "+descField(f[1],hrs,null,"hour")+", "
+      +descField(f[2],doms,null,"day-of-month")+", "+descField(f[3],mons,MON.map(function(m,i){return m}).reduce(function(o,m,i){o[i+1]=m;return o},[]),"month")+", "
+      +descField(f[4],dows,DOW,"weekday")+".";
+    var next=[],d=new Date();d.setSeconds(0,0);d.setMinutes(d.getMinutes()+1);
+    var domRestricted=f[2]!=="*",dowRestricted=f[4]!=="*";
+    for(var i=0;i<600000&&next.length<5;i++){
+      var domOk=!!doms[d.getDate()],dowOk=!!dows[d.getDay()];
+      var dayOk=domRestricted&&dowRestricted?(domOk||dowOk):(domOk&&dowOk);
+      if(mins[d.getMinutes()]&&hrs[d.getHours()]&&mons[d.getMonth()+1]&&dayOk)next.push(new Date(d));
+      d.setMinutes(d.getMinutes()+1);
+    }
+    $("#crOut",root).innerHTML='<div class="panel"><p style="margin:0">'+esc(explain)+'</p></div>'
+      +'<label class="flabel" style="margin-top:14px">Next 5 runs (your timezone)</label>'
+      +next.map(function(n){return '<div class="find"><span>'+esc(n.toLocaleString())+"</span></div>"}).join("");
+    ntStatus(root,"crSt","✓ Valid cron expression",true);
+  }catch(e){$("#crOut",root).innerHTML="";ntStatus(root,"crSt","✗ "+e.message,false)}}
+  $("#crIn",root).addEventListener("input",go);
+  $$("[data-cr]",root).forEach(function(b){b.addEventListener("click",function(){$("#crIn",root).value=b.getAttribute("data-cr");go()})});
+  go();
+};
+BUILDERS["sql-formatter"]=function(root){
+  ntPanel(root,'<label class="flabel" for="sqIn">SQL input</label><textarea class="inp mono" id="sqIn" style="min-height:140px">select id, name from users where age > 18 and city = \'Dhaka\' order by name limit 10;</textarea>'
+   +'<div class="row mt"><button class="btn primary" id="sqGo">Format SQL</button></div>'
+   +'<label class="flabel" for="sqOut" style="margin-top:14px">Formatted</label><textarea class="inp mono" id="sqOut" style="min-height:170px" readonly></textarea>'
+   +'<div class="row mt"><button class="btn dark" id="sqCopy">📋 Copy</button></div>');
+  function format(sql){
+    var strings=[];
+    sql=sql.replace(/'(?:[^']|'')*'/g,function(m){strings.push(m);return "\u0001"+(strings.length-1)+"\u0002"});
+    sql=sql.replace(/\s+/g," ").trim();
+    var kw=["SELECT","FROM","WHERE","GROUP BY","ORDER BY","HAVING","LIMIT","OFFSET","INSERT INTO","VALUES","UPDATE","SET","DELETE FROM","CREATE TABLE","ALTER TABLE","DROP TABLE","LEFT JOIN","RIGHT JOIN","INNER JOIN","FULL JOIN","JOIN","ON","UNION ALL","UNION","AND","OR","NOT","IN","IS NULL","IS NOT NULL","LIKE","BETWEEN","CASE","WHEN","THEN","ELSE","END","AS","DISTINCT","COUNT","SUM","AVG","MAX","MIN"];
+    kw.forEach(function(k){sql=sql.replace(new RegExp("\\b"+k.replace(/ /g,"\\s+")+"\\b","gi"),k)});
+    ["FROM","WHERE","GROUP BY","ORDER BY","HAVING","LIMIT","OFFSET","LEFT JOIN","RIGHT JOIN","INNER JOIN","FULL JOIN","JOIN","UNION ALL","UNION","VALUES","SET"].forEach(function(k){
+      sql=sql.split(k+" ").join("\n"+k+" ");
+    });
+    sql=sql.replace(/\bAND\b/g,"\n  AND").replace(/\bOR\b/g,"\n  OR");
+    sql=sql.replace(/^SELECT /,"SELECT\n  ").replace(/, /g,",\n  ");
+    sql=sql.replace(/\u0001(\d+)\u0002/g,function(m,i){return strings[Number(i)]});
+    return sql.trim();
+  }
+  function go(){$("#sqOut",root).value=format($("#sqIn",root).value)}
+  $("#sqGo",root).addEventListener("click",go);go();
+  ntCopyBtn(root,"sqCopy",function(){return $("#sqOut",root).value});
+};
+function yamlScalar(v){
+  v=v.trim();
+  if(v===""||v==="null"||v==="~")return null;
+  if(v==="true")return true;if(v==="false")return false;
+  if(/^-?\d+(\.\d+)?$/.test(v))return Number(v);
+  if(/^".*"$/.test(v)){try{return JSON.parse(v)}catch(e){return v.slice(1,-1)}}
+  if(/^'.*'$/.test(v))return v.slice(1,-1).replace(/''/g,"'");
+  if(/^\[.*\]$/.test(v))return v.slice(1,-1).split(",").map(function(x){return yamlScalar(x)}).filter(function(x){return x!==""});
+  return v;
+}
+function parseYAML(text){
+  var lines=[];
+  String(text).split("\n").forEach(function(raw){
+    if(/^\s*#/.test(raw)||raw.trim()==="")return;
+    var indent=raw.length-raw.replace(/^\s+/,"").length;
+    lines.push({indent:indent,text:raw.trim()});
+  });
+  if(!lines.length)throw new Error("No YAML content found.");
+  var pos=0;
+  function parseBlock(indent){
+    if(pos>=lines.length)return null;
+    if(lines[pos].text.indexOf("- ")===0||lines[pos].text==="-"){
+      var arr=[];
+      while(pos<lines.length&&lines[pos].indent===indent&&(lines[pos].text.indexOf("- ")===0||lines[pos].text==="-")){
+        var rest=lines[pos].text.replace(/^-\s?/,"");
+        if(rest===""){pos++;arr.push(parseBlock(lines[pos]?lines[pos].indent:indent+2))}
+        else if(/^[^:\s][^:]*:\s/.test(rest)||/^[^:\s][^:]*:$/.test(rest)){
+          lines[pos]={indent:indent+2,text:rest};arr.push(parseBlock(indent+2));
+        }else{arr.push(yamlScalar(rest));pos++}
+      }
+      return arr;
+    }
+    var obj={};
+    while(pos<lines.length&&lines[pos].indent===indent){
+      var m=lines[pos].text.match(/^([^:]+):\s?(.*)$/);
+      if(!m)throw new Error("Cannot parse line: "+lines[pos].text);
+      var key=m[1].trim().replace(/^["']|["']$/g,""),val=m[2];
+      pos++;
+      if(val===""){obj[key]=pos<lines.length&&lines[pos].indent>indent?parseBlock(lines[pos].indent):null}
+      else obj[key]=yamlScalar(val);
+    }
+    return obj;
+  }
+  return parseBlock(lines[0].indent);
+}
+BUILDERS["yaml-to-json"]=function(root){
+  ntPanel(root,'<label class="flabel" for="yIn">YAML input</label><textarea class="inp mono" id="yIn" style="min-height:170px">name: ToolSpy\nfree: true\ntools:\n  - ocr\n  - spy-mode\nlimits:\n  uploads: 0\n  signups: 0</textarea>'
+   +'<div class="row mt"><button class="btn primary" id="yGo">Convert to JSON</button></div><p class="status" id="ySt"></p>'
+   +'<label class="flabel" for="yOut">JSON result</label><textarea class="inp mono" id="yOut" style="min-height:170px" readonly></textarea>'
+   +'<div class="row mt"><button class="btn dark" id="yCopy">📋 Copy</button><button class="btn" id="yDl">⬇ Download .json</button></div>');
+  function go(){try{$("#yOut",root).value=JSON.stringify(parseYAML($("#yIn",root).value),null,2);
+      ntStatus(root,"ySt","✓ Converted locally",true);
+    }catch(e){$("#yOut",root).value="";ntStatus(root,"ySt","✗ "+e.message,false)}}
+  $("#yGo",root).addEventListener("click",go);go();
+  ntCopyBtn(root,"yCopy",function(){return $("#yOut",root).value});
+  $("#yDl",root).addEventListener("click",function(){if($("#yOut",root).value)downloadBlob(new Blob([$("#yOut",root).value],{type:"application/json"}),"data.json")});
+};
+function mdInline(s){
+  s=esc(s);
+  s=s.replace(/`([^`]+)`/g,"<code>$1</code>");
+  s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
+  s=s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return s;
+}
+function mdRender(md){
+  var lines=String(md).split("\n"),out=[],inList=false,inCode=false,code=[];
+  function closeList(){if(inList){out.push("</ul>");inList=false}}
+  lines.forEach(function(line){
+    if(/^```/.test(line)){if(inCode){out.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");code=[];inCode=false}else{closeList();inCode=true}return}
+    if(inCode){code.push(line);return}
+    var h=line.match(/^(#{1,6})\s+(.*)$/);
+    if(h){closeList();out.push("<h"+h[1].length+">"+mdInline(h[2])+"</h"+h[1].length+">");return}
+    if(/^\s*[-*]\s+/.test(line)){if(!inList){out.push("<ul>");inList=true}out.push("<li>"+mdInline(line.replace(/^\s*[-*]\s+/,""))+"</li>");return}
+    closeList();
+    if(/^>\s?/.test(line)){out.push("<blockquote>"+mdInline(line.replace(/^>\s?/,""))+"</blockquote>");return}
+    if(line.trim()==="")return;
+    out.push("<p>"+mdInline(line)+"</p>");
+  });
+  closeList();if(inCode)out.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");
+  return out.join("\n");
+}
+BUILDERS["markdown-preview"]=function(root){
+  ntPanel(root,'<div class="cols"><div><label class="flabel" for="mdIn">Markdown</label><textarea class="inp mono" id="mdIn" style="min-height:240px"># Hello ToolSpy\n\nWrite **bold**, *italic* and `code`.\n\n- First point\n- Second point\n\n> A wise quote\n\n[Visit ToolSpy](https://toolspy-tools.blogspot.com/)</textarea></div>'
+   +'<div><label class="flabel">Preview</label><div class="panel" id="mdOut" style="min-height:240px"></div></div></div>'
+   +'<div class="row mt"><button class="btn dark" id="mdCopy">📋 Copy HTML</button></div>');
+  function go(){$("#mdOut",root).innerHTML=mdRender($("#mdIn",root).value)}
+  $("#mdIn",root).addEventListener("input",go);go();
+  ntCopyBtn(root,"mdCopy",function(){return mdRender($("#mdIn",root).value)});
+};
+BUILDERS["image-to-base64"]=function(root){
+  ntPanel(root,dropzoneHTML("ibDrop","Choose an image to encode")
+   +'<p class="status" id="ibSt"></p><div id="ibPrev"></div>'
+   +'<label class="flabel" for="ibOut" style="margin-top:12px">Data URI</label><textarea class="inp mono" id="ibOut" style="min-height:110px" readonly></textarea>'
+   +'<div class="row mt"><button class="btn dark" id="ibCopy">📋 Copy Data URI</button><button class="btn" id="ibHtml">📋 Copy &lt;img&gt; Tag</button><button class="btn" id="ibCss">📋 Copy CSS</button></div>');
+  wireDropzone(root,"ibDrop",function(f){
+    var reader=new FileReader();
+    reader.onload=function(){
+      $("#ibOut",root).value=reader.result;
+      $("#ibPrev",root).innerHTML='<img alt="Preview" src="'+reader.result+'" style="max-width:220px;max-height:160px;border-radius:10px">';
+      ntStatus(root,"ibSt","✓ Encoded "+f.name+" ("+fmtBytes(f.size)+" → "+reader.result.length.toLocaleString()+" characters)",true);
+    };
+    reader.onerror=function(){ntStatus(root,"ibSt","✗ Could not read that file.",false)};
+    reader.readAsDataURL(f);
+  });
+  ntCopyBtn(root,"ibCopy",function(){return $("#ibOut",root).value});
+  ntCopyBtn(root,"ibHtml",function(){var v=$("#ibOut",root).value;return v?'<img src="'+v+'" alt="">':""});
+  ntCopyBtn(root,"ibCss",function(){var v=$("#ibOut",root).value;return v?'background-image: url("'+v+'");':""});
+};
+function hexRGB(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(function(c){return c+c}).join("");
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function luminance(rgb){var c=rgb.map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});
+  return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
+BUILDERS["contrast-checker"]=function(root){
+  ntPanel(root,'<div class="cols"><div><label class="flabel" for="ccFg">Text colour</label><input class="inp" id="ccFg" type="color" value="#14201a"></div>'
+   +'<div><label class="flabel" for="ccBg">Background colour</label><input class="inp" id="ccBg" type="color" value="#ffffff"></div></div>'
+   +'<div id="ccPrev" style="border-radius:14px;padding:26px;margin:14px 0;border:1px solid var(--line)"><div style="font-size:26px;font-weight:800">Large heading text</div><p style="margin:8px 0 0">Normal body text looks like this. Readable contrast helps everyone.</p></div>'
+   +'<div id="ccOut"></div>');
+  function go(){
+    var fg=$("#ccFg",root).value,bg=$("#ccBg",root).value;
+    var prev=$("#ccPrev",root);prev.style.background=bg;prev.style.color=fg;
+    var l1=luminance(hexRGB(fg)),l2=luminance(hexRGB(bg));
+    var ratio=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+    function badge(label,need){var ok=ratio>=need;return '<div class="find"><span><b>'+label+"</b> needs "+need+":1</span><span class=\"tag\">"+(ok?"✓ PASS":"✗ FAIL")+"</span></div>"}
+    $("#ccOut",root).innerHTML='<p class="big-out" style="text-align:center">'+ratio.toFixed(2)+':1</p>'
+      +badge("AA normal text",4.5)+badge("AA large text",3)+badge("AAA normal text",7)+badge("AAA large text",4.5);
+  }
+  ["ccFg","ccBg"].forEach(function(id){$("#"+id,root).addEventListener("input",go)});go();
+};
+BUILDERS["wifi-qr-generator"]=function(root){
+  ntPanel(root,'<div class="cols"><div><label class="flabel" for="wfSsid">Network name (SSID)</label><input class="inp" id="wfSsid" value="MyHomeWiFi"></div>'
+   +'<div><label class="flabel" for="wfPass">Password</label><input class="inp" id="wfPass" value="welcome123"></div>'
+   +'<div><label class="flabel" for="wfSec">Security</label><select class="inp" id="wfSec"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Open (no password)</option></select></div></div>'
+   +'<label class="checkrow"><input type="checkbox" id="wfHidden"> Hidden network</label>'
+   +'<div class="row mt"><button class="btn primary" id="wfGo">Generate QR Code</button></div><p class="status" id="wfSt"></p>'
+   +'<div id="wfOut" style="text-align:center;margin-top:10px"></div>'
+   +'<div class="row mt" style="justify-content:center"><button class="btn dark" id="wfDl" disabled>⬇ Download PNG</button></div>'
+   +'<p class="status">Your password never leaves this device — it is only inside the QR image you download.</p>');
+  var canvas=null;
+  function escWifi(s){return String(s).replace(/([\\;,":])/g,"\\$1")}
+  $("#wfGo",root).addEventListener("click",function(){
+    var ssid=$("#wfSsid",root).value.trim(),pass=$("#wfPass",root).value,sec=$("#wfSec",root).value;
+    if(!ssid){ntStatus(root,"wfSt","✗ Enter the network name first.",false);return}
+    if(sec!=="nopass"&&!pass){ntStatus(root,"wfSt","✗ Enter the password, or choose Open.",false);return}
+    var payload="WIFI:T:"+sec+";S:"+escWifi(ssid)+";"+(sec==="nopass"?"":"P:"+escWifi(pass)+";")+($("#wfHidden",root).checked?"H:true;":"")+";";
+    ntStatus(root,"wfSt","Generating…");
+    loadScript("assets/qrcode.min.js").then(function(){
+      var qr=qrcode(0,"M");qr.addData(payload);qr.make();
+      var count=qr.getModuleCount(),scale=10,quiet=4,size=(count+quiet*2)*scale;
+      canvas=document.createElement("canvas");canvas.width=size;canvas.height=size;
+      var x=canvas.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,size,size);x.fillStyle="#111";
+      for(var r=0;r<count;r++)for(var c=0;c<count;c++)if(qr.isDark(r,c))x.fillRect((c+quiet)*scale,(r+quiet)*scale,scale,scale);
+      $("#wfOut",root).innerHTML="";canvas.style.maxWidth="280px";canvas.style.width="100%";canvas.setAttribute("role","img");
+      canvas.setAttribute("aria-label","Wi-Fi QR code for "+ssid);
+      $("#wfOut",root).appendChild(canvas);
+      $("#wfDl",root).disabled=false;
+      ntStatus(root,"wfSt","✓ Guests can scan this to join “"+ssid+"”",true);
+    }).catch(function(e){ntStatus(root,"wfSt","✗ "+e.message,false)});
+  });
+  $("#wfDl",root).addEventListener("click",function(){
+    if(canvas)canvas.toBlob(function(b){if(b)downloadBlob(b,"wifi-qr.png")},"image/png");
+  });
+};
+BUILDERS["loan-calculator"]=function(root){
+  ntPanel(root,'<div class="cols"><div><label class="flabel" for="lnAmt">Loan amount</label><input class="inp" id="lnAmt" type="number" value="20000" min="0"></div>'
+   +'<div><label class="flabel" for="lnRate">Annual interest rate %</label><input class="inp" id="lnRate" type="number" value="8" min="0" step="0.1"></div>'
+   +'<div><label class="flabel" for="lnYears">Term (years)</label><input class="inp" id="lnYears" type="number" value="5" min="0" step="0.5"></div></div>'
+   +'<div id="lnOut" style="margin-top:14px"></div>');
+  function money(v){return v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function go(){
+    var p=Number($("#lnAmt",root).value),rate=Number($("#lnRate",root).value),years=Number($("#lnYears",root).value);
+    if(!(p>0)||!(years>0)||rate<0||isNaN(rate)){$("#lnOut",root).innerHTML='<p class="status err">Enter a loan amount, rate and term above zero.</p>';return}
+    var n=Math.round(years*12),r=rate/100/12;
+    var pay=r===0?p/n:p*r/(1-Math.pow(1+r,-n));
+    var total=pay*n,interest=total-p;
+    var payoff=new Date();payoff.setMonth(payoff.getMonth()+n);
+    var rows=[["Monthly payment",money(pay)],["Total interest",money(interest)],["Total repaid",money(total)],["Payments",n+" monthly"],["Payoff date",payoff.toLocaleDateString()]];
+    $("#lnOut",root).innerHTML=rows.map(function(row){return '<div class="find"><span><b>'+row[0]+"</b></span><span class=\"mono\">"+esc(row[1])+"</span></div>"}).join("");
+  }
+  ["lnAmt","lnRate","lnYears"].forEach(function(id){$("#"+id,root).addEventListener("input",go)});go();
+};
+BUILDERS["og-image-maker"]=function(root){
+  ntPanel(root,'<label class="flabel" for="ogTitle">Title</label><input class="inp" id="ogTitle" value="101 Free Online Tools" maxlength="80">'
+   +'<label class="flabel" for="ogSub" style="margin-top:12px">Subtitle</label><input class="inp" id="ogSub" value="No upload. No sign-up. Runs in your browser." maxlength="110">'
+   +'<label class="flabel" for="ogBrand" style="margin-top:12px">Brand / footer</label><input class="inp" id="ogBrand" value="ToolSpy" maxlength="40">'
+   +'<div class="cols" style="margin-top:12px"><div><label class="flabel" for="ogBg">Background</label><input class="inp" id="ogBg" type="color" value="#14532d"></div>'
+   +'<div><label class="flabel" for="ogFg">Text</label><input class="inp" id="ogFg" type="color" value="#ffffff"></div>'
+   +'<div><label class="flabel" for="ogAcc">Accent</label><input class="inp" id="ogAcc" type="color" value="#a3e635"></div></div>'
+   +'<canvas id="ogCanvas" width="1200" height="630" style="width:100%;height:auto;border-radius:14px;margin:14px 0;border:1px solid var(--line)" role="img" aria-label="OG image preview"></canvas>'
+   +'<div class="row"><button class="btn primary" id="ogDl">⬇ Download PNG (1200×630)</button></div>');
+  function wrap(x,text,maxW){var words=String(text).split(/\s+/),lines=[],cur="";
+    words.forEach(function(w){var test=cur?cur+" "+w:w;
+      if(x.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}else cur=test});
+    if(cur)lines.push(cur);return lines}
+  function draw(){
+    var c=$("#ogCanvas",root),x=c.getContext("2d");if(!x)return;
+    x.fillStyle=$("#ogBg",root).value;x.fillRect(0,0,1200,630);
+    x.fillStyle=$("#ogAcc",root).value;x.fillRect(0,0,1200,18);x.fillRect(80,520,120,10);
+    x.fillStyle=$("#ogFg",root).value;x.textBaseline="top";
+    x.font="800 84px system-ui, Arial, sans-serif";
+    var lines=wrap(x,$("#ogTitle",root).value||"Your Title",1040).slice(0,3);
+    lines.forEach(function(line,i){x.fillText(line,80,120+i*100)});
+    x.globalAlpha=0.88;x.font="400 40px system-ui, Arial, sans-serif";
+    wrap(x,$("#ogSub",root).value,1040).slice(0,2).forEach(function(line,i){x.fillText(line,80,140+lines.length*100+i*52)});
+    x.globalAlpha=1;x.font="800 38px system-ui, Arial, sans-serif";x.fillStyle=$("#ogAcc",root).value;
+    x.fillText($("#ogBrand",root).value,80,548);
+  }
+  ["ogTitle","ogSub","ogBrand","ogBg","ogFg","ogAcc"].forEach(function(id){$("#"+id,root).addEventListener("input",draw)});draw();
+  $("#ogDl",root).addEventListener("click",function(){
+    $("#ogCanvas",root).toBlob(function(b){if(b)downloadBlob(b,"og-image.png")},"image/png");
+  });
+};
+
+
 /* ---------- ad slots (placeholders only; drop real code in per data-ad-slot at publish) ---------- */
 function adSlot(name,kind){
   var sizes={"leaderboard":["728 × 90","320 × 50"],"rectangle":["300 × 250","300 × 250"],
@@ -8040,7 +8733,14 @@ var SEO_KW={
  "split-pdf":"split pdf","compress-pdf":"compress pdf","pdf-to-jpg":"pdf to jpg",
  "rotate-pdf":"rotate pdf","organize-pdf":"organize pdf pages",
  "watermark-pdf":"add watermark to pdf","add-page-numbers":"add page numbers to pdf",
- "crop-pdf":"crop pdf","pdf-to-text":"pdf to text converter","sign-pdf":"sign pdf online"
+ "crop-pdf":"crop pdf","pdf-to-text":"pdf to text converter","sign-pdf":"sign pdf online",
+ "csv-to-json":"csv to json converter","json-to-csv":"json to csv converter","regex-tester":"regex tester",
+ "jwt-decoder":"jwt decoder","hash-generator":"hash generator","zip-creator":"zip creator",
+ "zip-extractor":"zip extractor","batch-image":"batch image resize","exif-remover":"exif remover",
+ "gradient-generator":"gradient generator","timestamp-converter":"timestamp converter",
+ "cron-helper":"cron expression helper","sql-formatter":"sql formatter","yaml-to-json":"yaml to json converter",
+ "markdown-preview":"markdown preview","image-to-base64":"image to base64","contrast-checker":"contrast checker",
+ "wifi-qr-generator":"wifi qr generator","loan-calculator":"loan calculator","og-image-maker":"og image maker"
 };
 var SEO_TITLE={
  "image-to-text":"Image to Text Converter Online Free — OCR, No Upload | ToolSpy",
@@ -8064,7 +8764,7 @@ var SEO_TITLE={
 };
 var CAT_SEO={
  Image:{slug:"image-tools",title:"Free Image Tools Online — Compress, Resize, OCR & More | ToolSpy",
-  desc:"19 free image tools that run in your browser: image to text OCR, Spy Mode, image compressor, resizer, converter, cropper, meme and GIF makers. No upload, no sign-up.",
+  desc:"21 free image tools that run in your browser: image to text OCR, Spy Mode, image compressor, resizer, converter, cropper, meme and GIF makers. No upload, no sign-up.",
   sub:"Compress, resize, convert, crop and extract text from images — privately, with no upload."},
  Text:{slug:"text-tools",title:"Free Text Tools Online — Word Counter, Case Converter & More | ToolSpy",
   desc:"19 free text tools that run in your browser: word counter, case converter, JSON formatter, Base64, hashtag generator, text to speech and more. No upload, no sign-up.",
@@ -8073,16 +8773,19 @@ var CAT_SEO={
   desc:"12 free PDF tools that run in your browser: merge, split, compress, PDF to JPG, rotate, organize, watermark, page numbers, crop, PDF to text, sign and image to PDF. No upload, no sign-up.",
   sub:"Merge, split, compress, convert, organize and sign PDFs — privately, with no upload. Your documents never leave your device."},
  Utility:{slug:"utility-tools",title:"Free Utility Tools Online — QR, Password, Barcode & Calculators | ToolSpy",
-  desc:"23 free utility tools in your browser: QR code generator and reader, password generator, barcode maker, random name picker and everyday calculators. No sign-up.",
+  desc:"26 free utility tools in your browser: QR code generator and reader, password generator, barcode maker, random name picker and everyday calculators. No sign-up.",
   sub:"QR codes, passwords, barcodes, name picker and everyday calculators — free, no sign-up."},
+ Developer:{slug:"developer-tools",title:"Free Developer Tools Online — Regex, JWT, Hash, CSV & More | ToolSpy",
+  desc:"14 free developer tools that run in your browser: regex tester, JWT decoder, hash generator, CSV and JSON converters, gradient and OG image makers. No upload.",
+  sub:"Regex, JWT, hashes, data converters and design helpers — privately, with no upload."},
  Finance:{slug:"finance-tools",title:"Free Finance Calculators — Mortgage, Compound Interest & More | ToolSpy",
-  desc:"8 free finance tools: mortgage, compound interest, ROI, salary, tip, VAT and fuel cost calculators, plus an invoice generator. Estimates only, no sign-up.",
+  desc:"9 free finance tools: mortgage, loan, compound interest, ROI, salary, tip, VAT and fuel cost calculators, plus an invoice generator. Estimates only, no sign-up.",
   sub:"Money estimates and an invoice maker — free, private, no sign-up."}
 };
-var HOME_SEO={title:"ToolSpy — 81 Free Online Tools: Image to Text, PDF Tools & Spy Mode",
- desc:"81 free online tools that run in your browser: image to text OCR, Spy Mode, split, compress and sign PDFs, QR code generator, random name picker and more. No upload, no sign-up."};
+var HOME_SEO={title:"ToolSpy — 101 Free Online Tools: Image to Text, PDF Tools & Spy Mode",
+ desc:"101 free online tools that run in your browser: image to text OCR, Spy Mode, split, compress and sign PDFs, QR code generator, random name picker and more. No upload, no sign-up."};
 var HOME_FAQ=[
- ["Are ToolSpy tools really free?","Yes. All 81 tools are free with no sign-up, no account and no watermark. Copy your result or download it straight to your device."],
+ ["Are ToolSpy tools really free?","Yes. All 101 tools are free with no sign-up, no account and no watermark. Copy your result or download it straight to your device."],
  ["Do my files get uploaded?","No. Images, PDFs and text are processed inside your browser, so your files never leave your device. Heavy libraries load only when you open the tool that needs them."],
  ["What is Spy Mode?","Spy Mode shows what is hidden inside an image: metadata such as date, device and location if saved in the file, hidden text, QR codes and main colours — and it clearly says when nothing hidden is found. You can also download a clean copy with metadata removed before sharing."],
  ["How do I extract text from an image?","Open Image to Text (OCR), upload or paste a screenshot, pick the text language and tap Extract Text. English is built in; other languages download their data when needed. Then copy the text or download it as a .txt file."],
@@ -8090,14 +8793,14 @@ var HOME_FAQ=[
  ["Does ToolSpy work on a phone?","Yes. Every tool works on phone and computer in a modern browser, with large tap targets and no app to install."]];
 function toolPath(t){return "/p/"+t.id+".html"}
 function catPath(cat){return "/p/"+CAT_SEO[cat].slug+".html"}
-function kwTitle(kw){return kw.replace(/\b\w/g,function(c){return c.toUpperCase()})
+function kwTitle(kw){return kw.replace(/\bwifi\b/gi,"Wi-Fi").replace(/\bzip\b/gi,"ZIP").replace(/\b\w/g,function(c){return c.toUpperCase()})
   .replace(/\b(To|From|And|Of|In|On|For)\b/g,function(m){return m.toLowerCase()})
-  .replace(/\b(Ocr|Qr|Pdf|Svg|Png|Uuid|Bmi|Emi|Roi|Vat|Gpa|Tdee|Json|Url|Hex|Rgb|Hsl|Gif)\b/g,function(m){return m.toUpperCase()})}
+  .replace(/\b(Ocr|Qr|Pdf|Svg|Png|Uuid|Bmi|Emi|Roi|Vat|Gpa|Tdee|Json|Url|Hex|Rgb|Hsl|Gif|Csv|Jwt|Sql|Yaml|Exif|Og|Wcag)\b/g,function(m){return m.toUpperCase()})}
 function toolSeoTitle(t){
   if(SEO_TITLE[t.id])return SEO_TITLE[t.id];
   var kw=kwTitle(SEO_KW[t.id]||t.name);
   var suffix=(t.cat==="Image"||t.cat==="PDF")?"Online Free — No Upload":t.cat==="Finance"?"— Free Online Estimate"
-    :t.cat==="Text"?"Online — Free & Private":"Online Free — No Sign-Up";
+    :t.cat==="Text"||t.cat==="Developer"?"Online — Free & Private":"Online Free — No Sign-Up";
   return kw+" "+suffix+" | ToolSpy";
 }
 var SEO_DESC={"random-name-picker":"Random name picker with a fair last-one-standing Name Arena. Paste or upload an unlimited list, pick one or many winners, with a Fairness Fingerprint. Free."};
@@ -8133,7 +8836,7 @@ function setSEO(o){
   if(sc&&o.schema)sc.textContent=JSON.stringify(o.schema);
 }
 function orgNode(){return {"@type":"Organization","@id":"/#organization","name":"ToolSpy","url":"/",
-  "description":"ToolSpy makes 81 free online tools that run privately in your browser — image to text OCR, Spy Mode hidden text extract, image, text, PDF, utility and finance tools with no upload and no sign-up."}}
+  "description":"ToolSpy makes 101 free online tools that run privately in your browser — image to text OCR, Spy Mode hidden text extract, image, text, PDF, utility, developer and finance tools with no upload and no sign-up."}}
 function faqNode(faq){return {"@type":"FAQPage","mainEntity":faq.map(function(f){
   return {"@type":"Question","name":f[0],"acceptedAnswer":{"@type":"Answer","text":f[1]}}})}}
 function crumbNode(items){return {"@type":"BreadcrumbList","itemListElement":items.map(function(it,i){
@@ -8154,7 +8857,7 @@ function catSchema(cat){
    {"@type":"ItemList","name":cat+" tools on ToolSpy","numberOfItems":list.length,
     "itemListElement":list.map(function(t,i){return {"@type":"ListItem","position":i+1,"name":t.name,"url":toolPath(t)}})}]};
 }
-var APP_CAT={Image:"MultimediaApplication",Text:"UtilitiesApplication",PDF:"UtilitiesApplication",Utility:"UtilitiesApplication",Finance:"FinanceApplication"};
+var APP_CAT={Image:"MultimediaApplication",Text:"UtilitiesApplication",PDF:"UtilitiesApplication",Utility:"UtilitiesApplication",Finance:"FinanceApplication",Developer:"DeveloperApplication"};
 function toolSchema(t){
   return {"@context":"https://schema.org","@graph":[orgNode(),
    {"@type":"WebApplication","@id":toolPath(t)+"#app","name":t.name,"url":toolPath(t),
@@ -8204,11 +8907,13 @@ var currentCat="All",currentQuery="";
 function cardHTML(t){
   return '<a class="card" href="'+toolPath(t)+'" data-tool="'+t.id+'" aria-label="'+esc(t.name)+' — free online tool"><span class="row" style="justify-content:space-between;width:100%">'
     +'<span class="tile" style="background:'+t.color+'">'+ICONS[t.icon]+"</span>"
-    +'<span class="row" style="gap:6px">'+(t.isNew?'<span class="new-badge">✨ NEW</span>':"")+(t.pop?'<span class="pop-badge">★ POPULAR</span>':"")+'</span></span>'
+    +'<span class="row" style="gap:6px">'+(t.isNew?'<span class="new-badge">✨ NEW</span>':"")+(t.pop?'<span class="pop-badge">★ POPULAR</span>':"")+'<span class="fav-star" data-favstar="'+t.id+'" role="button" tabindex="0" aria-label="Favorite '+esc(t.name)+'" title="Favorite">'+(tsIsFav(t.id)?"★":"☆")+'</span></span></span>'
     +"<h3>"+esc(t.name)+"</h3><p>"+esc(t.desc)+'</p>'
     +'<span class="meta"><span class="tag">'+t.cat+'</span><span class="open">Open tool →</span></span></a>';
 }
-function wireCards(root){if(TOOLSPY_STATIC)return;$$("[data-tool]",root).forEach(function(c){c.addEventListener("click",function(e){e.preventDefault();openTool(c.getAttribute("data-tool"))})})}
+function wireCards(root){if(TOOLSPY_STATIC)return;
+  $$("[data-favstar]",root).forEach(function(s){s.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();tsToggleFav(s.getAttribute("data-favstar"))})});
+  $$("[data-tool]",root).forEach(function(c){c.addEventListener("click",function(e){e.preventDefault();openTool(c.getAttribute("data-tool"))})})}
 function renderHome(){
   var tc=document.getElementById("toolCount");if(tc)tc.textContent=TOOLS.length;
   var pop=TOOLS.filter(function(t){return t.pop});
@@ -8220,20 +8925,21 @@ function renderHome(){
   TOOLS.forEach(function(t){catCounts[t.cat]=(catCounts[t.cat]||0)+1});
   $$("#catBar .cat-btn").forEach(function(b){
     var c=b.getAttribute("data-cat");
-    var label={All:"All",Image:"🖼 Image",Text:"✍ Text",PDF:"📄 PDF",Utility:"🧰 Utility",Finance:"💰 Finance"}[c]||c;
+    var label={All:"All",Image:"🖼 Image",Text:"✍ Text",PDF:"📄 PDF",Utility:"🧰 Utility",Finance:"💰 Finance",Developer:"💻 Developer"}[c]||c;
     b.textContent=label+" ("+(catCounts[c]||0)+")";
   });
   [["footImageH","Image Tools","Image"],["footTextH","Text Tools","Text"],
-   ["footPdfH","PDF Tools","PDF"],["footUtilH","Utility","Utility"],["footFinanceH","Finance","Finance"]].forEach(function(trip){
+   ["footPdfH","PDF Tools","PDF"],["footUtilH","Utility","Utility"],["footFinanceH","Finance","Finance"],["footDevH","Developer","Developer"]].forEach(function(trip){
     var h=document.getElementById(trip[0]);
     if(h)h.textContent=trip[1]+" ("+(catCounts[trip[2]]||0)+")";
   });
-  [["footImage","Image"],["footText","Text"],["footPdf","PDF"],["footUtil","Utility"],["footFinance","Finance"]].forEach(function(pair){
-    var el=document.getElementById(pair[0]);
+  [["footImage","Image"],["footText","Text"],["footPdf","PDF"],["footUtil","Utility"],["footFinance","Finance"],["footDev","Developer"]].forEach(function(pair){
+    var el=document.getElementById(pair[0]);if(!el)return;
     el.innerHTML=TOOLS.filter(function(t){return t.cat===pair[1]}).map(function(t){
       return '<a class="flink" href="'+toolPath(t)+'" data-tool="'+t.id+'">'+esc(t.name)+"</a>"}).join("");
     wireCards(el);
   });
+  tsRenderFavRecent();
 }
 function renderGrid(){
   var q=currentQuery.trim().toLowerCase();
@@ -8275,6 +8981,7 @@ function setNav(name){
   $$(".bnav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-nav")===name)});
 }
 function goHome(cat,skipHash){
+  tsRenderFavRecent();
   var dlp=document.querySelector(".dl-fallback");if(dlp)dlp.remove();
   $("#toolView").style.display="none";$("#homeView").style.display="block";
   if(cat&&cat!=="home"){currentCat=cat;currentQuery="";$("#searchInput").value="";
@@ -8292,7 +8999,7 @@ function openTool(id,skipHash){
   var t=toolById(id);if(!t)return;
   var dlp=document.querySelector(".dl-fallback");if(dlp)dlp.remove();
   $("#homeView").style.display="none";$("#toolView").style.display="block";
-  currentView={kind:"tool",id:id};
+  currentView={kind:"tool",id:id};tsPushRecent(id);
   setSEO({title:toolSeoTitle(t),desc:toolSeoDesc(t),path:toolPath(t),type:"website",schema:toolSchema(t)});
   if(!skipHash)setHash("#/tool/"+t.id);
   setNav(t.cat);
@@ -8322,6 +9029,7 @@ function openTool(id,skipHash){
   $$('.crumbs [data-nav="home"]',$("#toolWrap")).forEach(function(a){
     a.addEventListener("click",function(e){e.preventDefault();goHome("home")})});
   wireCards($("#toolWrap"));
+  var fb=$("#favBtn");if(fb){syncFavBtn();fb.addEventListener("click",function(){tsToggleFav(id)})}
   BUILDERS[id]($("#toolBody"));
   window.scrollTo({top:0});
 }
@@ -8353,13 +9061,142 @@ if(adAnchorClose)adAnchorClose.addEventListener("click",function(){
   try{sessionStorage.setItem("toolspy-anchor-closed","1")}catch(e){}
   dismissAdAnchor();
 });
+
+/* ---------- UX: favorites, recent, drop anything, Cmd+K ---------- */
+function tsStore(key,val){try{if(val===undefined){var v=localStorage.getItem(key);return v?JSON.parse(v):null}localStorage.setItem(key,JSON.stringify(val))}catch(e){return null}}
+function tsFavs(){return tsStore("toolspy-favorites")||[]}
+function tsRecent(){return tsStore("toolspy-recent")||[]}
+function tsIsFav(id){return tsFavs().indexOf(id)>-1}
+function tsToggleFav(id){var f=tsFavs(),i=f.indexOf(id);
+  if(i>-1)f.splice(i,1);else f.unshift(id);
+  tsStore("toolspy-favorites",f.slice(0,30));
+  toast(i>-1?"Removed from favorites":"★ Added to favorites");
+  renderHome();if(currentView.kind==="tool")syncFavBtn();
+}
+function tsPushRecent(id){var r=tsRecent().filter(function(x){return x!==id});r.unshift(id);tsStore("toolspy-recent",r.slice(0,12))}
+function syncFavBtn(){var b=document.getElementById("favBtn");if(!b)return;
+  var on=tsIsFav(b.getAttribute("data-fav"));
+  b.textContent=on?"★ Favorited":"☆ Favorite";b.setAttribute("aria-pressed",on?"true":"false")}
+var tsStagedFile=null;
+function tsSuggest(file){
+  var name=(file.name||"").toLowerCase(),type=file.type||"";
+  var ext=name.split(".").pop();
+  if(type.indexOf("image/")===0||["png","jpg","jpeg","webp","gif","bmp","svg"].indexOf(ext)>-1)
+    return ext==="svg"?["svg-to-png","image-compressor","image-to-text"]:["image-to-text","spy-mode","image-compressor","image-resizer","exif-remover","batch-image","image-to-base64","image-to-pdf"];
+  if(type==="application/pdf"||ext==="pdf")return["merge-pdf","split-pdf","compress-pdf","pdf-to-jpg","pdf-to-text","sign-pdf"];
+  if(ext==="csv")return["csv-to-json","word-counter"];
+  if(ext==="json")return["json-formatter","json-to-csv"];
+  if(ext==="yaml"||ext==="yml")return["yaml-to-json"];
+  if(ext==="zip")return["zip-extractor"];
+  if(ext==="md")return["markdown-preview","word-counter"];
+  if(type.indexOf("text/")===0||["txt","log"].indexOf(ext)>-1)return["word-counter","case-converter","text-diff-checker","hash-generator"];
+  return["zip-creator","hash-generator","spy-mode"];
+}
+function tsOpenStaged(id){
+  openTool(id);
+  if(!tsStagedFile)return;
+  var f=tsStagedFile;
+  setTimeout(function(){
+    var input=document.querySelector("#toolBody input[type=file]");
+    if(input&&typeof DataTransfer!=="undefined"){
+      try{var dt=new DataTransfer();dt.items.add(f);input.files=dt.files;
+        input.dispatchEvent(new Event("change",{bubbles:true}));
+        toast("File loaded into the tool ✓");return}catch(e){}
+    }
+    toast("Tool opened — add your file there");
+  },60);
+}
+function tsInitUX(){
+  var home=document.getElementById("homeView");
+  if(!home||document.getElementById("dropAny"))return;
+  var wrap=home.querySelector(".wrap");
+  var sec=document.createElement("section");
+  sec.className="block";sec.id="uxSec";
+  sec.innerHTML='<div class="drop drop-any" id="dropAny" role="button" tabindex="0" aria-label="Drop any file to find matching tools">'
+    +'<strong>📥 Drop anything</strong><span>Drop a file or paste (Ctrl+V) — we detect it locally and suggest matching tools. 0 bytes uploaded.</span></div>'
+    +'<input type="file" id="dropAnyFile" hidden><div id="dropSuggest" style="margin-top:10px"></div>'
+    +'<div id="favSec"></div><div id="recentSec"></div>';
+  var popular=document.getElementById("popularSec");
+  if(popular&&popular.parentNode)popular.parentNode.insertBefore(sec,popular);
+  else if(wrap)wrap.appendChild(sec);
+  var dz=document.getElementById("dropAny"),fi=document.getElementById("dropAnyFile");
+  function handle(file){
+    if(!file)return;tsStagedFile=file;
+    var ids=tsSuggest(file).filter(function(id){return toolById(id)});
+    document.getElementById("dropSuggest").innerHTML='<p class="status ok">✓ Detected “'+esc(file.name||"pasted file")+'” ('+fmtBytes(file.size)+') — open it with:</p>'
+      +'<div class="row" style="gap:8px;flex-wrap:wrap">'+ids.map(function(id){
+        return '<button class="btn" data-suggest="'+id+'">'+esc(toolById(id).name)+"</button>"}).join("")+"</div>";
+    $$("[data-suggest]").forEach(function(b){b.addEventListener("click",function(){tsOpenStaged(b.getAttribute("data-suggest"))})});
+  }
+  dz.addEventListener("click",function(){fi.click()});
+  dz.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fi.click()}});
+  fi.addEventListener("change",function(){handle(fi.files[0]);fi.value=""});
+  ["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over")})});
+  dz.addEventListener("drop",function(e){handle(e.dataTransfer.files&&e.dataTransfer.files[0])});
+  document.addEventListener("paste",function(e){
+    if(currentView.kind!=="home"&&currentView.kind!=="category")return;
+    if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+    var items=(e.clipboardData||{}).items||[];
+    for(var i=0;i<items.length;i++){if(items[i].kind==="file"){handle(items[i].getAsFile());break}}
+  });
+  /* Cmd/Ctrl+K search modal */
+  var modal=document.createElement("div");
+  modal.className="cmdk";modal.id="cmdk";modal.hidden=true;
+  modal.innerHTML='<div class="cmdk-card" role="dialog" aria-modal="true" aria-label="Search tools">'
+    +'<input class="inp" id="cmdkInput" type="search" placeholder="Search '+TOOLS.length+' tools…" aria-label="Search tools">'
+    +'<div class="cmdk-list" id="cmdkList"></div>'
+    +'<p class="status">↑↓ to move · Enter to open · Esc to close</p></div>';
+  document.body.appendChild(modal);
+  var sel=0,results=[];
+  function renderCmdk(){
+    var q=document.getElementById("cmdkInput").value.trim().toLowerCase();
+    results=TOOLS.filter(function(t){return !q||(t.name+" "+t.desc+" "+t.cat+" "+t.keys).toLowerCase().indexOf(q)>-1}).slice(0,12);
+    if(sel>=results.length)sel=0;
+    document.getElementById("cmdkList").innerHTML=results.length?results.map(function(t,i){
+      return '<button class="cmdk-item'+(i===sel?" on":"")+'" data-cmdk="'+t.id+'"><span>'+esc(t.name)+'</span><span class="tag">'+t.cat+"</span></button>"}).join("")
+      :'<p class="status">No tools found.</p>';
+    $$("[data-cmdk]",modal).forEach(function(b){b.addEventListener("click",function(){closeCmdk();openTool(b.getAttribute("data-cmdk"))})});
+  }
+  function openCmdk(){modal.hidden=false;sel=0;document.getElementById("cmdkInput").value="";renderCmdk();
+    setTimeout(function(){document.getElementById("cmdkInput").focus()},30)}
+  function closeCmdk(){modal.hidden=true}
+  document.getElementById("cmdkInput").addEventListener("input",function(){sel=0;renderCmdk()});
+  document.getElementById("cmdkInput").addEventListener("keydown",function(e){
+    if(e.key==="ArrowDown"){e.preventDefault();sel=Math.min(results.length-1,sel+1);renderCmdk()}
+    else if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(0,sel-1);renderCmdk()}
+    else if(e.key==="Enter"&&results[sel]){closeCmdk();openTool(results[sel].id)}
+  });
+  modal.addEventListener("click",function(e){if(e.target===modal)closeCmdk()});
+  document.addEventListener("keydown",function(e){
+    if((e.metaKey||e.ctrlKey)&&String(e.key).toLowerCase()==="k"){e.preventDefault();modal.hidden?openCmdk():closeCmdk()}
+    else if(e.key==="Escape"&&!modal.hidden)closeCmdk();
+  });
+  var search=document.getElementById("searchInput");
+  if(search)search.placeholder="Search "+TOOLS.length+" tools… (Ctrl+K) try “ocr”, “spy”, “regex”, “zip”, “mortgage”";
+}
+function tsRenderFavRecent(){
+  var fav=document.getElementById("favSec"),rec=document.getElementById("recentSec");
+  if(!fav||!rec)return;
+  function section(title,ids){
+    var tools=ids.map(toolById).filter(Boolean);
+    if(!tools.length)return "";
+    return '<div class="sec-head" style="margin-top:22px"><div><h2>'+title+'</h2></div></div><div class="grid">'
+      +tools.map(cardHTML).join("")+"</div>";
+  }
+  fav.innerHTML=section("★ Your Favorites",tsFavs());
+  rec.innerHTML=section("🕘 Recently Used",tsRecent());
+  wireCards(fav);wireCards(rec);
+}
+
+tsInitUX();
 renderHome();
 function routeFromHash(){
   if(TOOLSPY_STATIC)return;
   var h=location.hash||"";
   var m=h.match(/^#\/tool\/([a-z0-9-]+)$/);
   if(m&&toolById(m[1])){if(!(currentView.kind==="tool"&&currentView.id===m[1]))openTool(m[1],true);return}
-  var c=h.match(/^#\/category\/(image|text|pdf|utility|finance)$/i);
+  var c=h.match(/^#\/category\/(image|text|pdf|utility|finance|developer)$/i);
   if(c){var cl=c[1].toLowerCase(),cat=cl==="pdf"?"PDF":cl.charAt(0).toUpperCase()+cl.slice(1);
     if(!(currentView.kind==="category"&&currentView.cat===cat))goHome(cat,true);return}
   if(h==="#/"||h===""||h==="#"){
@@ -8377,7 +9214,7 @@ document.addEventListener("click",function(e){
   if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
   var m=(a.getAttribute("href")||"").match(/^\/p\/([a-z0-9-]+)\.html$/);
   if(!m)return;
-  var cats={"image-tools":"Image","text-tools":"Text","pdf-tools":"PDF","utility-tools":"Utility","finance-tools":"Finance"};
+  var cats={"image-tools":"Image","text-tools":"Text","pdf-tools":"PDF","utility-tools":"Utility","finance-tools":"Finance","developer-tools":"Developer"};
   if(cats[m[1]]){e.preventDefault();goHome(cats[m[1]])}
   else if(toolById(m[1])){e.preventDefault();openTool(m[1])}
 });
