@@ -380,3 +380,5 @@ html body #Attribution1,html body .widget.Attribution{max-width:820px;margin:0 a
 html body #Attribution1 a,html body .widget.Attribution a{color:var(--muted);font-weight:400;text-decoration:none}
 html body #Attribution1 img,html body .widget.Attribution img{max-height:16px;width:auto;height:auto;display:inline-block;vertical-align:middle}
 @media(max-width:480px){html.static-page #toolspy-static-seo{padding:22px 14px 4px}}
+
+html body #Attribution1 svg,html body .widget.Attribution svg{height:16px!important;width:auto!important;max-height:16px!important}
