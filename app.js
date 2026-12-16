@@ -8119,7 +8119,7 @@ var TOOLSPY_STATIC=(function(){try{
   var m=p.match(/^\/p\/([a-z0-9-]+)\.html$/);
   return !!(m&&["about","privacy-policy","contact","disclaimer"].indexOf(m[1])>-1);
 }catch(e){return false}})();
-if(TOOLSPY_STATIC)document.documentElement.classList.add("static-page");
+if(TOOLSPY_STATIC){document.documentElement.classList.add("static-page");var _lm=(location.pathname||"").match(/^\/p\/([a-z0-9-]+)\.html$/);if(_lm&&["about","privacy-policy","contact","disclaimer"].indexOf(_lm[1])>-1)document.documentElement.classList.add("static-legal");}
 function setSEO(o){
   if(TOOLSPY_STATIC)return;
   document.title=o.title;
