@@ -8109,7 +8109,19 @@ function toolSeoDesc(t){
   return d.length>165?t.desc+" Free online, no sign-up.":d;
 }
 function setMeta(id,attr,val){var el=document.getElementById(id);if(el)el.setAttribute(attr,val)}
+/* Static Blogger pages (articles + legal): theme adapter adds
+   .static-page to <html>; pathname check is a fallback. On those
+   pages the SPA must not route or overwrite title/meta. */
+var TOOLSPY_STATIC=(function(){try{
+  if(document.documentElement.classList.contains("static-page"))return true;
+  var p=location.pathname||"";
+  if(/^\/\d{4}\/\d{2}\//.test(p))return true;
+  var m=p.match(/^\/p\/([a-z0-9-]+)\.html$/);
+  return !!(m&&["about","privacy-policy","contact","disclaimer"].indexOf(m[1])>-1);
+}catch(e){return false}})();
+if(TOOLSPY_STATIC)document.documentElement.classList.add("static-page");
 function setSEO(o){
+  if(TOOLSPY_STATIC)return;
   document.title=o.title;
   setMeta("metaDesc","content",o.desc);
   setMeta("metaRobots","content",o.robots||"index,follow,max-image-preview:large,max-snippet:-1");
@@ -8196,7 +8208,7 @@ function cardHTML(t){
     +"<h3>"+esc(t.name)+"</h3><p>"+esc(t.desc)+'</p>'
     +'<span class="meta"><span class="tag">'+t.cat+'</span><span class="open">Open tool →</span></span></a>';
 }
-function wireCards(root){$$("[data-tool]",root).forEach(function(c){c.addEventListener("click",function(e){e.preventDefault();openTool(c.getAttribute("data-tool"))})})}
+function wireCards(root){if(TOOLSPY_STATIC)return;$$("[data-tool]",root).forEach(function(c){c.addEventListener("click",function(e){e.preventDefault();openTool(c.getAttribute("data-tool"))})})}
 function renderHome(){
   var tc=document.getElementById("toolCount");if(tc)tc.textContent=TOOLS.length;
   var pop=TOOLS.filter(function(t){return t.pop});
@@ -8315,6 +8327,7 @@ function openTool(id,skipHash){
 }
 $$("[data-nav]").forEach(function(b){b.addEventListener("click",function(){
   var n=b.getAttribute("data-nav");
+  if(TOOLSPY_STATIC){location.href=(n==="home"||n==="search")?"/":catPath(n);return}
   if(n==="search"){goHome("home");setTimeout(function(){$("#searchInput").focus()},350)}
   else goHome(n);
 })});
@@ -8342,6 +8355,7 @@ if(adAnchorClose)adAnchorClose.addEventListener("click",function(){
 });
 renderHome();
 function routeFromHash(){
+  if(TOOLSPY_STATIC)return;
   var h=location.hash||"";
   var m=h.match(/^#\/tool\/([a-z0-9-]+)$/);
   if(m&&toolById(m[1])){if(!(currentView.kind==="tool"&&currentView.id===m[1]))openTool(m[1],true);return}
@@ -8357,6 +8371,7 @@ function routeFromHash(){
    intercepted and routed in-app (no full reload). Modified clicks
    (ctrl/cmd/shift/middle) keep native behaviour and open the real page. */
 document.addEventListener("click",function(e){
+  if(TOOLSPY_STATIC)return;
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   var a=e.target.closest&&e.target.closest('a[href^="/p/"]');
   if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
