@@ -8294,8 +8294,8 @@ function routeFromHash(){
   var h=location.hash||"";
   var m=h.match(/^#\/tool\/([a-z0-9-]+)$/);
   if(m&&toolById(m[1])){if(!(currentView.kind==="tool"&&currentView.id===m[1]))openTool(m[1],true);return}
-  var c=h.match(/^#\/category\/(image|text|pdf|utility|finance)$/);
-  if(c){var cat=c[1]==="pdf"?"PDF":c[1].charAt(0).toUpperCase()+c[1].slice(1);
+  var c=h.match(/^#\/category\/(image|text|pdf|utility|finance)$/i);
+  if(c){var cl=c[1].toLowerCase(),cat=cl==="pdf"?"PDF":cl.charAt(0).toUpperCase()+cl.slice(1);
     if(!(currentView.kind==="category"&&currentView.cat===cat))goHome(cat,true);return}
   if(h==="#/"||h===""||h==="#"){
     if(currentView.kind!=="home")goHome("home",true);
