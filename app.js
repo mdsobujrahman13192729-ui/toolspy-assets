@@ -1,5 +1,55 @@
 
 "use strict";
+
+/* ---------- theme colors ---------- */
+var TOOLSPY_THEMES=[["forest","Forest"],["ocean","Ocean"],["sunset","Sunset"],["grape","Grape"],["rose","Rose"],["mono","Mono"]];
+function toolspyThemeName(n){for(var i=0;i<TOOLSPY_THEMES.length;i++)if(TOOLSPY_THEMES[i][0]===n)return TOOLSPY_THEMES[i][1];return null}
+function applyToolspyTheme(name,save){
+  if(!toolspyThemeName(name))name="forest";
+  document.documentElement.setAttribute("data-theme",name);
+  if(save){try{localStorage.setItem("toolspy-theme",name)}catch(e){}}
+  var btn=document.getElementById("themeBtn");
+  if(btn)btn.setAttribute("aria-label","Theme color: "+toolspyThemeName(name)+". Change theme color");
+  var opts=document.querySelectorAll(".theme-opt");
+  for(var i=0;i<opts.length;i++){var on=opts[i].getAttribute("data-theme")===name;opts[i].classList.toggle("on",on);opts[i].setAttribute("aria-pressed",on?"true":"false")}
+  return name;
+}
+(function(){
+  var saved="forest";
+  try{saved=localStorage.getItem("toolspy-theme")||"forest"}catch(e){}
+  applyToolspyTheme(saved,false);
+  function buildPicker(){
+    var bar=document.querySelector(".hbar");
+    if(!bar||document.getElementById("themeBtn"))return;
+    var wrap=document.createElement("div");
+    wrap.className="theme-picker";
+    var html='<button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themePanel" aria-label="Theme color"></button>';
+    html+='<div class="theme-panel" id="themePanel" role="group" aria-label="Choose a theme color" hidden><h2>Theme color</h2><div class="theme-opts">';
+    for(var i=0;i<TOOLSPY_THEMES.length;i++){
+      html+='<button type="button" class="theme-opt" data-theme="'+TOOLSPY_THEMES[i][0]+'" aria-pressed="false" aria-label="'+TOOLSPY_THEMES[i][1]+' theme"><span class="theme-dot" data-theme="'+TOOLSPY_THEMES[i][0]+'" aria-hidden="true"></span>'+TOOLSPY_THEMES[i][1]+'<span class="theme-check" aria-hidden="true">&#10003;</span></button>';
+    }
+    html+='</div></div>';
+    wrap.innerHTML=html;
+    bar.appendChild(wrap);
+    var btn=document.getElementById("themeBtn"),panel=document.getElementById("themePanel");
+    applyToolspyTheme(document.documentElement.getAttribute("data-theme")||"forest",false);
+    function setOpen(open){panel.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false")}
+    btn.addEventListener("click",function(ev){ev.stopPropagation();setOpen(panel.hidden)});
+    panel.addEventListener("click",function(ev){ev.stopPropagation()});
+    var opts=panel.querySelectorAll(".theme-opt");
+    for(var j=0;j<opts.length;j++)(function(opt){
+      opt.addEventListener("click",function(){
+        var name=applyToolspyTheme(opt.getAttribute("data-theme"),true);
+        setOpen(false);btn.focus();
+        if(typeof toast==="function")toast("Theme: "+toolspyThemeName(name));
+      });
+    })(opts[j]);
+    document.addEventListener("click",function(){if(!panel.hidden)setOpen(false)});
+    document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!panel.hidden){setOpen(false);btn.focus()}});
+  }
+  if(document.querySelector(".hbar"))buildPicker();
+  else document.addEventListener("DOMContentLoaded",buildPicker);
+})();
 /* ---------- helpers ---------- */
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
