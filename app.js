@@ -8002,7 +8002,8 @@ function adSlot(name,kind){
 /* ---------- SEO: keyword map, meta, schema, breadcrumbs ----------
    Pre-launch scheme: one indexable page per tool at /p/<slug>.html and one
    hub per category at /p/<category>-tools.html (Blogger page URLs). In this
-   demo the same views are addressable as #/tool/<slug> and #/category/<name>,
+   internal links use the real /p/<slug>.html hrefs (clicks intercepted
+   for in-app routing; #/tool/<slug> and #/category/<name> hash routes still work),
    and title/meta/OG/canonical/JSON-LD update per view so the Blogger version
    launches with identical, already-checked values. */
 var SEO_KW={
@@ -8176,8 +8177,8 @@ function relatedTools(t){
   return out.slice(0,6);
 }
 function crumbsHTML(t){
-  return '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/" data-nav="home">Home</a><span aria-hidden="true">›</span>'
-    +'<a href="#/category/'+t.cat.toLowerCase()+'" data-crumb-cat="'+t.cat+'">'+t.cat+' Tools</a><span aria-hidden="true">›</span>'
+  return '<nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-nav="home">Home</a><span aria-hidden="true">›</span>'
+    +'<a href="'+catPath(t.cat)+'" data-crumb-cat="'+t.cat+'">'+t.cat+' Tools</a><span aria-hidden="true">›</span>'
     +'<span aria-current="page">'+esc(t.name)+"</span></nav>";
 }
 var currentView={kind:"home"};
@@ -8189,7 +8190,7 @@ function setHash(h){
 /* ---------- routing & home ---------- */
 var currentCat="All",currentQuery="";
 function cardHTML(t){
-  return '<a class="card" href="#/tool/'+t.id+'" data-tool="'+t.id+'" aria-label="'+esc(t.name)+' — free online tool"><span class="row" style="justify-content:space-between;width:100%">'
+  return '<a class="card" href="'+toolPath(t)+'" data-tool="'+t.id+'" aria-label="'+esc(t.name)+' — free online tool"><span class="row" style="justify-content:space-between;width:100%">'
     +'<span class="tile" style="background:'+t.color+'">'+ICONS[t.icon]+"</span>"
     +'<span class="row" style="gap:6px">'+(t.isNew?'<span class="new-badge">✨ NEW</span>':"")+(t.pop?'<span class="pop-badge">★ POPULAR</span>':"")+'</span></span>'
     +"<h3>"+esc(t.name)+"</h3><p>"+esc(t.desc)+'</p>'
@@ -8200,7 +8201,7 @@ function renderHome(){
   var tc=document.getElementById("toolCount");if(tc)tc.textContent=TOOLS.length;
   var pop=TOOLS.filter(function(t){return t.pop});
   $("#popGrid").innerHTML=pop.map(cardHTML).join("");wireCards($("#popGrid"));
-  $("#popChips").innerHTML=pop.map(function(t){return '<a class="chip" href="#/tool/'+t.id+'" data-tool="'+t.id+'">'+esc(t.name)+"</a>"}).join("");
+  $("#popChips").innerHTML=pop.map(function(t){return '<a class="chip" href="'+toolPath(t)+'" data-tool="'+t.id+'">'+esc(t.name)+"</a>"}).join("");
   wireCards($("#popChips"));
   renderGrid();
   var catCounts={All:TOOLS.length};
@@ -8218,7 +8219,7 @@ function renderHome(){
   [["footImage","Image"],["footText","Text"],["footPdf","PDF"],["footUtil","Utility"],["footFinance","Finance"]].forEach(function(pair){
     var el=document.getElementById(pair[0]);
     el.innerHTML=TOOLS.filter(function(t){return t.cat===pair[1]}).map(function(t){
-      return '<a class="flink" href="#/tool/'+t.id+'" data-tool="'+t.id+'">'+esc(t.name)+"</a>"}).join("");
+      return '<a class="flink" href="'+toolPath(t)+'" data-tool="'+t.id+'">'+esc(t.name)+"</a>"}).join("");
     wireCards(el);
   });
 }
@@ -8301,7 +8302,7 @@ function openTool(id,skipHash){
     +'<section class="howto"><h2 style="font-size:22px;margin:0 0 6px">Frequently asked questions</h2>'
     +t.faq.map(function(f){return '<details class="faq"><summary>'+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>"}).join("")+"</section>"
     +(related.length?'<section class="howto"><h2 style="font-size:22px;margin:0">Related tools</h2><div class="related">'
-      +related.map(function(r){return '<a class="chip" href="#/tool/'+r.id+'" data-tool="'+r.id+'" style="background:var(--surface);color:var(--ink);border-color:var(--line)">'+esc(r.name)+"</a>"}).join("")+"</div></section>":"")
+      +related.map(function(r){return '<a class="chip" href="'+toolPath(r)+'" data-tool="'+r.id+'" style="background:var(--surface);color:var(--ink);border-color:var(--line)">'+esc(r.name)+"</a>"}).join("")+"</div></section>":"")
     +adSlot("tool-bottom","leaderboard");
   $("#backBtn").addEventListener("click",function(){goHome("home")});
   $$("[data-crumb-cat]",$("#toolWrap")).forEach(function(a){
@@ -8352,5 +8353,18 @@ function routeFromHash(){
     else setSEO({title:HOME_SEO.title,desc:HOME_SEO.desc,path:"/",schema:homeSchema()});
   }
 }
+/* Real /p/<slug>.html hrefs for crawlers/right-click; plain left-clicks are
+   intercepted and routed in-app (no full reload). Modified clicks
+   (ctrl/cmd/shift/middle) keep native behaviour and open the real page. */
+document.addEventListener("click",function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="/p/"]');
+  if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+  var m=(a.getAttribute("href")||"").match(/^\/p\/([a-z0-9-]+)\.html$/);
+  if(!m)return;
+  var cats={"image-tools":"Image","text-tools":"Text","pdf-tools":"PDF","utility-tools":"Utility","finance-tools":"Finance"};
+  if(cats[m[1]]){e.preventDefault();goHome(cats[m[1]])}
+  else if(toolById(m[1])){e.preventDefault();openTool(m[1])}
+});
 window.addEventListener("hashchange",routeFromHash);
 routeFromHash();
