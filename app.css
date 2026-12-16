@@ -394,3 +394,6 @@ html body #Attribution1 svg,html body .widget.Attribution svg{height:16px!import
 .cmdk-item.on{border-color:var(--accent,#65a30d);background:var(--surface-muted,rgba(101,163,13,.12))}
 mark{background:#fde68a;color:#111;border-radius:3px;padding:0 1px}
 .mono-out{white-space:pre-wrap;word-break:break-word;background:var(--surface-muted,rgba(0,0,0,.05));border:1px solid var(--line,#ddd);border-radius:12px;padding:12px;min-height:90px;font-size:13px}
+.facts-table{width:100%;border-collapse:collapse;font-size:15px}
+.facts-table th,.facts-table td{text-align:left;padding:8px 10px;border:1px solid var(--line)}
+.facts-table th{width:34%;background:var(--surface)}

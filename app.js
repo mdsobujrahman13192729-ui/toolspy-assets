@@ -345,18 +345,10 @@ var TOOLS=[
   desc:"Crop any image with easy drag handles. Free crop or perfect 1:1, 16:9 and 9:16 shapes for posts and profiles.",
   how:["Upload your image, or tap “Try a sample image”.","Pick a shape: Free, 1:1, 16:9, 9:16, 4:5 or 3:2.","Drag the green box to move it, and drag the round corner handle to resize it.","Tap Download Cropped Image."],
   faq:[["Will cropping reduce quality?","No. The cropped area is saved at full original resolution — nothing is stretched or shrunk."],["What shape should I use for a profile picture?","1:1 (square) fits almost every profile. 9:16 fits full-screen stories and phone wallpapers."],["Is my image uploaded?","No. Cropping happens inside your browser and the file never leaves your device."]]},
- {id:"add-text-to-image",name:"Add Text / Watermark to Image",cat:"Image",icon:"watermark",color:"#9333ea",pop:0,keys:"add text image watermark caption write on photo meme text overlay",
-  desc:"Write text or a watermark on any photo. Choose position, size, colour and opacity, then download.",
-  how:["Upload your image, or try the sample image.","Type your text or watermark.","Pick position, size, colour and opacity — the preview updates live.","Download your finished image."],
-  faq:[["How do I make a light watermark?","Use white text, bottom-right position, and opacity around 40–60% so it protects the photo without hiding it."],["Can I add more than one line?","Yes — press Enter in the text box for a new line."],["Is my photo uploaded?","No. Everything is drawn on your device."]]},
  {id:"photo-filters",name:"Photo Filters & Effects",cat:"Image",icon:"filter",color:"#e11d48",pop:0,keys:"photo filter effects brightness contrast saturation grayscale sepia blur edit photo",
   desc:"Make photos pop with brightness, contrast, saturation, grayscale, sepia and blur — plus one-tap presets.",
   how:["Upload your photo, or try the sample image.","Tap a preset like Vivid, Mono or Vintage, or move the sliders yourself.","Tap Reset any time to start over.","Download your edited photo."],
   faq:[["Does editing change my original photo?","No. Your original stays untouched; you download a new edited copy."],["Which preset suits dull photos?","Vivid raises colour and contrast together. A little brightness plus saturation fixes most flat photos."],["Is my photo uploaded?","No. Filters run inside your browser."]]},
- {id:"color-palette-extractor",name:"Color Palette Extractor",cat:"Image",icon:"palette",color:"#db2777",pop:0,keys:"color palette extractor dominant colours from image hex codes design",
-  desc:"Pull the main colours out of any image as HEX codes — perfect for design, branding and matching outfits.",
-  how:["Upload your image, or try the sample image.","The main colours appear with HEX codes and how much of the image each covers.","Tap any colour to copy its HEX code, or copy the whole palette."],
-  faq:[["How many colours do I get?","Choose 6, 8 or 12 main colours. Fewer colours give a cleaner palette for design work."],["What is a HEX code?","A code like #65A30D that websites and design apps use to show an exact colour."],["Is my image uploaded?","No. Colours are read inside your browser."]]},
  {id:"favicon-generator",name:"Favicon Generator",cat:"Image",icon:"favicon",color:"#b45309",pop:0,keys:"favicon generator ico png website icon 16x16 32x32 apple touch icon",
   desc:"Turn any image or logo into website favicons: PNG 16, 32, 48 and 180 px, plus a real .ico file.",
   how:["Upload your logo or image — a square image works best.","Check the previews at each size.","Download the PNG sizes you need, the Apple touch icon (180 px), or the .ico file."],
@@ -377,10 +369,6 @@ var TOOLS=[
   desc:"Remove repeated lines from any list in one tap, with trim and ignore-case options and clear counts.",
   how:["Paste your list, one item per line.","Choose options: trim spaces, ignore upper/lower case, remove empty lines.","Tap Remove Duplicates, then copy or download the clean list."],
   faq:[["Which copy is kept?","The first time each line appears is kept, so your original order is preserved."],["What does ignore case do?","“Apple” and “apple” count as the same line, so only the first stays."],["Is my list uploaded?","No. Cleaning happens inside your browser."]]},
- {id:"lorem-ipsum-generator",name:"Lorem Ipsum Generator",cat:"Text",icon:"lorem",color:"#57534e",pop:0,keys:"lorem ipsum generator placeholder dummy text paragraphs",
-  desc:"Generate placeholder Lorem Ipsum text by paragraphs, sentences or words for designs and mockups.",
-  how:["Choose paragraphs, sentences or words.","Pick how many you need.","Tap Generate, then copy the text into your design."],
-  faq:[["What is Lorem Ipsum for?","It is classic placeholder text that shows how a design will look before the real words are ready."],["Can it start with “Lorem ipsum”?","Yes — keep the start option on and the first sentence begins with the traditional words."],["Is there a word count?","Yes, the exact count is shown under the generated text."]]},
  {id:"age-calculator",name:"Age Calculator",cat:"Utility",icon:"age",color:"#65a30d",pop:1,keys:"age calculator date of birth how old years months days birthday",
   desc:"Find your exact age in years, months and days — plus total days lived and days until your next birthday.",
   how:["Pick your date of birth.","Optionally change the “calculate at” date (today is filled in).","Your exact age, total days and next birthday appear instantly."],
@@ -397,10 +385,6 @@ var TOOLS=[
   desc:"Generate random version-4 UUIDs in bulk using your device's secure random source. Copy or download.",
   how:["Choose how many UUIDs you need (1–100).","Tap Generate UUIDs.","Copy them all, tap one to copy it, or download as .txt."],
   faq:[["What is a UUID?","A 128-bit unique ID like 550e8400-e29b-41d4-a716-446655440000, used to label records without clashes."],["Are these truly random?","Yes — version 4 UUIDs from your device's secure random generator, the same source browsers use for security."],["Can two UUIDs collide?","Practically never. The random space is so large that duplicates are effectively impossible."]]},
- {id:"morse-code-translator",name:"Morse Code Translator",cat:"Utility",icon:"morse",color:"#92400e",pop:0,keys:"morse code translator encode decode sos alphabet beep",
-  desc:"Translate text to Morse code and Morse back to text, with a full reference chart and sound playback.",
-  how:["Type your message, or paste Morse code with dots, dashes and spaces.","Tap Text → Morse or Morse → Text.","Copy the result, or tap Play Sound to hear the Morse beeps."],
-  faq:[["How are words separated in Morse?","Letters are separated by a space and words by “ / ”. This translator uses that standard both ways."],["Which characters work?","Letters, numbers and common punctuation. Unsupported characters are skipped and reported."],["What is SOS in Morse?","··· −−− ··· — try it with the sample button."]]},
  {id:"url-encoder",name:"URL Encoder / Decoder",cat:"Utility",icon:"link",color:"#2563eb",pop:0,keys:"url encoder decoder percent encoding encodeURIComponent link",
   desc:"Encode text safely for links or decode percent-encoded URLs, in component or full-URL mode.",
   how:["Paste your text or encoded URL.","Choose component mode (one value) or full-URL mode (whole link).","Tap Encode or Decode, then copy the result."],
@@ -410,10 +394,6 @@ var TOOLS=[
   desc:"Add classic top and bottom meme text to any image. Choose size and colour, then download a PNG.",
   how:["Upload your image, or tap “Try a sample image”.","Type the top text and bottom text.","Adjust text size and colour — the preview updates live.","Tap Download Meme PNG."],
   faq:[["What makes meme text readable?","Big bold letters with a dark outline stay readable on any photo. Keep the outline on for busy images."],["Can I use only top text?","Yes — leave the bottom box empty and only the top text is drawn."],["Is my image uploaded?","No. The meme is drawn inside your browser."]]},
- {id:"photo-collage-maker",name:"Photo Collage Maker",cat:"Image",icon:"collage",color:"#7c3aed",pop:0,keys:"photo collage maker grid combine images layout maker",
-  desc:"Combine 2 to 9 photos into one collage. Pick a grid or strip layout, gap and background colour.",
-  how:["Add 2 to 9 images, or tap “Add sample images” to test.","Choose a layout: auto grid, columns, or a strip.","Set the gap and background colour.","Tap Download Collage PNG."],
-  faq:[["Will my photos be stretched?","No. Each photo fills its square by cropping the edges, never by stretching."],["How many photos can I use?","Between 2 and 9. Extra images beyond 9 are ignored."],["Is anything uploaded?","No. The collage is built inside your browser."]]},
  {id:"gif-maker",name:"GIF Maker",cat:"Image",icon:"gif",color:"#db2777",pop:1,keys:"gif maker animated gif create frames animation maker",
   desc:"Turn a set of images into a real looping animated GIF. Set the frame speed and size, then download.",
   how:["Add at least 2 images — they become the animation frames in order.","Set frame delay (speed) and GIF width.","Tap Create & Download GIF.","Open the downloaded file to see it loop."],
@@ -422,18 +402,10 @@ var TOOLS=[
   desc:"Hide faces, plates or private details. Blur or pixelate the whole image or just a selected area.",
   how:["Upload your image, or try the sample image.","Choose Blur or Pixelate, and whole image or selected area.","Drag the green box over the part to hide and set the strength.","Download the protected image."],
   faq:[["Blur or pixelate — which hides better?","Strong pixelate is hardest to undo. Use a high strength for faces and number plates."],["Can I hide more than one area?","Download once, then run the result through again for a second area."],["Is my image uploaded?","No — important for private photos. Everything happens on your device."]]},
- {id:"rotate-flip-image",name:"Rotate & Flip Image",cat:"Image",icon:"rotate",color:"#0d9488",pop:0,keys:"rotate image flip mirror turn sideways fix orientation",
-  desc:"Fix sideways photos. Rotate in 90° steps, flip horizontally or vertically, then download.",
-  how:["Upload your image, or try the sample image.","Tap rotate left or right, or flip horizontal / vertical.","Check the preview and new size.","Tap Download."],
-  faq:[["Will quality drop?","No. Pixels are rearranged, not recompressed, and the download is a lossless PNG."],["What size is the result?","Rotating 90° swaps width and height. Flipping keeps the same size."],["Is my image uploaded?","No. It is turned inside your browser."]]},
  {id:"social-media-resizer",name:"Social Media Image Resizer",cat:"Image",icon:"social",color:"#2563eb",pop:0,keys:"social media resize instagram post story youtube thumbnail facebook x pinterest exact size",
   desc:"Resize to exact platform sizes — posts, stories, thumbnails and pins. Crop to fill or fit with background.",
   how:["Upload your image, or try the sample image.","Pick the exact size preset you need.","Choose Crop to fill (no bars) or Fit whole image (background bars).","Download at the exact pixel size."],
   faq:[["Crop or fit — which should I choose?","Crop fills the whole frame and trims edges. Fit shows your whole image with background colour filling the rest."],["Is the download really the exact size?","Yes — for example a story preset downloads at exactly 1080 × 1920 px."],["Is my image uploaded?","No. Resizing happens inside your browser."]]},
- {id:"image-color-picker",name:"Image Color Picker",cat:"Image",icon:"picker",color:"#d97706",pop:0,keys:"color picker from image hex rgb eyedropper pick colour photo",
-  desc:"Tap any point in an image to get its exact colour as HEX, RGB and HSL. Copy in one tap.",
-  how:["Upload your image, or try the sample image.","Tap or click the exact spot whose colour you want.","Copy the HEX, RGB or HSL value.","Picked colours are kept in a list below for reuse."],
-  faq:[["How exact is the colour?","It reads the true pixel from the original image, not the smaller preview."],["What is a HEX code?","A code like #FEF08A that websites and design apps use for an exact colour."],["Is my image uploaded?","No. Colours are read inside your browser."]]},
  {id:"svg-to-png",name:"SVG to PNG Converter",cat:"Image",icon:"svg",color:"#65a30d",pop:0,keys:"svg to png converter vector logo transparent convert",
   desc:"Convert SVG logos and icons to PNG at the size you need, keeping the transparent background.",
   how:["Upload an .svg file, paste SVG code, or try the sample SVG.","Choose the PNG width.","Tap Convert & Download PNG."],
@@ -454,14 +426,6 @@ var TOOLS=[
   desc:"Turn any title into a clean URL slug for blogs and pages, with separator and length options.",
   how:["Type or paste your title.","Choose hyphen or underscore, and options like removing small words.","Copy the slug into your blog or page link."],
   faq:[["What is a slug?","The readable part of a link, like my-first-post in example.com/my-first-post."],["What happens to accents?","Letters like é become e, so links stay clean and safe everywhere."],["Why remove small words?","Shorter slugs are easier to read and share. It is optional."]]},
- {id:"number-to-words",name:"Number to Words",cat:"Text",icon:"numwords",color:"#9333ea",pop:0,keys:"number to words spell number cheque check amount words converter",
-  desc:"Spell any number in English words, including decimals and money-style wording for cheques.",
-  how:["Type a number, for example 1250.75.","Choose plain number or money wording.","Copy the words."],
-  faq:[["How large can the number be?","Up to hundreds of quadrillions, plus decimals of any length."],["What is money wording?","It writes dollars and cents, the way amounts are written on cheques: one thousand two hundred fifty dollars and seventy-five cents."],["Are negatives supported?","Yes — they start with “minus”."]]},
- {id:"binary-translator",name:"Binary Translator",cat:"Text",icon:"binary",color:"#334155",pop:0,keys:"binary translator text to binary binary to text code converter",
-  desc:"Translate text to binary code and binary back to text, with full support for every character.",
-  how:["Type your text and tap Text → Binary, or paste binary and tap Binary → Text.","Each character becomes 8 bits (0s and 1s).","Copy the result."],
-  faq:[["Why 8 bits per character?","Text is stored as bytes. Letters, emoji and other scripts use one or more bytes each."],["What if my binary is broken?","You get a clear error pointing at the problem instead of wrong text."],["Is my text uploaded?","No. Translation happens inside your browser."]]},
  {id:"scientific-calculator",name:"Scientific Calculator",cat:"Utility",icon:"sci",color:"#111827",pop:0,keys:"scientific calculator sin cos tan log sqrt power expression maths",
   desc:"A full scientific calculator: trig, logs, roots and powers, with degree/radian mode and history.",
   how:["Type an expression or tap the keys, for example sin(30)+sqrt(16).","Tap = or press Enter for the answer.","Tap any history result to reuse it."],
@@ -482,10 +446,6 @@ var TOOLS=[
   desc:"A precise stopwatch with laps, plus a countdown timer with a clear finish signal.",
   how:["Stopwatch: tap Start, Lap to record split times, Pause and Reset as needed.","Timer: set minutes and seconds or tap a preset.","Tap Start — you get a clear signal when time is up."],
   faq:[["How precise is the stopwatch?","It shows hundredths of a second and keeps true time even if the display refreshes slowly."],["Will the timer beep?","Yes, a short beep plus an on-screen “Time is up” message, if your sound is on."],["Does it keep running if I switch tools?","Keep this tool open while timing; leaving the tool stops the display."]]},
- {id:"random-number-generator",name:"Random Number Generator",cat:"Utility",icon:"dice",color:"#7c3aed",pop:0,keys:"random number generator pick numbers lottery draw unique range",
-  desc:"Generate random numbers in any range — one or many, with a no-repeats option for draws.",
-  how:["Set the smallest and largest numbers.","Choose how many numbers, and tick No repeats for a fair draw.","Tap Generate, then copy the result."],
-  faq:[["Are the numbers truly random?","Yes — they come from your device secure random source, the same one used for passwords."],["What does no repeats do?","Every number appears at most once, like drawing balls from a bag."],["Can I sort the result?","Yes — tick Sort smallest first."]]},
  {id:"mortgage-calculator",name:"Mortgage Calculator",cat:"Finance",icon:"home",color:"#0f766e",pop:1,isNew:1,keys:"mortgage calculator home loan monthly payment house interest down payment",
   desc:"Work out your monthly home-loan payment, total interest and payoff summary from price, deposit, rate and term.",
   how:["Enter the home price and your down payment.","Add the yearly interest rate and loan term in years.","Optionally add yearly tax, insurance and HOA fees.","See the monthly payment, total interest and payoff summary update instantly."],
@@ -502,10 +462,6 @@ var TOOLS=[
   desc:"Convert pay between hourly, weekly, monthly and yearly using your hours per week and weeks per year.",
   how:["Enter a pay amount and choose whether it is hourly, weekly, monthly or yearly.","Set your hours per week and weeks per year.","See the equivalent pay for every period at once."],
   faq:[["How is monthly pay worked out?","Yearly pay divided by 12, so monthly figures match the yearly total exactly."],["Does it include tax?","No. This converts gross pay between periods; tax depends on your own situation."],["Is my data stored?","No. Nothing leaves your browser."]]},
- {id:"tip-calculator",name:"Tip Calculator",cat:"Finance",icon:"percent",color:"#d97706",pop:0,isNew:1,keys:"tip calculator restaurant bill split percentage gratuity",
-  desc:"Work out the tip, the total bill and each person's share — with a round-up option for easy paying.",
-  how:["Enter the bill amount.","Pick a tip percentage or type your own.","Set how many people are splitting, and tick round-up if you like.","See the tip, total and amount per person."],
-  faq:[["How much should I tip?","Customs vary by place and service. The preset buttons cover the most common choices."],["What does round-up do?","It rounds each person's share up to a whole amount and shows the new total and effective tip."],["Is my data stored?","No. It all happens on your device."]]},
  {id:"vat-sales-tax-calculator",name:"VAT / Sales Tax Calculator",cat:"Finance",icon:"receipt",color:"#7c3aed",pop:0,isNew:1,keys:"vat calculator sales tax add remove tax percentage net gross",
   desc:"Add tax to a price, or remove tax from a total to find the net amount — any rate, instantly.",
   how:["Choose Add Tax or Remove Tax.","Enter the amount and the tax rate.","Read the net amount, tax amount and total."],
@@ -514,10 +470,6 @@ var TOOLS=[
   desc:"Create a clean invoice with line items, tax and discount, preview it, and download a real PDF.",
   how:["Fill in your details and your client's details.","Add line items with quantity and price.","Set discount and tax percentages and pick a currency symbol.","Check the preview, then download the PDF invoice."],
   faq:[["Is the download a real PDF?","Yes — a proper PDF file you can email or print, created entirely in your browser."],["How are totals calculated?","Subtotal first, then discount, then tax on the discounted amount."],["Is my business data uploaded?","No. The invoice is built on your device and nothing is stored."]]},
- {id:"fuel-cost-calculator",name:"Fuel Cost Calculator",cat:"Finance",icon:"fuel",color:"#ea580c",pop:0,isNew:1,keys:"fuel cost calculator trip petrol gas mileage mpg consumption journey",
-  desc:"Estimate trip fuel cost from distance, consumption and fuel price — metric and imperial modes.",
-  how:["Choose imperial (miles and mpg) or metric (km and litres per 100 km).","Enter the distance, your vehicle consumption and the fuel price.","See fuel needed, total cost and cost per distance unit."],
-  faq:[["Where do I find my consumption?","Your vehicle dashboard or manual usually shows average mpg or litres per 100 km."],["Does it include other trip costs?","No — fuel only, so you can add tolls, parking and food separately."],["Is my data stored?","No. Everything is calculated locally."]]},
  {id:"calorie-tdee-calculator",name:"Calorie / TDEE Calculator",cat:"Utility",icon:"flame",color:"#e11d48",pop:0,isNew:1,keys:"calorie calculator tdee bmr daily calories weight loss maintenance",
   desc:"Estimate your daily calorie needs (BMR and TDEE) with maintain, lose and gain targets.",
   how:["Enter age, sex, weight and height.","Pick your activity level.","Read your BMR, daily needs and calorie targets."],
@@ -534,10 +486,6 @@ var TOOLS=[
   desc:"Find your current weighted grade and exactly what you need on the final exam to hit your target.",
   how:["Add each graded category with its weight and your grade.","Enter the final exam weight and your target grade.","See your current grade and the final-exam score needed."],
   faq:[["What if the needed score is over 100?","The calculator says so honestly — that target cannot be reached, and shows the best possible result."],["Should weights add up to 100?","Yes, including the final exam. A warning appears if they do not."],["Is my data stored?","No. Everything is worked out on your device."]]},
- {id:"typing-speed-test",name:"Typing Speed Test",cat:"Text",icon:"keyboard",color:"#334155",pop:0,isNew:1,keys:"typing speed test wpm words per minute accuracy keyboard practice",
-  desc:"Test your typing speed and accuracy with timed passages. See words per minute as you type.",
-  how:["Pick a time limit, or just start typing — the clock starts on your first key.","Type the passage as accurately as you can.","Finish to see your words per minute and accuracy, then restart or try a new passage."],
-  faq:[["How is WPM calculated?","Correct characters divided by 5, divided by minutes typed — the standard measure."],["What counts as an error?","Any character that does not match the passage, including missing spaces."],["Is my typing stored?","No. The test runs entirely in your browser."]]},
  {id:"citation-generator",name:"Citation Generator",cat:"Text",icon:"book",color:"#92400e",pop:0,isNew:1,keys:"citation generator apa mla chicago bibliography reference book website",
   desc:"Create book and website citations in APA, MLA and Chicago styles, ready to copy.",
   how:["Choose Book or Website.","Fill in the author, year, title and source details.","Copy the citation in the style you need."],
@@ -546,14 +494,6 @@ var TOOLS=[
   desc:"Turn plain text into stylish Unicode fonts — bold, script, circled and more — tap to copy.",
   how:["Type or paste your text.","Browse the styles as they update live.","Tap Copy on the style you like and paste it anywhere."],
   faq:[["Is this a real font?","No — these are special Unicode characters, so they paste into most apps and profiles."],["Why do some letters look plain?","A few styles have no symbol for certain letters or numbers, so the plain character is kept."],["Is my text stored?","No. Conversion happens on your device."]]},
- {id:"emoji-picker",name:"Emoji Picker",cat:"Text",icon:"smile",color:"#d97706",pop:0,isNew:1,keys:"emoji picker copy paste search smileys symbols",
-  desc:"Search and copy emojis by category or keyword. Tap any emoji to copy it instantly.",
-  how:["Search by keyword, like “heart” or “cat”, or pick a category.","Tap an emoji to copy it.","Paste it wherever you like. Recently used emojis appear at the top."],
-  faq:[["Why does an emoji look different when pasted?","Each device and app draws emojis in its own style, but it is the same character."],["Are my recent emojis saved?","Only while this page is open — nothing is stored or uploaded."],["Can I copy several?","Tap one, paste it, then tap the next. Your recent row keeps favourites handy."]]},
- {id:"business-name-generator",name:"Business Name Generator",cat:"Text",icon:"bulb",color:"#b45309",pop:0,isNew:1,keys:"business name generator company name ideas brand startup naming",
-  desc:"Generate unique business name ideas from a keyword, industry and style. Star your favourites.",
-  how:["Type a keyword for your business.","Pick an industry and a style.","Generate ideas, star favourites, and copy the ones you like."],
-  faq:[["Are the names unique?","Each generated list has no repeats, and every name includes your keyword."],["Can I use a name commercially?","Check trademark and domain availability before committing to any name."],["Is my keyword stored?","No. Names are generated in your browser."]]},
  {id:"merge-pdf",name:"Merge PDF",cat:"PDF",icon:"layers",color:"#dc2626",pop:1,isNew:1,keys:"merge pdf combine pdf files join documents pdf merger",
   desc:"Combine several PDF files into one, in your chosen order. Private — files never leave your device.",
   how:["Add two or more PDF files, or tap “Try sample PDFs” to test.","Reorder with the up and down buttons, or remove a file.","Tap Merge & Download to get one combined PDF."],
@@ -690,7 +630,67 @@ var TOOLS=[
  {id:"og-image-maker",name:"OG Image Maker",cat:"Developer",icon:"social",color:"#9a3412",pop:0,isNew:1,keys:"og image maker open graph social share thumbnail 1200x630",
   desc:"Design a 1200×630 social share image with title, subtitle and brand colours.",
   how:["Type your title and subtitle.","Pick background and text colours.","Download the PNG and add it as your og:image."],
-  faq:[["What size is an OG image?","1200×630 pixels is the recommended size for link previews."],["Can I add my logo?","Use your brand name in the footer line; the design keeps text large and readable in feeds."]]}
+  faq:[["What size is an OG image?","1200×630 pixels is the recommended size for link previews."],["Can I add my logo?","Use your brand name in the footer line; the design keeps text large and readable in feeds."]]},
+ {id:"morse-code-translator",name:"Morse Code Translator",cat:"Utility",icon:"morse",color:"#92400e",pop:0,keys:"morse code translator encode decode sos alphabet beep",
+  desc:"Translate text to Morse code and Morse back to text, with a full reference chart and sound playback.",
+  how:["Type your message, or paste Morse code with dots, dashes and spaces.","Tap Text → Morse or Morse → Text.","Copy the result, or tap Play Sound to hear the Morse beeps."],
+  faq:[["How are words separated in Morse?","Letters are separated by a space and words by “ / ”. This translator uses that standard both ways."],["Which characters work?","Letters, numbers and common punctuation. Unsupported characters are skipped and reported."],["What is SOS in Morse?","··· −−− ··· — try it with the sample button."]]},
+ {id:"binary-translator",name:"Binary Translator",cat:"Text",icon:"binary",color:"#334155",pop:0,keys:"binary translator text to binary binary to text code converter",
+  desc:"Translate text to binary code and binary back to text, with full support for every character.",
+  how:["Type your text and tap Text → Binary, or paste binary and tap Binary → Text.","Each character becomes 8 bits (0s and 1s).","Copy the result."],
+  faq:[["Why 8 bits per character?","Text is stored as bytes. Letters, emoji and other scripts use one or more bytes each."],["What if my binary is broken?","You get a clear error pointing at the problem instead of wrong text."],["Is my text uploaded?","No. Translation happens inside your browser."]]},
+ {id:"lorem-ipsum-generator",name:"Lorem Ipsum Generator",cat:"Text",icon:"lorem",color:"#57534e",pop:0,keys:"lorem ipsum generator placeholder dummy text paragraphs",
+  desc:"Generate placeholder Lorem Ipsum text by paragraphs, sentences or words for designs and mockups.",
+  how:["Choose paragraphs, sentences or words.","Pick how many you need.","Tap Generate, then copy the text into your design."],
+  faq:[["What is Lorem Ipsum for?","It is classic placeholder text that shows how a design will look before the real words are ready."],["Can it start with “Lorem ipsum”?","Yes — keep the start option on and the first sentence begins with the traditional words."],["Is there a word count?","Yes, the exact count is shown under the generated text."]]},
+ {id:"number-to-words",name:"Number to Words",cat:"Text",icon:"numwords",color:"#9333ea",pop:0,keys:"number to words spell number cheque check amount words converter",
+  desc:"Spell any number in English words, including decimals and money-style wording for cheques.",
+  how:["Type a number, for example 1250.75.","Choose plain number or money wording.","Copy the words."],
+  faq:[["How large can the number be?","Up to hundreds of quadrillions, plus decimals of any length."],["What is money wording?","It writes dollars and cents, the way amounts are written on cheques: one thousand two hundred fifty dollars and seventy-five cents."],["Are negatives supported?","Yes — they start with “minus”."]]},
+ {id:"business-name-generator",name:"Business Name Generator",cat:"Text",icon:"bulb",color:"#b45309",pop:0,isNew:1,keys:"business name generator company name ideas brand startup naming",
+  desc:"Generate unique business name ideas from a keyword, industry and style. Star your favourites.",
+  how:["Type a keyword for your business.","Pick an industry and a style.","Generate ideas, star favourites, and copy the ones you like."],
+  faq:[["Are the names unique?","Each generated list has no repeats, and every name includes your keyword."],["Can I use a name commercially?","Check trademark and domain availability before committing to any name."],["Is my keyword stored?","No. Names are generated in your browser."]]},
+ {id:"add-text-to-image",name:"Add Text / Watermark to Image",cat:"Image",icon:"watermark",color:"#9333ea",pop:0,keys:"add text image watermark caption write on photo meme text overlay",
+  desc:"Write text or a watermark on any photo. Choose position, size, colour and opacity, then download.",
+  how:["Upload your image, or try the sample image.","Type your text or watermark.","Pick position, size, colour and opacity — the preview updates live.","Download your finished image."],
+  faq:[["How do I make a light watermark?","Use white text, bottom-right position, and opacity around 40–60% so it protects the photo without hiding it."],["Can I add more than one line?","Yes — press Enter in the text box for a new line."],["Is my photo uploaded?","No. Everything is drawn on your device."]]},
+ {id:"rotate-flip-image",name:"Rotate & Flip Image",cat:"Image",icon:"rotate",color:"#0d9488",pop:0,keys:"rotate image flip mirror turn sideways fix orientation",
+  desc:"Fix sideways photos. Rotate in 90° steps, flip horizontally or vertically, then download.",
+  how:["Upload your image, or try the sample image.","Tap rotate left or right, or flip horizontal / vertical.","Check the preview and new size.","Tap Download."],
+  faq:[["Will quality drop?","No. Pixels are rearranged, not recompressed, and the download is a lossless PNG."],["What size is the result?","Rotating 90° swaps width and height. Flipping keeps the same size."],["Is my image uploaded?","No. It is turned inside your browser."]]},
+ {id:"emoji-picker",name:"Emoji Picker",cat:"Text",icon:"smile",color:"#d97706",pop:0,keys:"emoji picker copy paste search smileys symbols",
+  desc:"Search and copy emojis by category or keyword. Tap any emoji to copy it instantly.",
+  how:["Search by keyword, like “heart” or “cat”, or pick a category.","Tap an emoji to copy it.","Paste it wherever you like. Recently used emojis appear at the top."],
+  faq:[["Why does an emoji look different when pasted?","Each device and app draws emojis in its own style, but it is the same character."],["Are my recent emojis saved?","Only while this page is open — nothing is stored or uploaded."],["Can I copy several?","Tap one, paste it, then tap the next. Your recent row keeps favourites handy."]]} ,
+ {id:"typing-speed-test",name:"Typing Speed Test",cat:"Text",icon:"keyboard",color:"#334155",pop:0,keys:"typing speed test wpm words per minute accuracy keyboard practice",
+  desc:"Test your typing speed and accuracy with timed passages. See words per minute as you type.",
+  how:["Pick a time limit, or just start typing — the clock starts on your first key.","Type the passage as accurately as you can.","Finish to see your words per minute and accuracy, then restart or try a new passage."],
+  faq:[["How is WPM calculated?","Correct characters divided by 5, divided by minutes typed — the standard measure."],["What counts as an error?","Any character that does not match the passage, including missing spaces."],["Is my typing stored?","No. The test runs entirely in your browser."]]} ,
+ {id:"color-palette-extractor",name:"Color Palette Extractor",cat:"Image",icon:"palette",color:"#db2777",pop:0,keys:"color palette extractor dominant colours from image hex codes design",
+  desc:"Pull the main colours out of any image as HEX codes — perfect for design, branding and matching outfits.",
+  how:["Upload your image, or try the sample image.","The main colours appear with HEX codes and how much of the image each covers.","Tap any colour to copy its HEX code, or copy the whole palette."],
+  faq:[["How many colours do I get?","Choose 6, 8 or 12 main colours. Fewer colours give a cleaner palette for design work."],["What is a HEX code?","A code like #65A30D that websites and design apps use to show an exact colour."],["Is my image uploaded?","No. Colours are read inside your browser."]]} ,
+ {id:"image-color-picker",name:"Image Color Picker",cat:"Image",icon:"picker",color:"#d97706",pop:0,keys:"color picker from image hex rgb eyedropper pick colour photo",
+  desc:"Tap any point in an image to get its exact colour as HEX, RGB and HSL. Copy in one tap.",
+  how:["Upload your image, or try the sample image.","Tap or click the exact spot whose colour you want.","Copy the HEX, RGB or HSL value.","Picked colours are kept in a list below for reuse."],
+  faq:[["How exact is the colour?","It reads the true pixel from the original image, not the smaller preview."],["What is a HEX code?","A code like #FEF08A that websites and design apps use for an exact colour."],["Is my image uploaded?","No. Colours are read inside your browser."]]} ,
+ {id:"photo-collage-maker",name:"Photo Collage Maker",cat:"Image",icon:"collage",color:"#7c3aed",pop:0,keys:"photo collage maker grid combine images layout maker",
+  desc:"Combine 2 to 9 photos into one collage. Pick a grid or strip layout, gap and background colour.",
+  how:["Add 2 to 9 images, or tap “Add sample images” to test.","Choose a layout: auto grid, columns, or a strip.","Set the gap and background colour.","Tap Download Collage PNG."],
+  faq:[["Will my photos be stretched?","No. Each photo fills its square by cropping the edges, never by stretching."],["How many photos can I use?","Between 2 and 9. Extra images beyond 9 are ignored."],["Is anything uploaded?","No. The collage is built inside your browser."]]} ,
+ {id:"random-number-generator",name:"Random Number Generator",cat:"Utility",icon:"dice",color:"#7c3aed",pop:0,keys:"random number generator pick numbers lottery draw unique range",
+  desc:"Generate random numbers in any range — one or many, with a no-repeats option for draws.",
+  how:["Set the smallest and largest numbers.","Choose how many numbers, and tick No repeats for a fair draw.","Tap Generate, then copy the result."],
+  faq:[["Are the numbers truly random?","Yes — they come from your device secure random source, the same one used for passwords."],["What does no repeats do?","Every number appears at most once, like drawing balls from a bag."],["Can I sort the result?","Yes — tick Sort smallest first."]]} ,
+ {id:"tip-calculator",name:"Tip Calculator",cat:"Finance",icon:"percent",color:"#d97706",pop:0,keys:"tip calculator restaurant bill split percentage gratuity",
+  desc:"Work out the tip, the total bill and each person's share — with a round-up option for easy paying.",
+  how:["Enter the bill amount.","Pick a tip percentage or type your own.","Set how many people are splitting, and tick round-up if you like.","See the tip, total and amount per person."],
+  faq:[["How much should I tip?","Customs vary by place and service. The preset buttons cover the most common choices."],["What does round-up do?","It rounds each person's share up to a whole amount and shows the new total and effective tip."],["Is my data stored?","No. It all happens on your device."]]} ,
+ {id:"fuel-cost-calculator",name:"Fuel Cost Calculator",cat:"Finance",icon:"fuel",color:"#ea580c",pop:0,keys:"fuel cost calculator trip petrol gas mileage mpg consumption journey",
+  desc:"Estimate trip fuel cost from distance, consumption and fuel price — metric and imperial modes.",
+  how:["Choose imperial (miles and mpg) or metric (km and litres per 100 km).","Enter the distance, your vehicle consumption and the fuel price.","See fuel needed, total cost and cost per distance unit."],
+  faq:[["Where do I find my consumption?","Your vehicle dashboard or manual usually shows average mpg or litres per 100 km."],["Does it include other trip costs?","No — fuel only, so you can add tolls, parking and food separately."],["Is my data stored?","No. Everything is calculated locally."]]}
 
 ];
 function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null}
@@ -1580,73 +1580,6 @@ BUILDERS["image-cropper"]=function(root){
   });
 };
 
-BUILDERS["add-text-to-image"]=function(root){
-  imageToolShell(root,"wm",
-    '<label class="flabel" for="wmText">Your text / watermark</label>'
-    +'<textarea class="inp" id="wmText" style="min-height:74px" placeholder="Type text here…">© My Photo</textarea>'
-    +'<div class="cols" style="margin-top:14px"><div><label class="flabel" for="wmPos">Position</label>'
-    +'<select class="inp" id="wmPos"><option value="bottom-right" selected>Bottom right</option><option value="bottom-left">Bottom left</option>'
-    +'<option value="bottom-center">Bottom centre</option><option value="center">Centre</option><option value="top-right">Top right</option>'
-    +'<option value="top-left">Top left</option><option value="top-center">Top centre</option></select></div>'
-    +'<div><label class="flabel" for="wmColor">Text colour</label><input class="inp" id="wmColor" type="color" value="#ffffff" style="padding:6px;height:48px"></div></div>'
-    +'<label class="flabel" for="wmSize" style="margin-top:14px">Text size: <span id="wmSizeV">6</span>% of image width</label>'
-    +'<input type="range" id="wmSize" min="2" max="18" value="6">'
-    +'<label class="flabel" for="wmOpacity">Opacity: <span id="wmOpacityV">85</span>%</label>'
-    +'<input type="range" id="wmOpacity" min="10" max="100" value="85">'
-    +'<div class="checkrow"><label><input type="checkbox" id="wmBold" checked> Bold text</label>'
-    +'<label><input type="checkbox" id="wmShadow" checked> Shadow / outline</label></div>'
-    +'<div class="row mt"><button class="btn primary" id="wmGo" disabled>⬇ Download Image with Text</button>'
-    +'<select class="inp" id="wmFmt" style="width:auto;min-height:46px" aria-label="Download format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>');
-  var state=wireImageTool(root,"wm",function(){$("#wmGo",root).disabled=false;preview()});
-  function draw(canvas){
-    var img=state.loaded.img;canvas.width=state.loaded.width;canvas.height=state.loaded.height;
-    var x=canvas.getContext("2d");
-    var fmt=$("#wmFmt",root).value;
-    if(fmt==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,canvas.width,canvas.height)}
-    x.drawImage(img,0,0);
-    var text=$("#wmText",root).value;if(!text.trim())return;
-    var size=Math.max(10,canvas.width*(+$("#wmSize",root).value)/100);
-    x.font=($("#wmBold",root).checked?"800 ":"600 ")+size+"px Arial, sans-serif";
-    x.globalAlpha=+$("#wmOpacity",root).value/100;
-    x.fillStyle=$("#wmColor",root).value;
-    if($("#wmShadow",root).checked){x.shadowColor="rgba(0,0,0,.65)";x.shadowBlur=size/6;x.shadowOffsetY=size/18}
-    var lines=text.split("\n"),lh=size*1.25,pad=size*0.7,pos=$("#wmPos",root).value;
-    var blockH=lh*lines.length;
-    lines.forEach(function(line,i){
-      var w=x.measureText(line).width,px,py;
-      if(pos.indexOf("left")>-1)px=pad;else if(pos.indexOf("right")>-1)px=canvas.width-pad-w;else px=(canvas.width-w)/2;
-      if(pos.indexOf("top")===0)py=pad+size+i*lh;
-      else if(pos==="center")py=(canvas.height-blockH)/2+size+i*lh;
-      else py=canvas.height-pad-blockH+size+i*lh;
-      x.fillText(line,px,py);
-    });
-    x.globalAlpha=1;
-  }
-  function preview(){
-    if(!state.loaded)return;
-    var c=document.createElement("canvas");draw(c);
-    var scale=Math.min(1,900/c.width);
-    var pc=document.createElement("canvas");pc.width=Math.round(c.width*scale);pc.height=Math.round(c.height*scale);
-    pc.getContext("2d").drawImage(c,0,0,pc.width,pc.height);
-    $("#wmOut",root).innerHTML='<img class="preview" alt="Preview with text added" src="'+pc.toDataURL("image/png")+'">'
-      +'<p class="status" style="text-align:center">Live preview · download is full size '+c.width+" × "+c.height+" px</p>";
-    $("#wmStatus",root).className="status ok";$("#wmStatus",root).textContent="Preview updated ✓ Adjust anything, then download.";
-  }
-  ["wmText","wmPos","wmColor","wmSize","wmOpacity","wmBold","wmShadow","wmFmt"].forEach(function(id){
-    $("#"+id,root).addEventListener("input",function(){
-      $("#wmSizeV",root).textContent=$("#wmSize",root).value;
-      $("#wmOpacityV",root).textContent=$("#wmOpacity",root).value;
-      preview();
-    });
-  });
-  $("#wmGo",root).addEventListener("click",function(){
-    if(!state.loaded)return;
-    if(!$("#wmText",root).value.trim()){$("#wmStatus",root).className="status err";$("#wmStatus",root).textContent="Type the text or watermark first — the box above is empty.";$("#wmText",root).focus();return}
-    var c=document.createElement("canvas");draw(c);
-    var fmt=$("#wmFmt",root).value;
-    downloadCanvas(c,baseName(state.file,"image")+"-with-text"+(fmt==="image/jpeg"?".jpg":".png"),fmt,0.92);
-  });
-};
 
 BUILDERS["photo-filters"]=function(root){
   var sliders=[["fltBright","Brightness",0,200,100,"%"],["fltContrast","Contrast",0,200,100,"%"],
@@ -1707,50 +1640,6 @@ BUILDERS["photo-filters"]=function(root){
   });
 };
 
-BUILDERS["color-palette-extractor"]=function(root){
-  imageToolShell(root,"pal",
-    '<div class="cols"><div><label class="flabel" for="palCount">Number of colours</label>'
-    +'<select class="inp" id="palCount"><option value="6">6 colours</option><option value="8" selected>8 colours</option><option value="12">12 colours</option></select></div>'
-    +'<div style="display:flex;align-items:end;gap:10px"><button class="btn" id="palCopyAll" disabled style="flex:1">📋 Copy Whole Palette</button>'
-    +'<button class="btn dark" id="palDl" disabled style="flex:1">⬇ Download .txt</button></div></div>');
-  var palette=[];
-  var state=wireImageTool(root,"pal",function(){extract()});
-  function extract(){
-    if(!state.loaded)return;
-    var img=state.loaded.img,count=+$("#palCount",root).value;
-    var s=160,scale=Math.min(1,s/Math.max(img.naturalWidth,img.naturalHeight));
-    var c=imgToCanvas(img,Math.max(1,Math.round(img.naturalWidth*scale)),Math.max(1,Math.round(img.naturalHeight*scale)));
-    var d=c.getContext("2d").getImageData(0,0,c.width,c.height).data,map={},total=0;
-    for(var i=0;i<d.length;i+=4){
-      if(d[i+3]<128)continue;
-      var r=d[i]&0xE0,g=d[i+1]&0xE0,b=d[i+2]&0xE0,k=r+","+g+","+b;
-      if(!map[k])map[k]={n:0,r:0,g:0,b:0};
-      map[k].n++;map[k].r+=d[i];map[k].g+=d[i+1];map[k].b+=d[i+2];total++;
-    }
-    palette=Object.keys(map).map(function(k){return map[k]})
-      .sort(function(a,b){return b.n-a.n}).slice(0,count).map(function(m){
-        var r=Math.round(m.r/m.n),g=Math.round(m.g/m.n),b=Math.round(m.b/m.n);
-        function hx(n){return ("0"+n.toString(16)).slice(-2)}
-        return {hex:("#"+hx(r)+hx(g)+hx(b)).toUpperCase(),rgb:"rgb("+r+", "+g+", "+b+")",pct:total?(m.n/total*100):0};
-      });
-    $("#palOut",root).innerHTML='<h4 style="margin:4px 0 12px;font-size:15px">🎨 Main colours <span style="color:var(--muted);font-weight:400">(tap a code to copy)</span></h4>'
-      +'<div class="swatches">'+palette.map(function(p){
-        return '<div class="swatch" style="width:104px"><i style="background:'+p.hex+';height:64px"></i>'
-          +'<button data-copy="'+p.hex+'" class="mono">'+p.hex+'</button>'
-          +'<small style="color:var(--muted)">'+p.pct.toFixed(1)+'% of image</small></div>';
-      }).join("")+"</div>"
-      +'<div class="mono-out" style="margin-top:16px">'+esc(palette.map(function(p){return p.hex+"  "+p.rgb+"  "+p.pct.toFixed(1)+"%"}).join("\n"))+"</div>";
-    wireCopyButtons($("#palOut",root));
-    $("#palCopyAll",root).disabled=false;$("#palDl",root).disabled=false;
-    $("#palStatus",root).className="status ok";
-    $("#palStatus",root).textContent="Palette extracted ✓ "+palette.length+" colours found, most common first.";
-  }
-  $("#palCount",root).addEventListener("change",extract);
-  $("#palCopyAll",root).addEventListener("click",function(){
-    if(palette.length)copyText(palette.map(function(p){return p.hex}).join(", "),"Palette copied ✓")});
-  $("#palDl",root).addEventListener("click",function(){
-    if(palette.length)downloadText(palette.map(function(p){return p.hex+"  "+p.rgb+"  "+p.pct.toFixed(1)+"%"}).join("\n"),"color-palette.txt")});
-};
 
 BUILDERS["favicon-generator"]=function(root){
   imageToolShell(root,"fav",
@@ -2113,78 +2002,6 @@ BUILDERS["duplicate-line-remover"]=function(root){
   run();
 };
 
-BUILDERS["lorem-ipsum-generator"]=function(root){
-  root.innerHTML='<div class="panel"><div class="cols">'
-    +'<div><label class="flabel" for="loremType">Generate</label>'
-    +'<select class="inp" id="loremType"><option value="paragraphs" selected>Paragraphs</option>'
-    +'<option value="sentences">Sentences</option><option value="words">Words</option></select></div>'
-    +'<div><label class="flabel" for="loremCount">How many</label>'
-    +'<input class="inp" id="loremCount" type="number" min="1" max="100" value="3"></div></div>'
-    +'<div class="checkrow"><label><input type="checkbox" id="loremStart" checked> Start with “Lorem ipsum dolor sit amet…”</label></div>'
-    +'<div class="row mt"><button class="btn primary" id="loremGo">✍ Generate Text</button>'
-    +'<button class="btn dark" id="loremCopy">📋 Copy Text</button>'
-    +'<button class="btn" id="loremDl">⬇ Download .txt</button></div>'
-    +'<p class="status" id="loremStatus"></p>'
-    +'<textarea class="inp" id="loremOut" style="min-height:220px;margin-top:12px" readonly placeholder="Placeholder text appears here"></textarea></div>';
-  var WORDS=("lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore "
-    +"et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea "
-    +"commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur "
-    +"excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum "
-    +"perspiciatis unde omnis iste natus error voluptatem accusantium doloremque laudantium totam rem aperiam "
-    +"eaque ipsa quae ab illo inventore veritatis quasi architecto beatae vitae dicta explicabo nemo enim").split(" ");
-  function pick(){return WORDS[Math.floor(Math.random()*WORDS.length)]}
-  function sentence(first){
-    if(first&&$("#loremStart",root).checked)
-      return "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
-    var n=6+Math.floor(Math.random()*10),words=[];
-    for(var i=0;i<n;i++)words.push(pick());
-    var s=words.join(" ");
-    if(n>9&&Math.random()<0.6){
-      var cut=3+Math.floor(Math.random()*(n-6));
-      s=words.slice(0,cut).join(" ")+", "+words.slice(cut).join(" ");
-    }
-    return s.charAt(0).toUpperCase()+s.slice(1)+".";
-  }
-  function generate(){
-    var type=$("#loremType",root).value;
-    var count=Math.max(1,Math.min(100,parseInt($("#loremCount",root).value,10)||1));
-    $("#loremCount",root).value=count;
-    var text="";
-    if(type==="words"){
-      var words=[];
-      if($("#loremStart",root).checked){
-        var start="Lorem ipsum dolor sit amet consectetur adipiscing elit".split(" ");
-        words=start.slice(0,Math.min(count,start.length));
-      }
-      while(words.length<count)words.push(pick());
-      text=words.join(" ");
-      text=text.charAt(0).toUpperCase()+text.slice(1)+".";
-    }else if(type==="sentences"){
-      var ss=[];for(var i=0;i<count;i++)ss.push(sentence(i===0));
-      text=ss.join(" ");
-    }else{
-      var paras=[];
-      for(var p=0;p<count;p++){
-        var n=3+Math.floor(Math.random()*4),ps=[];
-        for(var k=0;k<n;k++)ps.push(sentence(p===0&&k===0));
-        paras.push(ps.join(" "));
-      }
-      text=paras.join("\n\n");
-    }
-    $("#loremOut",root).value=text;
-    var wc=text.trim().split(/\s+/).length;
-    $("#loremStatus",root).className="status ok";
-    $("#loremStatus",root).textContent="✓ Generated "+count+" "+type+" · "+wc+" words · "+text.length+" characters.";
-  }
-  $("#loremGo",root).addEventListener("click",generate);
-  ["loremType","loremCount","loremStart"].forEach(function(id){
-    $("#"+id,root).addEventListener("change",generate)});
-  $("#loremCopy",root).addEventListener("click",function(){
-    var v=$("#loremOut",root).value;if(v)copyText(v,"Placeholder text copied ✓");else toast("Generate text first")});
-  $("#loremDl",root).addEventListener("click",function(){
-    var v=$("#loremOut",root).value;if(v)downloadText(v,"lorem-ipsum.txt");else toast("Generate text first")});
-  generate();
-};
 
 /* ---------- builders batch 2: utility ---------- */
 BUILDERS["age-calculator"]=function(root){
@@ -2404,101 +2221,6 @@ BUILDERS["uuid-generator"]=function(root){
   gen();
 };
 
-BUILDERS["morse-code-translator"]=function(root){
-  var MAP={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",
-    K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",
-    V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..","0":"-----","1":".----","2":"..---","3":"...--",
-    "4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.",
-    ".":".-.-.-",",":"--..--","?":"..--..","'":".----.","!":"-.-.--","/":"-..-.","(":"-.--.",")":"-.--.-",
-    "&":".-...",";":"-.-.-.","=":"-...-","+":".-.-.","-":"-....-","_":"..--.-",'"':".-..-.",
-    "$":"...-..-","@":".--.-.",":":"---..."};
-  var REV={};Object.keys(MAP).forEach(function(k){REV[MAP[k]]=k});
-  root.innerHTML='<div class="panel"><label class="flabel" for="morseIn">Text or Morse code</label>'
-    +'<textarea class="inp" id="morseIn" style="min-height:110px" placeholder="Type a message, or paste Morse like ... --- ...">SOS HELP</textarea>'
-    +'<div class="row mt"><button class="btn primary" id="morseEnc">Text → Morse</button>'
-    +'<button class="btn" id="morseDec">Morse → Text</button>'
-    +'<button class="btn" id="morseSwap">⇅ Swap</button>'
-    +'<button class="btn" id="morsePlay">🔊 Play Sound</button></div>'
-    +'<label class="flabel" for="morseOut" style="margin-top:18px">Result</label>'
-    +'<textarea class="inp mono" id="morseOut" style="min-height:110px" readonly placeholder="Translation appears here"></textarea>'
-    +'<div class="row mt"><button class="btn dark" id="morseCopy">📋 Copy Result</button></div>'
-    +'<p class="status" id="morseStatus">Letters are separated by a space, words by “ / ”.</p>'
-    +'<h4 style="margin:20px 0 10px;font-size:14px">Morse reference</h4><div class="kv">'
-    +"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").map(function(ch){
-      return '<div class="k" style="text-align:center"><small>'+ch+'</small><b class="mono">'+MAP[ch]+"</b></div>";
-    }).join("")+"</div></div>";
-  var inp=$("#morseIn",root),out=$("#morseOut",root),st=$("#morseStatus",root);
-  function encode(){
-    var skipped=[],words=inp.value.toUpperCase().trim().split(/\s+/).filter(Boolean);
-    var encoded=words.map(function(word){
-      return word.split("").map(function(ch){
-        if(MAP[ch])return MAP[ch];
-        skipped.push(ch);return "";
-      }).filter(Boolean).join(" ");
-    }).filter(Boolean).join(" / ");
-    out.value=encoded;
-    st.className="status "+(encoded?"ok":"err");
-    st.textContent=encoded
-      ?"✓ Encoded to Morse."+(skipped.length?" Skipped unsupported: "+skipped.join(" "):"")
-      :"Nothing to encode — type a message first.";
-  }
-  function decode(){
-    var unknown=[];
-    var text=inp.value.trim().split(/\s*\/\s*/).map(function(word){
-      return word.trim().split(/\s+/).filter(Boolean).map(function(code){
-        code=code.replace(/·/g,".").replace(/[−–—]/g,"-");
-        if(REV[code])return REV[code];
-        unknown.push(code);return "�";
-      }).join("");
-    }).join(" ");
-    out.value=text;
-    st.className="status "+(unknown.length?"err":"ok");
-    st.textContent=unknown.length
-      ?"Decoded, but these codes are not valid Morse: "+unknown.join(", ")
-      :"✓ Decoded to text.";
-  }
-  $("#morseEnc",root).addEventListener("click",encode);
-  $("#morseDec",root).addEventListener("click",decode);
-  $("#morseSwap",root).addEventListener("click",function(){
-    var t=inp.value;inp.value=out.value;out.value=t;toast("Swapped")});
-  $("#morseCopy",root).addEventListener("click",function(){
-    if(out.value)copyText(out.value,"Copied ✓");else toast("Translate something first")});
-  var audioCtx=null,playing=false;
-  $("#morsePlay",root).addEventListener("click",function(){
-    var code=/^[.\-\s\/]+$/.test(inp.value.trim())&&/[.-]/.test(inp.value)?inp.value.trim():out.value.trim();
-    if(!/^[.\-\s\/]+$/.test(code)||!/[.-]/.test(code)){
-      encode();code=out.value.trim();
-    }
-    if(!code){toast("Nothing to play yet");return}
-    if(playing){toast("Already playing…");return}
-    try{
-      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==="suspended")audioCtx.resume();
-      playing=true;st.textContent="🔊 Playing Morse sound…";
-      var unit=0.09,t=audioCtx.currentTime+0.05;
-      code.split("").forEach(function(ch){
-        if(ch==="."||ch==="-"){
-          var dur=ch==="."?unit:unit*3;
-          var osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-          osc.frequency.value=650;osc.type="sine";
-          gain.gain.setValueAtTime(0.0001,t);
-          gain.gain.exponentialRampToValueAtTime(0.25,t+0.01);
-          gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-          osc.connect(gain);gain.connect(audioCtx.destination);
-          osc.start(t);osc.stop(t+dur+0.02);
-          t+=dur+unit;
-        }else if(ch==="/"){t+=unit*4}
-        else if(ch===" "){t+=unit*2}
-      });
-      setTimeout(function(){playing=false;st.className="status ok";st.textContent="✓ Playback finished."},
-        Math.max(300,(t-audioCtx.currentTime)*1000));
-    }catch(e){
-      playing=false;st.className="status err";
-      st.textContent="Sound playback is not available in this browser.";
-    }
-  });
-  encode();
-};
 
 BUILDERS["url-encoder"]=function(root){
   root.innerHTML='<div class="panel"><label class="flabel" for="urlIn">Text or URL</label>'
@@ -2801,58 +2523,6 @@ BUILDERS["meme-generator"]=function(root){
   });
 };
 
-BUILDERS["photo-collage-maker"]=function(root){
-  root.innerHTML=multiDropHTML("col","Add images for collage","Add sample images")
-    +'<div class="panel"><h3>2 · Layout &amp; download</h3>'
-    +'<div class="cols"><div><label class="flabel" for="colLayout">Layout</label>'
-    +'<select class="inp" id="colLayout"><option value="auto" selected>Auto grid</option><option value="2">2 columns</option>'
-    +'<option value="3">3 columns</option><option value="striph">Horizontal strip</option><option value="stripv">Vertical strip</option></select></div>'
-    +'<div><label class="flabel" for="colBg">Background / gap colour</label>'
-    +'<input class="inp" id="colBg" type="color" value="#ffffff" style="padding:6px;height:48px"></div></div>'
-    +'<label class="flabel" for="colGap" style="margin-top:14px">Gap: <span id="colGapV">16</span> px</label>'
-    +'<input type="range" id="colGap" min="0" max="60" value="16">'
-    +'<div class="row mt"><button class="btn primary" id="colGo" disabled>⬇ Download Collage PNG</button></div>'
-    +'<div id="colOut" style="margin-top:16px"></div><p class="status" id="colStatus">Add at least 2 images (up to 9) to make a collage.</p></div>';
-  var items=[];items=wireMultiDrop(root,"col",9,[0,1,2,3],function(){preview()});
-  function draw(){
-    var n=items.length,layout=$("#colLayout",root).value,gap=+$("#colGap",root).value,cell=600;
-    var cols,rows;
-    if(layout==="striph"){cols=n;rows=1}
-    else if(layout==="stripv"){cols=1;rows=n}
-    else if(layout==="2"||layout==="3"){cols=Math.min(+layout,n);rows=Math.ceil(n/cols)}
-    else{cols=Math.ceil(Math.sqrt(n));rows=Math.ceil(n/cols)}
-    var c=document.createElement("canvas");
-    c.width=cols*cell+(cols+1)*gap;c.height=rows*cell+(rows+1)*gap;
-    var x=c.getContext("2d");
-    x.fillStyle=$("#colBg",root).value;x.fillRect(0,0,c.width,c.height);
-    items.forEach(function(p,i){
-      var cx=gap+(i%cols)*(cell+gap),cy=gap+Math.floor(i/cols)*(cell+gap);
-      coverDraw(x,p.img,cx,cy,cell,cell);
-    });
-    return c;
-  }
-  function preview(){
-    $("#colGapV",root).textContent=$("#colGap",root).value;
-    var ok=items.length>=2;
-    $("#colGo",root).disabled=!ok;
-    if(!ok){$("#colOut",root).innerHTML="";
-      $("#colStatus",root).className="status";
-      $("#colStatus",root).textContent=items.length?"Add at least one more image (2 minimum).":"Add at least 2 images (up to 9) to make a collage.";
-      return}
-    var c=draw();
-    $("#colOut",root).innerHTML=previewCanvasHTML(c,"Collage preview","Live preview · download is full size");
-    paintPreview(root);
-    $("#colStatus",root).className="status ok";
-    $("#colStatus",root).textContent=items.length+" photos · collage will download at "+c.width+" × "+c.height+" px.";
-  }
-  ["colLayout","colBg","colGap"].forEach(function(id){$("#"+id,root).addEventListener("input",preview)});
-  $("#colGo",root).addEventListener("click",function(){
-    if(items.length<2)return;
-    var c=draw();
-    downloadCanvas(c,"collage-"+items.length+"-photos-"+c.width+"x"+c.height+".png","image/png");
-    $("#colStatus",root).textContent="Collage downloaded ✓ "+c.width+" × "+c.height+" px PNG.";
-  });
-};
 
 BUILDERS["gif-maker"]=function(root){
   root.innerHTML=multiDropHTML("gif","Add images as GIF frames","Add sample frames")
@@ -3031,54 +2701,6 @@ BUILDERS["blur-pixelate-image"]=function(root){
   });
 };
 
-BUILDERS["rotate-flip-image"]=function(root){
-  imageToolShell(root,"rot",
-    '<div class="toggles">'
-    +'<button class="tgl" id="rotLeft">↺ Rotate left 90°</button>'
-    +'<button class="tgl" id="rotRight">↻ Rotate right 90°</button>'
-    +'<button class="tgl" id="rotFlipH">⇋ Flip horizontal</button>'
-    +'<button class="tgl" id="rotFlipV">⇵ Flip vertical</button>'
-    +'<button class="tgl" id="rotReset">Reset</button></div>'
-    +'<p class="status" id="rotState">No rotation or flip yet.</p>'
-    +'<div class="row mt"><button class="btn primary" id="rotGo" disabled>⬇ Download Rotated Image</button></div>');
-  var angle=0,flipH=false,flipV=false;
-  var state=wireImageTool(root,"rot",function(){$("#rotGo",root).disabled=false;preview()});
-  function draw(canvas){
-    var W=state.loaded.width,H=state.loaded.height,swap=angle===90||angle===270;
-    canvas.width=swap?H:W;canvas.height=swap?W:H;
-    var x=canvas.getContext("2d");
-    x.translate(canvas.width/2,canvas.height/2);
-    x.rotate(angle*Math.PI/180);
-    x.scale(flipH?-1:1,flipV?-1:1);
-    x.drawImage(state.loaded.img,-W/2,-H/2);
-    return canvas;
-  }
-  function preview(){
-    if(!state.loaded)return;
-    var c=draw(document.createElement("canvas"));
-    $("#rotOut",root).innerHTML=previewCanvasHTML(c,"Rotated image preview","Live preview · download is full size");
-    paintPreview(root);
-    $("#rotState",root).textContent="Rotation "+angle+"°"+(flipH?" · flipped horizontal":"")+(flipV?" · flipped vertical":"")
-      +" · result "+c.width+" × "+c.height+" px";
-    $("#rotStatus",root).className="status ok";
-    $("#rotStatus",root).textContent="Preview updated ✓ Download when it looks right.";
-  }
-  $("#rotLeft",root).addEventListener("click",function(){angle=(angle+270)%360;preview()});
-  $("#rotRight",root).addEventListener("click",function(){angle=(angle+90)%360;preview()});
-  $("#rotFlipH",root).addEventListener("click",function(){flipH=!flipH;this.classList.toggle("on",flipH);preview()});
-  $("#rotFlipV",root).addEventListener("click",function(){flipV=!flipV;this.classList.toggle("on",flipV);preview()});
-  $("#rotReset",root).addEventListener("click",function(){
-    angle=0;flipH=false;flipV=false;
-    $("#rotFlipH",root).classList.remove("on");$("#rotFlipV",root).classList.remove("on");
-    preview();toast("Rotation reset");
-  });
-  $("#rotGo",root).addEventListener("click",function(){
-    if(!state.loaded)return;
-    var c=draw(document.createElement("canvas"));
-    downloadCanvas(c,baseName(state.file,"image")+"-rotated-"+c.width+"x"+c.height+".png","image/png");
-    $("#rotStatus",root).textContent="Downloaded ✓ "+c.width+" × "+c.height+" px PNG.";
-  });
-};
 
 BUILDERS["social-media-resizer"]=function(root){
   var PRESETS=[
@@ -3139,78 +2761,6 @@ BUILDERS["social-media-resizer"]=function(root){
   });
 };
 
-BUILDERS["image-color-picker"]=function(root){
-  imageToolShell(root,"pick",
-    '<p class="status" style="margin-top:0">Tap or click anywhere on the image above to pick that exact colour.</p>'
-    +'<div class="row"><button class="btn" id="pickCentre" disabled>◎ Pick centre colour</button></div>'
-    +'<div class="cols" style="margin-top:14px"><div><label class="flabel" for="pickX">Across image (%)</label>'
-    +'<input class="inp" id="pickX" type="number" min="0" max="100" step="any" value="77"></div>'
-    +'<div><label class="flabel" for="pickY">Down image (%)</label>'
-    +'<input class="inp" id="pickY" type="number" min="0" max="100" step="any" value="23"></div></div>'
-    +'<div class="row mt"><button class="btn" id="pickPos" disabled>🎯 Pick colour at position</button></div>'
-    +'<div id="pickResult" style="margin-top:16px"></div>'
-    +'<h3 style="margin:20px 0 10px;font-size:15px">Picked colours</h3><div class="swatches" id="pickHistory">'
-    +'<p class="status" style="margin:0">Nothing picked yet.</p></div>');
-  var picked=[];
-  function hex2(n){return ("0"+n.toString(16)).slice(-2)}
-  function toHsl(r,g,b){
-    r/=255;g/=255;b/=255;
-    var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
-    if(mx!==mn){var d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);
-      if(mx===r)h=((g-b)/d+(g<b?6:0));else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}
-    return "hsl("+Math.round(h)+", "+Math.round(s*100)+"%, "+Math.round(l*100)+"%)";
-  }
-  function show(r,g,b){
-    var hex=("#"+hex2(r)+hex2(g)+hex2(b)).toUpperCase();
-    var rgb="rgb("+r+", "+g+", "+b+")",hsl=toHsl(r,g,b);
-    $("#pickResult",root).innerHTML='<div class="row" style="align-items:stretch">'
-      +'<span style="width:84px;min-height:84px;border-radius:14px;border:1px solid var(--line);background:'+hex+'" aria-hidden="true"></span>'
-      +'<div style="flex:1;min-width:220px">'
-      +'<div class="find" style="margin-top:0"><span class="mono"><b>'+hex+'</b></span><button class="btn sm" data-copy="'+hex+'">Copy HEX</button></div>'
-      +'<div class="find"><span class="mono">'+rgb+'</span><button class="btn sm" data-copy="'+rgb+'">Copy RGB</button></div>'
-      +'<div class="find"><span class="mono">'+hsl+'</span><button class="btn sm" data-copy="'+hsl+'">Copy HSL</button></div>'
-      +"</div></div>";
-    wireCopyButtons($("#pickResult",root));
-    if(picked.indexOf(hex)<0){picked.unshift(hex);picked=picked.slice(0,12)}
-    $("#pickHistory",root).innerHTML=picked.map(function(h){
-      return '<span class="swatch"><i style="background:'+h+'"></i><button data-copy="'+h+'" title="Copy '+h+'">'+h+"</button></span>";
-    }).join("");
-    wireCopyButtons($("#pickHistory",root));
-    $("#pickStatus",root).className="status ok";
-    $("#pickStatus",root).textContent="Picked "+hex+" ✓ Tap another spot or copy a value.";
-  }
-  function pickAt(fx,fy){
-    if(!state.loaded)return;
-    var W=state.loaded.width,H=state.loaded.height;
-    var px=Math.max(0,Math.min(W-1,Math.floor(fx*W)));
-    var py=Math.max(0,Math.min(H-1,Math.floor(fy*H)));
-    var c=document.createElement("canvas");c.width=1;c.height=1;
-    var x=c.getContext("2d");
-    x.drawImage(state.loaded.img,px,py,1,1,0,0,1,1);
-    var d=x.getImageData(0,0,1,1).data;
-    var marker=$("#pickMarker",root);
-    if(marker){marker.style.left=(fx*100)+"%";marker.style.top=(fy*100)+"%";marker.style.display="block"}
-    show(d[0],d[1],d[2]);
-  }
-  var state=wireImageTool(root,"pick",function(){
-    $("#pickCentre",root).disabled=false;$("#pickPos",root).disabled=false;
-    $("#pickPrev",root).innerHTML='<div style="position:relative;line-height:0;max-width:900px;margin:0 auto">'
-      +'<img class="preview" id="pickImg" alt="Tap to pick a colour" src="'+state.loaded.url+'" style="cursor:crosshair;width:100%">'
-      +'<span id="pickMarker" style="display:none;position:absolute;width:26px;height:26px;border:3px solid #fff;'
-      +'outline:2px solid #111;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none"></span></div>';
-    $("#pickImg",root).addEventListener("click",function(e){
-      var r=this.getBoundingClientRect();
-      pickAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
-    });
-    $("#pickStatus",root).textContent="Image ready ✓ Tap any spot to pick its colour.";
-  });
-  $("#pickCentre",root).addEventListener("click",function(){pickAt(0.5,0.5)});
-  $("#pickPos",root).addEventListener("click",function(){
-    var x=Math.max(0,Math.min(100,parseFloat($("#pickX",root).value)||0))/100;
-    var y=Math.max(0,Math.min(100,parseFloat($("#pickY",root).value)||0))/100;
-    pickAt(x,y);
-  });
-};
 
 BUILDERS["svg-to-png"]=function(root){
   root.innerHTML='<div class="panel"><h3>1 · Add your SVG</h3>'
@@ -3593,144 +3143,7 @@ BUILDERS["slug-generator"]=function(root){
   });
 };
 
-BUILDERS["number-to-words"]=function(root){
-  root.innerHTML='<div class="panel"><div class="cols">'
-    +'<div><label class="flabel" for="nwIn">Number</label>'
-    +'<input class="inp" id="nwIn" type="text" inputmode="decimal" value="1250.75"></div>'
-    +'<div><label class="flabel" for="nwStyle">Style</label>'
-    +'<select class="inp" id="nwStyle"><option value="plain">Plain number</option>'
-    +'<option value="money" selected>Money (dollars and cents)</option></select></div></div>'
-    +'<div class="row mt">'+[42,100,1000,1000000].map(function(n){
-      return '<button class="hash-chip" data-nw="'+n+'">'+n.toLocaleString("en-US")+"</button>"}).join("")+'</div>'
-    +'<label class="flabel" style="margin-top:18px">In words</label>'
-    +'<div class="big-out" id="nwOut" aria-live="polite" style="font-family:inherit;font-size:19px"></div>'
-    +'<div class="row mt"><button class="btn primary" id="nwCopy">📋 Copy Words</button></div>'
-    +'<p class="status" id="nwStatus"></p></div>';
-  var ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve",
-    "thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
-  var TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
-  var SCALES=["","thousand","million","billion","trillion","quadrillion"];
-  function under1000(n){
-    var parts=[];
-    if(n>=100){parts.push(ONES[Math.floor(n/100)]+" hundred");n%=100}
-    if(n>=20){parts.push(TENS[Math.floor(n/10)]+(n%10?"-"+ONES[n%10]:""))}
-    else if(n>0)parts.push(ONES[n]);
-    return parts.join(" ");
-  }
-  function intWords(digits){
-    digits=digits.replace(/^0+(?=\d)/,"");
-    if(digits==="0")return "zero";
-    if(digits.length>SCALES.length*3)return null;
-    var groups=[];
-    while(digits.length>3){groups.unshift(digits.slice(-3));digits=digits.slice(0,-3)}
-    groups.unshift(digits);
-    var parts=[];
-    groups.forEach(function(g,i){
-      var n=parseInt(g,10);if(!n)return;
-      var scale=SCALES[groups.length-1-i];
-      parts.push(under1000(n)+(scale?" "+scale:""));
-    });
-    return parts.join(" ");
-  }
-  function convert(){
-    var raw=$("#nwIn",root).value.trim().replace(/,/g,"");
-    var out=$("#nwOut",root),st=$("#nwStatus",root);
-    var m=raw.match(/^(-?)(\d*)(?:\.(\d*))?$/);
-    if(!raw||!m||(!m[2]&&!m[3])){
-      out.textContent="—";st.className="status err";
-      st.textContent="Type a number like 1250.75 (commas are fine).";
-      return "";
-    }
-    var neg=m[1]==="-",intPart=m[2]||"0",frac=m[3]||"";
-    var intW=intWords(intPart);
-    if(intW===null){
-      out.textContent="—";st.className="status err";
-      st.textContent="That number is too large — up to hundreds of quadrillions is supported.";
-      return "";
-    }
-    var words;
-    if($("#nwStyle",root).value==="money"){
-      var cents=parseInt((frac+"00").slice(0,2),10);
-      var extra=frac.length>2&&/[1-9]/.test(frac.slice(2));
-      words=intW+(intPart.replace(/^0+(?=\d)/,"")==="1"?" dollar":" dollars");
-      if(cents>0||frac)words+=" and "+intWords(String(cents))+(cents===1?" cent":" cents");
-      if(extra)words+=" (rounded to the nearest cent)";
-    }else{
-      words=intW;
-      if(frac)words+=" point "+frac.split("").map(function(d){return ONES[+d]}).join(" ");
-    }
-    if(neg&&(intW!=="zero"||/[1-9]/.test(frac)))words="minus "+words;
-    words=words.charAt(0).toUpperCase()+words.slice(1);
-    out.textContent=words;
-    st.className="status ok";st.textContent="✓ "+raw+" in words.";
-    return words;
-  }
-  ["nwIn","nwStyle"].forEach(function(id){$("#"+id,root).addEventListener("input",convert)});
-  $$("[data-nw]",root).forEach(function(b){b.addEventListener("click",function(){
-    $("#nwIn",root).value=b.getAttribute("data-nw");convert();
-  })});
-  convert();
-  $("#nwCopy",root).addEventListener("click",function(){
-    var w=convert();
-    if(w)copyText(w,"Words copied ✓");else toast("Fix the number first");
-  });
-};
 
-BUILDERS["binary-translator"]=function(root){
-  root.innerHTML='<div class="panel"><label class="flabel" for="binIn">Text or binary</label>'
-    +'<textarea class="inp" id="binIn">Hello</textarea>'
-    +'<div class="row mt"><button class="btn primary" id="binEnc">Text → Binary</button>'
-    +'<button class="btn" id="binDec">Binary → Text</button>'
-    +'<button class="btn" id="binSwap">⇅ Swap</button></div>'
-    +'<label class="flabel" for="binOut" style="margin-top:18px">Result</label>'
-    +'<textarea class="inp mono" id="binOut" readonly style="font-size:14px"></textarea>'
-    +'<div class="row mt"><button class="btn" id="binCopy">📋 Copy Result</button>'
-    +'<button class="btn" id="binDownload">⬇ Download .txt</button></div>'
-    +'<p class="status" id="binStatus"></p></div>';
-  var inp=$("#binIn",root),out=$("#binOut",root),st=$("#binStatus",root);
-  $("#binEnc",root).addEventListener("click",function(){
-    var bytes=new TextEncoder().encode(inp.value);
-    out.value=Array.prototype.map.call(bytes,function(b){
-      return ("00000000"+b.toString(2)).slice(-8)}).join(" ");
-    st.className="status ok";
-    st.textContent="✓ "+inp.value.length+" character(s) → "+bytes.length+" byte(s) of binary.";
-  });
-  $("#binDec",root).addEventListener("click",function(){
-    var clean=inp.value.replace(/[\s,]+/g,"");
-    if(!clean){st.className="status err";st.textContent="Paste binary code first (0s and 1s).";return}
-    if(/[^01]/.test(clean)){
-      st.className="status err";
-      st.textContent="✗ Binary can only contain 0 and 1. Remove other characters and try again.";
-      return;
-    }
-    if(clean.length%8!==0){
-      st.className="status err";
-      st.textContent="✗ Binary length must be a multiple of 8 bits (yours is "+clean.length+"). A group is incomplete.";
-      return;
-    }
-    var bytes=new Uint8Array(clean.length/8);
-    for(var i=0;i<bytes.length;i++)bytes[i]=parseInt(clean.substr(i*8,8),2);
-    try{
-      out.value=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
-      st.className="status ok";
-      st.textContent="✓ "+bytes.length+" byte(s) decoded back to text.";
-    }catch(e){
-      out.value="";
-      st.className="status err";
-      st.textContent="✗ Those bytes are not valid text. Check the binary code and try again.";
-    }
-  });
-  $("#binSwap",root).addEventListener("click",function(){
-    var t=inp.value;inp.value=out.value;out.value=t;toast("Swapped");
-  });
-  $("#binCopy",root).addEventListener("click",function(){
-    if(out.value)copyText(out.value,"Copied ✓");else toast("Translate something first");
-  });
-  $("#binDownload",root).addEventListener("click",function(){
-    if(out.value)downloadText(out.value,"binary-translation.txt");else toast("Translate something first");
-  });
-  $("#binEnc",root).click();
-};
 
 /* ---------- builders batch 3: utility ---------- */
 function moneyFmt(n,sym){
@@ -4234,68 +3647,6 @@ BUILDERS["stopwatch-timer"]=function(root){
   },31);
 };
 
-BUILDERS["random-number-generator"]=function(root){
-  root.innerHTML='<div class="panel"><div class="cols">'
-    +'<div><label class="flabel" for="rndMin">Smallest number</label>'
-    +'<input class="inp" id="rndMin" type="number" step="1" value="1"></div>'
-    +'<div><label class="flabel" for="rndMax">Largest number</label>'
-    +'<input class="inp" id="rndMax" type="number" step="1" value="100"></div></div>'
-    +'<div class="cols" style="margin-top:14px"><div><label class="flabel" for="rndCount">How many numbers</label>'
-    +'<input class="inp" id="rndCount" type="number" min="1" max="1000" step="1" value="6"></div>'
-    +'<div class="checkrow" style="margin-top:20px"><label><input type="checkbox" id="rndUnique" checked> No repeats</label>'
-    +'<label><input type="checkbox" id="rndSort"> Sort smallest first</label></div></div>'
-    +'<div class="row mt"><button class="btn primary" id="rndGo">🎲 Generate Numbers</button>'
-    +'<button class="btn" id="rndCopy" disabled>📋 Copy Numbers</button></div>'
-    +'<div class="rand-out" id="rndOut" aria-live="polite"></div>'
-    +'<p class="status" id="rndStatus"></p></div>';
-  var last=[];
-  function randInt(min,max){
-    var range=max-min+1;
-    if(range<=4294967296){
-      var limit=Math.floor(4294967296/range)*range,buf=new Uint32Array(1),v;
-      do{crypto.getRandomValues(buf);v=buf[0]}while(v>=limit);
-      return min+(v%range);
-    }
-    return min+Math.floor(Math.random()*range);
-  }
-  function generate(){
-    var min=Math.floor(parseFloat($("#rndMin",root).value));
-    var max=Math.floor(parseFloat($("#rndMax",root).value));
-    var count=Math.floor(parseFloat($("#rndCount",root).value));
-    var unique=$("#rndUnique",root).checked,sort=$("#rndSort",root).checked;
-    var st=$("#rndStatus",root);
-    function fail(msg){
-      st.className="status err";st.textContent=msg;
-      $("#rndOut",root).innerHTML="";$("#rndCopy",root).disabled=true;last=[];
-    }
-    if(!isFinite(min)||!isFinite(max))return fail("Enter whole numbers for the smallest and largest values.");
-    if(min>max){var t=min;min=max;max=t;
-      $("#rndMin",root).value=min;$("#rndMax",root).value=max}
-    if(!(count>=1&&count<=1000))return fail("Choose between 1 and 1000 numbers.");
-    var range=max-min+1;
-    if(unique&&count>range)
-      return fail("No repeats needs at least "+count+" different values, but "+min+" to "+max+" only has "+range+". Widen the range or untick No repeats.");
-    var nums=[],seen={};
-    while(nums.length<count){
-      var v=randInt(min,max);
-      if(unique&&seen[v])continue;
-      seen[v]=1;nums.push(v);
-    }
-    if(sort)nums.sort(function(a,b){return a-b});
-    last=nums;
-    $("#rndOut",root).innerHTML=nums.map(function(n){
-      return '<span class="rand-num">'+n.toLocaleString("en-US")+"</span>"}).join("");
-    $("#rndCopy",root).disabled=false;
-    st.className="status ok";
-    st.textContent="✓ "+count+" random number"+(count===1?"":"s")+" between "+min.toLocaleString("en-US")
-      +" and "+max.toLocaleString("en-US")+(unique?", no repeats":"")+".";
-  }
-  $("#rndGo",root).addEventListener("click",generate);
-  $("#rndCopy",root).addEventListener("click",function(){
-    if(last.length)copyText(last.join(", "),"Numbers copied ✓");
-  });
-  generate();
-};
 
 /* ---------- builders batch 4: shared helpers ---------- */
 function b4Num(root,id){return parseFloat($("#"+id,root).value)}
@@ -4488,53 +3839,6 @@ BUILDERS["salary-calculator"]=function(root){
   b4Wire(root,["salAmount","salPeriod","salHours","salWeeks","salSym"],calc);
 };
 
-BUILDERS["tip-calculator"]=function(root){
-  root.innerHTML='<div class="panel"><div class="cols">'
-    +b4Field("tipBill","Bill amount",100,' min="0"')
-    +b4Field("tipPct","Tip (%)",20,' min="0"')+"</div>"
-    +'<div class="row mt">'+[10,15,18,20,25].map(function(p){
-      return '<button class="hash-chip" data-tip="'+p+'">'+p+"%</button>"}).join("")+"</div>"
-    +'<div class="cols" style="margin-top:14px">'
-    +b4Field("tipPeople","Split between (people)",4,' min="1" step="1"')
-    +'<div><label class="flabel" for="tipSym">Currency symbol</label>'+b4Sym("tipSym")+"</div></div>"
-    +'<div class="checkrow"><label><input type="checkbox" id="tipRound"> Round each share up to a whole amount</label></div>'
-    +'<div class="kv" id="tipOut" style="margin-top:20px"></div>'
-    +'<p class="status" id="tipStatus"></p></div>';
-  function calc(){
-    var bill=b4Num(root,"tipBill"),pct=b4Num(root,"tipPct"),
-      people=Math.round(b4Num(root,"tipPeople")),sym=$("#tipSym",root).value,
-      round=$("#tipRound",root).checked;
-    if(!(bill>=0)||!(pct>=0)||!(people>=1))
-      return b4Fail(root,"tipOut","tipStatus","Enter a bill of 0 or more, a tip of 0% or more, and at least 1 person.");
-    var tip=bill*pct/100,total=bill+tip,each=total/people;
-    var pairs=[
-      ["Tip amount",moneyFmt(tip,sym)],
-      ["Total bill",moneyFmt(total,sym)],
-      ["Each person pays",moneyFmt(each,sym)],
-      ["Tip per person",moneyFmt(tip/people,sym)]
-    ];
-    if(round){
-      var eachR=Math.ceil(each),totalR=eachR*people,tipR=totalR-bill;
-      pairs=[
-        ["Each person pays (rounded up)",moneyFmt(eachR,sym)],
-        ["New total",moneyFmt(totalR,sym)],
-        ["Effective tip",moneyFmt(tipR,sym)+(bill>0?" ("+(tipR/bill*100).toFixed(1)+"%)":"")],
-        ["Original total",moneyFmt(total,sym)]
-      ];
-      $("#tipOut",root).innerHTML=b4Kv(pairs);
-      b4Ok(root,"tipStatus","✓ Rounded up: "+people+" × "+moneyFmt(eachR,sym)+" = "+moneyFmt(totalR,sym)
-        +" (tip of "+moneyFmt(tipR,sym)+").");
-      return;
-    }
-    $("#tipOut",root).innerHTML=b4Kv(pairs);
-    b4Ok(root,"tipStatus","✓ "+pct+"% tip on "+moneyFmt(bill,sym)+" is "+moneyFmt(tip,sym)
-      +"; total "+moneyFmt(total,sym)+" split by "+people+" = "+moneyFmt(each,sym)+" each.");
-  }
-  $$("[data-tip]",root).forEach(function(b){b.addEventListener("click",function(){
-    $("#tipPct",root).value=b.getAttribute("data-tip");calc();
-  })});
-  b4Wire(root,["tipBill","tipPct","tipPeople","tipSym","tipRound"],calc);
-};
 
 BUILDERS["vat-sales-tax-calculator"]=function(root){
   root.innerHTML='<div class="panel">'
@@ -4577,62 +3881,6 @@ BUILDERS["vat-sales-tax-calculator"]=function(root){
   b4Wire(root,["vatAmount","vatRate","vatSym"],calc);
 };
 
-BUILDERS["fuel-cost-calculator"]=function(root){
-  root.innerHTML='<div class="panel">'
-    +'<div class="toggles" id="fuelMode"><button class="tgl on" data-fuel="imperial">Imperial (miles · mpg)</button>'
-    +'<button class="tgl" data-fuel="metric">Metric (km · L/100 km)</button></div>'
-    +'<div class="cols" style="margin-top:16px">'
-    +b4Field("fuelDist","Distance (miles)",300,' min="0"')
-    +b4Field("fuelCons","Consumption (mpg)",30,' min="0"')+"</div>"
-    +'<div class="cols" style="margin-top:14px">'
-    +b4Field("fuelPrice","Fuel price (per gallon)",4,' min="0"')
-    +'<div><label class="flabel" for="fuelSym">Currency symbol</label>'+b4Sym("fuelSym")+"</div></div>"
-    +'<div class="kv" id="fuelOut" style="margin-top:20px"></div>'
-    +'<p class="status" id="fuelStatus"></p></div>';
-  var mode="imperial";
-  function labels(){
-    var imp=mode==="imperial";
-    $("label[for=fuelDist]",root).textContent=imp?"Distance (miles)":"Distance (km)";
-    $("label[for=fuelCons]",root).textContent=imp?"Consumption (mpg)":"Consumption (litres per 100 km)";
-    $("label[for=fuelPrice]",root).textContent=imp?"Fuel price (per gallon)":"Fuel price (per litre)";
-  }
-  function calc(){
-    labels();
-    var dist=b4Num(root,"fuelDist"),cons=b4Num(root,"fuelCons"),
-      price=b4Num(root,"fuelPrice"),sym=$("#fuelSym",root).value;
-    if(!(dist>=0)||!(cons>0)||!(price>=0))
-      return b4Fail(root,"fuelOut","fuelStatus","Enter a distance of 0 or more, consumption above 0, and a fuel price of 0 or more.");
-    var fuel,cost,unit,perUnit;
-    if(mode==="imperial"){
-      fuel=dist/cons;unit="gallons";perUnit="mile";
-    }else{
-      fuel=dist*cons/100;unit="litres";perUnit="km";
-    }
-    cost=fuel*price;
-    $("#fuelOut",root).innerHTML=b4Kv([
-      ["Total fuel cost",moneyFmt(cost,sym)],
-      ["Fuel needed",fuel.toFixed(2)+" "+unit],
-      ["Cost per "+perUnit,dist>0?moneyFmt(cost/dist,sym):"—"],
-      ["Distance",dist.toLocaleString("en-US")+" "+(mode==="imperial"?"miles":"km")]
-    ]);
-    b4Ok(root,"fuelStatus","✓ "+dist.toLocaleString("en-US")+" "+(mode==="imperial"?"miles at "+cons+" mpg":"km at "+cons+" L/100 km")
-      +" needs "+fuel.toFixed(2)+" "+unit+", costing "+moneyFmt(cost,sym)+".");
-  }
-  $$("[data-fuel]",root).forEach(function(b){b.addEventListener("click",function(){
-    var next=b.getAttribute("data-fuel");
-    if(next!==mode){
-      mode=next;
-      $$("[data-fuel]",root).forEach(function(x){x.classList.toggle("on",x===b)});
-      if(mode==="metric"){
-        $("#fuelDist",root).value=500;$("#fuelCons",root).value=8;$("#fuelPrice",root).value=1.6;
-      }else{
-        $("#fuelDist",root).value=300;$("#fuelCons",root).value=30;$("#fuelPrice",root).value=4;
-      }
-    }
-    calc();
-  })});
-  b4Wire(root,["fuelDist","fuelCons","fuelPrice","fuelSym"],calc);
-};
 
 
 /* Simple text-PDF builder (no library): pages of positioned text lines.
@@ -5070,111 +4318,6 @@ BUILDERS["grade-calculator"]=function(root){
   render();calc();
 };
 
-BUILDERS["typing-speed-test"]=function(root){
-  var PASSAGES=[
-    "The quick brown fox jumps over the lazy dog while the morning sun rises over the quiet hills and the river winds slowly through the green valley below.",
-    "Good tools save time every single day. A clear plan, a steady hand and a little patience can turn a hard problem into a simple task that anyone can finish.",
-    "She opened the old notebook and found a list of ideas written years ago. Some were small, some were bold, and every one of them still felt possible today.",
-    "Learning to type faster is mostly about rhythm. Keep your eyes on the words, relax your shoulders, and let your fingers find the keys without looking down.",
-    "The market was busy before noon, with fresh bread, bright fruit and flowers of every colour. People laughed, bargained and filled their bags for the weekend.",
-    "A strong password, a backed up photo and a tidy inbox will not solve every problem, but they make daily life calmer and safer for everyone in the house."
-  ];
-  root.innerHTML='<div class="panel">'
-    +'<div class="row"><label class="flabel" for="tyTime" style="margin:0">Time limit</label>'
-    +'<select class="inp" id="tyTime" style="width:auto"><option value="30">30 seconds</option>'
-    +'<option value="60" selected>60 seconds</option><option value="120">120 seconds</option></select>'
-    +'<button class="btn sm" id="tyNew">↻ New passage</button>'
-    +'<button class="btn sm" id="tyRestart">Restart</button></div>'
-    +'<div class="passage" id="tyPassage" aria-label="Typing passage"></div>'
-    +'<label class="flabel" for="tyInput">Type here — the clock starts on your first key</label>'
-    +'<textarea class="inp" id="tyInput" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start typing the passage above…"></textarea>'
-    +'<div class="kv" id="tyOut" style="margin-top:18px"></div>'
-    +'<div class="row mt"><button class="btn primary" id="tyFinish">Finish &amp; See Result</button></div>'
-    +'<p class="status" id="tyStatus">Ready when you are.</p></div>';
-  var idx=0,passage=PASSAGES[0],startedAt=0,timer=null,finished=false;
-  function paint(){
-    var typed=$("#tyInput",root).value;
-    var html="";
-    for(var i=0;i<passage.length;i++){
-      var cls=i<typed.length?(typed[i]===passage[i]?"ty-ok":"ty-bad"):(i===typed.length?"ty-cur":"");
-      html+='<span class="'+cls+'">'+esc(passage[i])+"</span>";
-    }
-    $("#tyPassage",root).innerHTML=html;
-  }
-  function stats(){
-    var typed=$("#tyInput",root).value;
-    var correct=0;
-    for(var i=0;i<typed.length&&i<passage.length;i++)if(typed[i]===passage[i])correct++;
-    var secs=startedAt?(performance.now()-startedAt)/1000:0;
-    var mins=secs/60;
-    var wpm=mins>0?(correct/5)/mins:0;
-    var acc=typed.length?correct/typed.length*100:100;
-    return{typed:typed.length,correct:correct,secs:secs,wpm:wpm,acc:acc};
-  }
-  function showStats(final){
-    var s=stats();
-    $("#tyOut",root).innerHTML=b4Kv([
-      ["Speed",s.wpm.toFixed(1)+" WPM"],
-      ["Accuracy",s.acc.toFixed(1)+"%"],
-      ["Characters typed",String(s.typed)],
-      ["Time",s.secs.toFixed(1)+" seconds"]
-    ]);
-    if(final){
-      b4Ok(root,"tyStatus","✓ Result: "+s.wpm.toFixed(1)+" words per minute with "
-        +s.acc.toFixed(1)+"% accuracy ("+s.correct+" of "+s.typed+" characters correct in "
-        +s.secs.toFixed(1)+" seconds).");
-    }
-    return s;
-  }
-  function stopTimer(){if(timer){clearInterval(timer);timer=null}}
-  function finish(reason){
-    if(finished)return;
-    if(!startedAt){
-      var st=$("#tyStatus",root);st.className="status err";
-      st.textContent="Start typing first — the clock begins on your first key.";
-      return;
-    }
-    finished=true;stopTimer();
-    $("#tyInput",root).disabled=true;
-    showStats(true);
-    if(reason==="time")toast("⏰ Time is up");
-  }
-  function reset(newPassage){
-    if(newPassage){idx=(idx+1)%PASSAGES.length;passage=PASSAGES[idx]}
-    startedAt=0;finished=false;stopTimer();
-    var inp=$("#tyInput",root);inp.value="";inp.disabled=false;
-    paint();showStats(false);
-    var st=$("#tyStatus",root);st.className="status";
-    st.textContent="Ready when you are — "+$("#tyTime",root).value+" seconds on the clock.";
-  }
-  $("#tyInput",root).addEventListener("paste",function(e){
-    e.preventDefault();
-    var st=$("#tyStatus",root);st.className="status err";
-    st.textContent="Pasting is turned off in the typing test — type the passage yourself for a real score.";
-  });
-  $("#tyInput",root).addEventListener("input",function(){
-    if(finished)return;
-    if(!startedAt&&this.value.length){
-      startedAt=performance.now();
-      var limit=parseFloat($("#tyTime",root).value);
-      timer=setInterval(function(){
-        if(!document.body.contains(root)){stopTimer();return}
-        var left=limit-(performance.now()-startedAt)/1000;
-        if(left<=0){finish("time");return}
-        showStats(false);
-        var st=$("#tyStatus",root);st.className="status";
-        st.textContent="⏳ "+Math.ceil(left)+" seconds left…";
-      },250);
-    }
-    paint();showStats(false);
-    if(this.value.length>=passage.length)finish("done");
-  });
-  $("#tyFinish",root).addEventListener("click",function(){finish("manual")});
-  $("#tyRestart",root).addEventListener("click",function(){reset(false);$("#tyInput",root).focus()});
-  $("#tyNew",root).addEventListener("click",function(){reset(true);$("#tyInput",root).focus()});
-  $("#tyTime",root).addEventListener("input",function(){reset(false)});
-  reset(false);
-};
 
 
 /* ---------- builders batch 4: text & business ---------- */
@@ -5358,162 +4501,7 @@ BUILDERS["fancy-text-generator"]=function(root){
   calc();
 };
 
-BUILDERS["emoji-picker"]=function(root){
-  var CATS={
-    "Smileys":[["😀","grin happy smile"],["😁","beaming happy"],["😂","laugh tears joy funny"],["🤣","rofl laugh funny"],["😊","smile blush happy"],["😍","heart eyes love"],["😘","kiss love"],["😎","cool sunglasses"],["🤔","thinking hmm"],["😴","sleep tired"],["🥳","party celebrate"],["😭","cry sad tears"],["😡","angry mad"],["👍","thumbs up yes ok"],["👎","thumbs down no"],["👏","clap applause"],["🙏","please thanks pray"],["💪","strong muscle flex"],["👀","eyes look"],["🤝","handshake deal"]],
-    "Hearts":[["❤️","red heart love"],["🧡","orange heart"],["💛","yellow heart"],["💚","green heart"],["💙","blue heart"],["💜","purple heart"],["🖤","black heart"],["🤍","white heart"],["💖","sparkling heart"],["💕","two hearts love"],["💔","broken heart sad"],["🔥","fire hot flame"],["⭐","star"],["✨","sparkles shine"],["🎉","party popper celebrate"],["🎁","gift present"],["🏆","trophy winner"],["💯","hundred percent perfect"]],
-    "Animals":[["🐶","dog puppy"],["🐱","cat kitten"],["🦁","lion"],["🐯","tiger"],["🐻","bear"],["🐼","panda"],["🐰","rabbit bunny"],["🦊","fox"],["🐸","frog"],["🐵","monkey"],["🐔","chicken"],["🐧","penguin"],["🦉","owl"],["🐠","fish"],["🦋","butterfly"],["🐝","bee honey"],["🌸","flower blossom"],["🌻","sunflower"],["🌳","tree"],["🍀","clover luck"]],
-    "Food":[["🍎","apple fruit"],["🍌","banana"],["🍇","grapes"],["🍓","strawberry"],["🍕","pizza"],["🍔","burger"],["🍟","fries"],["🌮","taco"],["🍣","sushi"],["🍩","donut doughnut"],["🍰","cake"],["🍫","chocolate"],["☕","coffee"],["🍵","tea"],["🧃","juice drink"],["🥗","salad healthy"]],
-    "Travel":[["✈️","plane flight travel"],["🚗","car"],["🚲","bicycle bike"],["🚆","train"],["🏠","house home"],["🏖️","beach"],["⛰️","mountain"],["🌍","earth world globe"],["🧳","luggage suitcase"],["📷","camera photo"],["🎵","music note"],["🎸","guitar"],["⚽","football soccer ball"],["🏀","basketball"],["🎮","game controller"],["📚","books study"],["💻","laptop computer"],["📱","phone mobile"]]
-  };
-  root.innerHTML='<div class="panel">'
-    +'<label class="flabel" for="emojiSearch">Search emojis</label>'
-    +'<input class="inp" id="emojiSearch" type="search" placeholder="Try “heart”, “cat”, “fire”, “party”…">'
-    +'<div class="row mt" id="emojiCats"></div>'
-    +'<div id="emojiRecent"></div>'
-    +'<div class="emoji-grid" id="emojiGrid" style="margin-top:16px"></div>'
-    +'<p class="status" id="emojiStatus">Tap any emoji to copy it.</p></div>';
-  var cat="All",recent=[];
-  var catNames=["All"].concat(Object.keys(CATS));
-  $("#emojiCats",root).innerHTML=catNames.map(function(c){
-    return '<button class="hash-chip" data-emojicat="'+esc(c)+'">'+esc(c)+"</button>";
-  }).join("");
-  function allEmojis(){
-    var out=[];
-    Object.keys(CATS).forEach(function(c){
-      CATS[c].forEach(function(e){out.push({e:e[0],kw:e[1],cat:c})});
-    });
-    return out;
-  }
-  function render(){
-    var q=$("#emojiSearch",root).value.trim().toLowerCase();
-    var list=allEmojis().filter(function(item){
-      if(cat!=="All"&&item.cat!==cat)return false;
-      if(q&&item.kw.indexOf(q)===-1&&item.cat.toLowerCase().indexOf(q)===-1)return false;
-      return true;
-    });
-    $$("[data-emojicat]",root).forEach(function(b){
-      b.style.borderColor=b.getAttribute("data-emojicat")===cat?"var(--accent2)":"";
-      b.style.fontWeight=b.getAttribute("data-emojicat")===cat?"800":"700";
-    });
-    $("#emojiRecent",root).innerHTML=recent.length
-      ?'<h4 style="margin:16px 0 8px;font-size:14px">Recently used</h4><div class="emoji-grid">'
-        +recent.map(function(e){return '<button class="emoji-btn" data-emoji="'+esc(e)+'" aria-label="Copy '+esc(e)+'">'+esc(e)+"</button>"}).join("")
-        +"</div>":"";
-    $("#emojiGrid",root).innerHTML=list.length
-      ?list.map(function(item){
-        return '<button class="emoji-btn" data-emoji="'+esc(item.e)+'" title="'+esc(item.kw)+'" aria-label="Copy '+esc(item.kw)+'">'+esc(item.e)+"</button>";
-      }).join("")
-      :'<p class="status">No emojis match “'+esc(q)+'”. Try “heart”, “cat” or “fire”.</p>';
-    $$("[data-emoji]",root).forEach(function(b){b.addEventListener("click",function(){
-      var e=b.getAttribute("data-emoji");
-      copyText(e,"Copied "+e);
-      recent=[e].concat(recent.filter(function(x){return x!==e})).slice(0,12);
-      render();
-      b4Ok(root,"emojiStatus","✓ Copied "+e+" — paste it anywhere.");
-    })});
-  }
-  $$("[data-emojicat]",root).forEach(function(b){b.addEventListener("click",function(){
-    cat=b.getAttribute("data-emojicat");render();
-  })});
-  $("#emojiSearch",root).addEventListener("input",render);
-  render();
-};
 
-BUILDERS["business-name-generator"]=function(root){
-  root.innerHTML='<div class="panel"><div class="cols">'
-    +'<div><label class="flabel" for="bizKeyword">Keyword</label>'
-    +'<input class="inp" id="bizKeyword" type="text" value="Nova" maxlength="30"></div>'
-    +'<div><label class="flabel" for="bizIndustry">Industry</label><select class="inp" id="bizIndustry">'
-    +'<option value="tech" selected>Tech &amp; software</option><option value="food">Food &amp; drink</option>'
-    +'<option value="fitness">Fitness &amp; health</option><option value="beauty">Beauty &amp; care</option>'
-    +'<option value="home">Home &amp; living</option><option value="creative">Creative &amp; media</option>'
-    +'<option value="general">General business</option></select></div></div>'
-    +'<div class="cols" style="margin-top:14px">'
-    +'<div><label class="flabel" for="bizStyle">Style</label><select class="inp" id="bizStyle">'
-    +'<option value="modern" selected>Modern &amp; clean</option><option value="playful">Playful &amp; friendly</option>'
-    +'<option value="premium">Premium &amp; elegant</option><option value="bold">Bold &amp; strong</option></select></div>'
-    +'<div style="display:flex;align-items:end"><button class="btn primary" id="bizGo" style="width:100%">✨ Generate Names</button></div></div>'
-    +'<div id="bizOut" style="margin-top:8px"></div>'
-    +'<div id="bizFavs"></div>'
-    +'<p class="status" id="bizStatus"></p></div>';
-  var INDUSTRY={
-    tech:["Labs","Systems","Cloud","Digital","Soft","Works","Byte","Stack"],
-    food:["Kitchen","Table","Bites","Cafe","Pantry","Fork","Oven","Fresh"],
-    fitness:["Fit","Strong","Pulse","Motion","Peak","Active","Core","Form"],
-    beauty:["Glow","Beauty","Studio","Skin","Bloom","Care","Luxe","Pure"],
-    home:["Home","Living","Nest","Space","House","Decor","Corner","Haven"],
-    creative:["Studio","Media","Design","Craft","Works","Frame","Ink","Pixel"],
-    general:["Group","Co","Partners","Works","Ventures","Collective","Studio","Hub"]
-  };
-  var STYLE={
-    modern:{pre:["","Get","Try","Go","Hello"],suf:["ly","hub","base","loop","wave",""]},
-    playful:{pre:["Happy","Little","Sunny","Bouncy","Merry"],suf:["Pop","Joy","Bee","Box","Club"]},
-    premium:{pre:["Maison","Atelier","The","Grand","Royal"],suf:["& Co","Reserve","Signature","Elite",""]},
-    bold:{pre:["Iron","Apex","Prime","Titan","Forge"],suf:["Force","Edge","Power","Works",""]}
-  };
-  var favs=[];
-  function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
-  function generate(){
-    var kw=$("#bizKeyword",root).value.trim();
-    if(!kw)return b4Fail(root,"bizOut","bizStatus","Type a keyword first — one word works best.");
-    var ind=INDUSTRY[$("#bizIndustry",root).value]||INDUSTRY.general;
-    var sty=STYLE[$("#bizStyle",root).value]||STYLE.modern;
-    var K=cap(kw),names=[],seen={};
-    function add(name){
-      name=name.replace(/\s+/g," ").trim();
-      var key=name.toLowerCase();
-      if(name&&!seen[key]&&name.toLowerCase().indexOf(kw.toLowerCase())>-1){
-        seen[key]=1;names.push(name);
-      }
-    }
-    ind.forEach(function(w){add(K+" "+w)});
-    sty.pre.forEach(function(p){if(p)add(p+" "+K)});
-    sty.suf.forEach(function(s){if(s)add(K+s)});
-    ind.forEach(function(w){sty.suf.forEach(function(s){if(s&&s!=="ly")add(K+" "+w+" "+cap(s))})});
-    sty.pre.forEach(function(p){ind.forEach(function(w){if(p)add(p+" "+K+" "+w)})});
-    add(K);add(K+" & Co");add("The "+K+" "+ind[0]);
-    /* shuffle with secure randomness, keep 12 */
-    for(var i=names.length-1;i>0;i--){
-      var buf=new Uint32Array(1);crypto.getRandomValues(buf);
-      var j=buf[0]%(i+1),t=names[i];names[i]=names[j];names[j]=t;
-    }
-    names=names.slice(0,12);
-    $("#bizOut",root).innerHTML=names.map(function(n){
-      var fav=favs.indexOf(n)>-1;
-      return '<div class="find"><span style="font-weight:700;font-size:16px">'+esc(n)+"</span>"
-        +'<span class="row" style="gap:6px"><button class="btn sm" data-bizfav="'+esc(n)+'">'
-        +(fav?"★ Saved":"☆ Save")+'</button><button class="btn sm" data-copy="'+esc(n)+'">Copy</button></span></div>';
-    }).join("");
-    wireCopyButtons($("#bizOut",root));
-    $$("[data-bizfav]",root).forEach(function(b){b.addEventListener("click",function(){
-      var n=b.getAttribute("data-bizfav");
-      if(favs.indexOf(n)>-1)favs=favs.filter(function(x){return x!==n});
-      else favs.push(n);
-      renderFavs();generateKeep(names);
-    })});
-    renderFavs();
-    b4Ok(root,"bizStatus","✓ "+names.length+" unique name ideas containing “"+kw+"”. Star the ones you like, or generate again for a fresh set.");
-  }
-  function generateKeep(names){
-    /* re-render star states without reshuffling */
-    $$("[data-bizfav]",root).forEach(function(b){
-      b.textContent=favs.indexOf(b.getAttribute("data-bizfav"))>-1?"★ Saved":"☆ Save";
-    });
-  }
-  function renderFavs(){
-    $("#bizFavs",root).innerHTML=favs.length
-      ?'<h4 style="margin:18px 0 4px;font-size:14px">★ Your favourites ('+favs.length+")</h4>"
-        +favs.map(function(n){
-          return '<div class="find"><span style="font-weight:700">'+esc(n)+'</span>'
-            +'<button class="btn sm" data-copy="'+esc(n)+'">Copy</button></div>';
-        }).join(""):"";
-    wireCopyButtons($("#bizFavs",root));
-  }
-  $("#bizGo",root).addEventListener("click",generate);
-  ["bizIndustry","bizStyle"].forEach(function(id){$("#"+id,root).addEventListener("input",generate)});
-  generate();
-};
 
 
 /* ---------- builders batch 4: documents & image ---------- */
@@ -8071,7 +7059,7 @@ BUILDERS["sign-pdf"]=function(root){
 
 
 
-/* ---------- builders: developer/data/design batch (101) ---------- */
+/* ---------- builders: developer/data/design batch (86) ---------- */
 function ntPanel(root,html){root.innerHTML='<div class="panel">'+html+'</div>'}
 function ntStatus(root,id,msg,ok){var s=$("#"+id,root);if(s){s.className="status"+(ok===true?" ok":ok===false?" err":"");s.textContent=msg}}
 function ntCopyBtn(root,id,get){var b=$("#"+id,root);if(b)b.addEventListener("click",function(){var v=get();if(v)copyText(v);else toast("Nothing to copy yet")})}
@@ -8692,6 +7680,1034 @@ function adSlot(name,kind){
 }
 
 
+
+
+
+
+
+
+
+BUILDERS["emoji-picker"]=function(root){
+  var CATS={
+    "Smileys":[["😀","grin happy smile"],["😁","beaming happy"],["😂","laugh tears joy funny"],["🤣","rofl laugh funny"],["😊","smile blush happy"],["😍","heart eyes love"],["😘","kiss love"],["😎","cool sunglasses"],["🤔","thinking hmm"],["😴","sleep tired"],["🥳","party celebrate"],["😭","cry sad tears"],["😡","angry mad"],["👍","thumbs up yes ok"],["👎","thumbs down no"],["👏","clap applause"],["🙏","please thanks pray"],["💪","strong muscle flex"],["👀","eyes look"],["🤝","handshake deal"]],
+    "Hearts":[["❤️","red heart love"],["🧡","orange heart"],["💛","yellow heart"],["💚","green heart"],["💙","blue heart"],["💜","purple heart"],["🖤","black heart"],["🤍","white heart"],["💖","sparkling heart"],["💕","two hearts love"],["💔","broken heart sad"],["🔥","fire hot flame"],["⭐","star"],["✨","sparkles shine"],["🎉","party popper celebrate"],["🎁","gift present"],["🏆","trophy winner"],["💯","hundred percent perfect"]],
+    "Animals":[["🐶","dog puppy"],["🐱","cat kitten"],["🦁","lion"],["🐯","tiger"],["🐻","bear"],["🐼","panda"],["🐰","rabbit bunny"],["🦊","fox"],["🐸","frog"],["🐵","monkey"],["🐔","chicken"],["🐧","penguin"],["🦉","owl"],["🐠","fish"],["🦋","butterfly"],["🐝","bee honey"],["🌸","flower blossom"],["🌻","sunflower"],["🌳","tree"],["🍀","clover luck"]],
+    "Food":[["🍎","apple fruit"],["🍌","banana"],["🍇","grapes"],["🍓","strawberry"],["🍕","pizza"],["🍔","burger"],["🍟","fries"],["🌮","taco"],["🍣","sushi"],["🍩","donut doughnut"],["🍰","cake"],["🍫","chocolate"],["☕","coffee"],["🍵","tea"],["🧃","juice drink"],["🥗","salad healthy"]],
+    "Travel":[["✈️","plane flight travel"],["🚗","car"],["🚲","bicycle bike"],["🚆","train"],["🏠","house home"],["🏖️","beach"],["⛰️","mountain"],["🌍","earth world globe"],["🧳","luggage suitcase"],["📷","camera photo"],["🎵","music note"],["🎸","guitar"],["⚽","football soccer ball"],["🏀","basketball"],["🎮","game controller"],["📚","books study"],["💻","laptop computer"],["📱","phone mobile"]]
+  };
+  root.innerHTML='<div class="panel">'
+    +'<label class="flabel" for="emojiSearch">Search emojis</label>'
+    +'<input class="inp" id="emojiSearch" type="search" placeholder="Try “heart”, “cat”, “fire”, “party”…">'
+    +'<div class="row mt" id="emojiCats"></div>'
+    +'<div id="emojiRecent"></div>'
+    +'<div class="emoji-grid" id="emojiGrid" style="margin-top:16px"></div>'
+    +'<p class="status" id="emojiStatus">Tap any emoji to copy it.</p></div>';
+  var cat="All",recent=[];
+  var catNames=["All"].concat(Object.keys(CATS));
+  $("#emojiCats",root).innerHTML=catNames.map(function(c){
+    return '<button class="hash-chip" data-emojicat="'+esc(c)+'">'+esc(c)+"</button>";
+  }).join("");
+  function allEmojis(){
+    var out=[];
+    Object.keys(CATS).forEach(function(c){
+      CATS[c].forEach(function(e){out.push({e:e[0],kw:e[1],cat:c})});
+    });
+    return out;
+  }
+  function render(){
+    var q=$("#emojiSearch",root).value.trim().toLowerCase();
+    var list=allEmojis().filter(function(item){
+      if(cat!=="All"&&item.cat!==cat)return false;
+      if(q&&item.kw.indexOf(q)===-1&&item.cat.toLowerCase().indexOf(q)===-1)return false;
+      return true;
+    });
+    $$("[data-emojicat]",root).forEach(function(b){
+      b.style.borderColor=b.getAttribute("data-emojicat")===cat?"var(--accent2)":"";
+      b.style.fontWeight=b.getAttribute("data-emojicat")===cat?"800":"700";
+    });
+    $("#emojiRecent",root).innerHTML=recent.length
+      ?'<h4 style="margin:16px 0 8px;font-size:14px">Recently used</h4><div class="emoji-grid">'
+        +recent.map(function(e){return '<button class="emoji-btn" data-emoji="'+esc(e)+'" aria-label="Copy '+esc(e)+'">'+esc(e)+"</button>"}).join("")
+        +"</div>":"";
+    $("#emojiGrid",root).innerHTML=list.length
+      ?list.map(function(item){
+        return '<button class="emoji-btn" data-emoji="'+esc(item.e)+'" title="'+esc(item.kw)+'" aria-label="Copy '+esc(item.kw)+'">'+esc(item.e)+"</button>";
+      }).join("")
+      :'<p class="status">No emojis match “'+esc(q)+'”. Try “heart”, “cat” or “fire”.</p>';
+    $$("[data-emoji]",root).forEach(function(b){b.addEventListener("click",function(){
+      var e=b.getAttribute("data-emoji");
+      copyText(e,"Copied "+e);
+      recent=[e].concat(recent.filter(function(x){return x!==e})).slice(0,12);
+      render();
+      b4Ok(root,"emojiStatus","✓ Copied "+e+" — paste it anywhere.");
+    })});
+  }
+  $$("[data-emojicat]",root).forEach(function(b){b.addEventListener("click",function(){
+    cat=b.getAttribute("data-emojicat");render();
+  })});
+  $("#emojiSearch",root).addEventListener("input",render);
+  render();
+};
+BUILDERS["typing-speed-test"]=function(root){
+  var PASSAGES=[
+    "The quick brown fox jumps over the lazy dog while the morning sun rises over the quiet hills and the river winds slowly through the green valley below.",
+    "Good tools save time every single day. A clear plan, a steady hand and a little patience can turn a hard problem into a simple task that anyone can finish.",
+    "She opened the old notebook and found a list of ideas written years ago. Some were small, some were bold, and every one of them still felt possible today.",
+    "Learning to type faster is mostly about rhythm. Keep your eyes on the words, relax your shoulders, and let your fingers find the keys without looking down.",
+    "The market was busy before noon, with fresh bread, bright fruit and flowers of every colour. People laughed, bargained and filled their bags for the weekend.",
+    "A strong password, a backed up photo and a tidy inbox will not solve every problem, but they make daily life calmer and safer for everyone in the house."
+  ];
+  root.innerHTML='<div class="panel">'
+    +'<div class="row"><label class="flabel" for="tyTime" style="margin:0">Time limit</label>'
+    +'<select class="inp" id="tyTime" style="width:auto"><option value="30">30 seconds</option>'
+    +'<option value="60" selected>60 seconds</option><option value="120">120 seconds</option></select>'
+    +'<button class="btn sm" id="tyNew">↻ New passage</button>'
+    +'<button class="btn sm" id="tyRestart">Restart</button></div>'
+    +'<div class="passage" id="tyPassage" aria-label="Typing passage"></div>'
+    +'<label class="flabel" for="tyInput">Type here — the clock starts on your first key</label>'
+    +'<textarea class="inp" id="tyInput" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start typing the passage above…"></textarea>'
+    +'<div class="kv" id="tyOut" style="margin-top:18px"></div>'
+    +'<div class="row mt"><button class="btn primary" id="tyFinish">Finish &amp; See Result</button></div>'
+    +'<p class="status" id="tyStatus">Ready when you are.</p></div>';
+  var idx=0,passage=PASSAGES[0],startedAt=0,timer=null,finished=false;
+  function paint(){
+    var typed=$("#tyInput",root).value;
+    var html="";
+    for(var i=0;i<passage.length;i++){
+      var cls=i<typed.length?(typed[i]===passage[i]?"ty-ok":"ty-bad"):(i===typed.length?"ty-cur":"");
+      html+='<span class="'+cls+'">'+esc(passage[i])+"</span>";
+    }
+    $("#tyPassage",root).innerHTML=html;
+  }
+  function stats(){
+    var typed=$("#tyInput",root).value;
+    var correct=0;
+    for(var i=0;i<typed.length&&i<passage.length;i++)if(typed[i]===passage[i])correct++;
+    var secs=startedAt?(performance.now()-startedAt)/1000:0;
+    var mins=secs/60;
+    var wpm=mins>0?(correct/5)/mins:0;
+    var acc=typed.length?correct/typed.length*100:100;
+    return{typed:typed.length,correct:correct,secs:secs,wpm:wpm,acc:acc};
+  }
+  function showStats(final){
+    var s=stats();
+    $("#tyOut",root).innerHTML=b4Kv([
+      ["Speed",s.wpm.toFixed(1)+" WPM"],
+      ["Accuracy",s.acc.toFixed(1)+"%"],
+      ["Characters typed",String(s.typed)],
+      ["Time",s.secs.toFixed(1)+" seconds"]
+    ]);
+    if(final){
+      b4Ok(root,"tyStatus","✓ Result: "+s.wpm.toFixed(1)+" words per minute with "
+        +s.acc.toFixed(1)+"% accuracy ("+s.correct+" of "+s.typed+" characters correct in "
+        +s.secs.toFixed(1)+" seconds).");
+    }
+    return s;
+  }
+  function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+  function finish(reason){
+    if(finished)return;
+    if(!startedAt){
+      var st=$("#tyStatus",root);st.className="status err";
+      st.textContent="Start typing first — the clock begins on your first key.";
+      return;
+    }
+    finished=true;stopTimer();
+    $("#tyInput",root).disabled=true;
+    showStats(true);
+    if(reason==="time")toast("⏰ Time is up");
+  }
+  function reset(newPassage){
+    if(newPassage){idx=(idx+1)%PASSAGES.length;passage=PASSAGES[idx]}
+    startedAt=0;finished=false;stopTimer();
+    var inp=$("#tyInput",root);inp.value="";inp.disabled=false;
+    paint();showStats(false);
+    var st=$("#tyStatus",root);st.className="status";
+    st.textContent="Ready when you are — "+$("#tyTime",root).value+" seconds on the clock.";
+  }
+  $("#tyInput",root).addEventListener("paste",function(e){
+    e.preventDefault();
+    var st=$("#tyStatus",root);st.className="status err";
+    st.textContent="Pasting is turned off in the typing test — type the passage yourself for a real score.";
+  });
+  $("#tyInput",root).addEventListener("input",function(){
+    if(finished)return;
+    if(!startedAt&&this.value.length){
+      startedAt=performance.now();
+      var limit=parseFloat($("#tyTime",root).value);
+      timer=setInterval(function(){
+        if(!document.body.contains(root)){stopTimer();return}
+        var left=limit-(performance.now()-startedAt)/1000;
+        if(left<=0){finish("time");return}
+        showStats(false);
+        var st=$("#tyStatus",root);st.className="status";
+        st.textContent="⏳ "+Math.ceil(left)+" seconds left…";
+      },250);
+    }
+    paint();showStats(false);
+    if(this.value.length>=passage.length)finish("done");
+  });
+  $("#tyFinish",root).addEventListener("click",function(){finish("manual")});
+  $("#tyRestart",root).addEventListener("click",function(){reset(false);$("#tyInput",root).focus()});
+  $("#tyNew",root).addEventListener("click",function(){reset(true);$("#tyInput",root).focus()});
+  $("#tyTime",root).addEventListener("input",function(){reset(false)});
+  reset(false);
+};
+BUILDERS["color-palette-extractor"]=function(root){
+  imageToolShell(root,"pal",
+    '<div class="cols"><div><label class="flabel" for="palCount">Number of colours</label>'
+    +'<select class="inp" id="palCount"><option value="6">6 colours</option><option value="8" selected>8 colours</option><option value="12">12 colours</option></select></div>'
+    +'<div style="display:flex;align-items:end;gap:10px"><button class="btn" id="palCopyAll" disabled style="flex:1">📋 Copy Whole Palette</button>'
+    +'<button class="btn dark" id="palDl" disabled style="flex:1">⬇ Download .txt</button></div></div>');
+  var palette=[];
+  var state=wireImageTool(root,"pal",function(){extract()});
+  function extract(){
+    if(!state.loaded)return;
+    var img=state.loaded.img,count=+$("#palCount",root).value;
+    var s=160,scale=Math.min(1,s/Math.max(img.naturalWidth,img.naturalHeight));
+    var c=imgToCanvas(img,Math.max(1,Math.round(img.naturalWidth*scale)),Math.max(1,Math.round(img.naturalHeight*scale)));
+    var d=c.getContext("2d").getImageData(0,0,c.width,c.height).data,map={},total=0;
+    for(var i=0;i<d.length;i+=4){
+      if(d[i+3]<128)continue;
+      var r=d[i]&0xE0,g=d[i+1]&0xE0,b=d[i+2]&0xE0,k=r+","+g+","+b;
+      if(!map[k])map[k]={n:0,r:0,g:0,b:0};
+      map[k].n++;map[k].r+=d[i];map[k].g+=d[i+1];map[k].b+=d[i+2];total++;
+    }
+    palette=Object.keys(map).map(function(k){return map[k]})
+      .sort(function(a,b){return b.n-a.n}).slice(0,count).map(function(m){
+        var r=Math.round(m.r/m.n),g=Math.round(m.g/m.n),b=Math.round(m.b/m.n);
+        function hx(n){return ("0"+n.toString(16)).slice(-2)}
+        return {hex:("#"+hx(r)+hx(g)+hx(b)).toUpperCase(),rgb:"rgb("+r+", "+g+", "+b+")",pct:total?(m.n/total*100):0};
+      });
+    $("#palOut",root).innerHTML='<h4 style="margin:4px 0 12px;font-size:15px">🎨 Main colours <span style="color:var(--muted);font-weight:400">(tap a code to copy)</span></h4>'
+      +'<div class="swatches">'+palette.map(function(p){
+        return '<div class="swatch" style="width:104px"><i style="background:'+p.hex+';height:64px"></i>'
+          +'<button data-copy="'+p.hex+'" class="mono">'+p.hex+'</button>'
+          +'<small style="color:var(--muted)">'+p.pct.toFixed(1)+'% of image</small></div>';
+      }).join("")+"</div>"
+      +'<div class="mono-out" style="margin-top:16px">'+esc(palette.map(function(p){return p.hex+"  "+p.rgb+"  "+p.pct.toFixed(1)+"%"}).join("\n"))+"</div>";
+    wireCopyButtons($("#palOut",root));
+    $("#palCopyAll",root).disabled=false;$("#palDl",root).disabled=false;
+    $("#palStatus",root).className="status ok";
+    $("#palStatus",root).textContent="Palette extracted ✓ "+palette.length+" colours found, most common first.";
+  }
+  $("#palCount",root).addEventListener("change",extract);
+  $("#palCopyAll",root).addEventListener("click",function(){
+    if(palette.length)copyText(palette.map(function(p){return p.hex}).join(", "),"Palette copied ✓")});
+  $("#palDl",root).addEventListener("click",function(){
+    if(palette.length)downloadText(palette.map(function(p){return p.hex+"  "+p.rgb+"  "+p.pct.toFixed(1)+"%"}).join("\n"),"color-palette.txt")});
+};
+BUILDERS["image-color-picker"]=function(root){
+  imageToolShell(root,"pick",
+    '<p class="status" style="margin-top:0">Tap or click anywhere on the image above to pick that exact colour.</p>'
+    +'<div class="row"><button class="btn" id="pickCentre" disabled>◎ Pick centre colour</button></div>'
+    +'<div class="cols" style="margin-top:14px"><div><label class="flabel" for="pickX">Across image (%)</label>'
+    +'<input class="inp" id="pickX" type="number" min="0" max="100" step="any" value="77"></div>'
+    +'<div><label class="flabel" for="pickY">Down image (%)</label>'
+    +'<input class="inp" id="pickY" type="number" min="0" max="100" step="any" value="23"></div></div>'
+    +'<div class="row mt"><button class="btn" id="pickPos" disabled>🎯 Pick colour at position</button></div>'
+    +'<div id="pickResult" style="margin-top:16px"></div>'
+    +'<h3 style="margin:20px 0 10px;font-size:15px">Picked colours</h3><div class="swatches" id="pickHistory">'
+    +'<p class="status" style="margin:0">Nothing picked yet.</p></div>');
+  var picked=[];
+  function hex2(n){return ("0"+n.toString(16)).slice(-2)}
+  function toHsl(r,g,b){
+    r/=255;g/=255;b/=255;
+    var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
+    if(mx!==mn){var d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+      if(mx===r)h=((g-b)/d+(g<b?6:0));else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}
+    return "hsl("+Math.round(h)+", "+Math.round(s*100)+"%, "+Math.round(l*100)+"%)";
+  }
+  function show(r,g,b){
+    var hex=("#"+hex2(r)+hex2(g)+hex2(b)).toUpperCase();
+    var rgb="rgb("+r+", "+g+", "+b+")",hsl=toHsl(r,g,b);
+    $("#pickResult",root).innerHTML='<div class="row" style="align-items:stretch">'
+      +'<span style="width:84px;min-height:84px;border-radius:14px;border:1px solid var(--line);background:'+hex+'" aria-hidden="true"></span>'
+      +'<div style="flex:1;min-width:220px">'
+      +'<div class="find" style="margin-top:0"><span class="mono"><b>'+hex+'</b></span><button class="btn sm" data-copy="'+hex+'">Copy HEX</button></div>'
+      +'<div class="find"><span class="mono">'+rgb+'</span><button class="btn sm" data-copy="'+rgb+'">Copy RGB</button></div>'
+      +'<div class="find"><span class="mono">'+hsl+'</span><button class="btn sm" data-copy="'+hsl+'">Copy HSL</button></div>'
+      +"</div></div>";
+    wireCopyButtons($("#pickResult",root));
+    if(picked.indexOf(hex)<0){picked.unshift(hex);picked=picked.slice(0,12)}
+    $("#pickHistory",root).innerHTML=picked.map(function(h){
+      return '<span class="swatch"><i style="background:'+h+'"></i><button data-copy="'+h+'" title="Copy '+h+'">'+h+"</button></span>";
+    }).join("");
+    wireCopyButtons($("#pickHistory",root));
+    $("#pickStatus",root).className="status ok";
+    $("#pickStatus",root).textContent="Picked "+hex+" ✓ Tap another spot or copy a value.";
+  }
+  function pickAt(fx,fy){
+    if(!state.loaded)return;
+    var W=state.loaded.width,H=state.loaded.height;
+    var px=Math.max(0,Math.min(W-1,Math.floor(fx*W)));
+    var py=Math.max(0,Math.min(H-1,Math.floor(fy*H)));
+    var c=document.createElement("canvas");c.width=1;c.height=1;
+    var x=c.getContext("2d");
+    x.drawImage(state.loaded.img,px,py,1,1,0,0,1,1);
+    var d=x.getImageData(0,0,1,1).data;
+    var marker=$("#pickMarker",root);
+    if(marker){marker.style.left=(fx*100)+"%";marker.style.top=(fy*100)+"%";marker.style.display="block"}
+    show(d[0],d[1],d[2]);
+  }
+  var state=wireImageTool(root,"pick",function(){
+    $("#pickCentre",root).disabled=false;$("#pickPos",root).disabled=false;
+    $("#pickPrev",root).innerHTML='<div style="position:relative;line-height:0;max-width:900px;margin:0 auto">'
+      +'<img class="preview" id="pickImg" alt="Tap to pick a colour" src="'+state.loaded.url+'" style="cursor:crosshair;width:100%">'
+      +'<span id="pickMarker" style="display:none;position:absolute;width:26px;height:26px;border:3px solid #fff;'
+      +'outline:2px solid #111;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none"></span></div>';
+    $("#pickImg",root).addEventListener("click",function(e){
+      var r=this.getBoundingClientRect();
+      pickAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+    });
+    $("#pickStatus",root).textContent="Image ready ✓ Tap any spot to pick its colour.";
+  });
+  $("#pickCentre",root).addEventListener("click",function(){pickAt(0.5,0.5)});
+  $("#pickPos",root).addEventListener("click",function(){
+    var x=Math.max(0,Math.min(100,parseFloat($("#pickX",root).value)||0))/100;
+    var y=Math.max(0,Math.min(100,parseFloat($("#pickY",root).value)||0))/100;
+    pickAt(x,y);
+  });
+};
+BUILDERS["photo-collage-maker"]=function(root){
+  root.innerHTML=multiDropHTML("col","Add images for collage","Add sample images")
+    +'<div class="panel"><h3>2 · Layout &amp; download</h3>'
+    +'<div class="cols"><div><label class="flabel" for="colLayout">Layout</label>'
+    +'<select class="inp" id="colLayout"><option value="auto" selected>Auto grid</option><option value="2">2 columns</option>'
+    +'<option value="3">3 columns</option><option value="striph">Horizontal strip</option><option value="stripv">Vertical strip</option></select></div>'
+    +'<div><label class="flabel" for="colBg">Background / gap colour</label>'
+    +'<input class="inp" id="colBg" type="color" value="#ffffff" style="padding:6px;height:48px"></div></div>'
+    +'<label class="flabel" for="colGap" style="margin-top:14px">Gap: <span id="colGapV">16</span> px</label>'
+    +'<input type="range" id="colGap" min="0" max="60" value="16">'
+    +'<div class="row mt"><button class="btn primary" id="colGo" disabled>⬇ Download Collage PNG</button></div>'
+    +'<div id="colOut" style="margin-top:16px"></div><p class="status" id="colStatus">Add at least 2 images (up to 9) to make a collage.</p></div>';
+  var items=[];items=wireMultiDrop(root,"col",9,[0,1,2,3],function(){preview()});
+  function draw(){
+    var n=items.length,layout=$("#colLayout",root).value,gap=+$("#colGap",root).value,cell=600;
+    var cols,rows;
+    if(layout==="striph"){cols=n;rows=1}
+    else if(layout==="stripv"){cols=1;rows=n}
+    else if(layout==="2"||layout==="3"){cols=Math.min(+layout,n);rows=Math.ceil(n/cols)}
+    else{cols=Math.ceil(Math.sqrt(n));rows=Math.ceil(n/cols)}
+    var c=document.createElement("canvas");
+    c.width=cols*cell+(cols+1)*gap;c.height=rows*cell+(rows+1)*gap;
+    var x=c.getContext("2d");
+    x.fillStyle=$("#colBg",root).value;x.fillRect(0,0,c.width,c.height);
+    items.forEach(function(p,i){
+      var cx=gap+(i%cols)*(cell+gap),cy=gap+Math.floor(i/cols)*(cell+gap);
+      coverDraw(x,p.img,cx,cy,cell,cell);
+    });
+    return c;
+  }
+  function preview(){
+    $("#colGapV",root).textContent=$("#colGap",root).value;
+    var ok=items.length>=2;
+    $("#colGo",root).disabled=!ok;
+    if(!ok){$("#colOut",root).innerHTML="";
+      $("#colStatus",root).className="status";
+      $("#colStatus",root).textContent=items.length?"Add at least one more image (2 minimum).":"Add at least 2 images (up to 9) to make a collage.";
+      return}
+    var c=draw();
+    $("#colOut",root).innerHTML=previewCanvasHTML(c,"Collage preview","Live preview · download is full size");
+    paintPreview(root);
+    $("#colStatus",root).className="status ok";
+    $("#colStatus",root).textContent=items.length+" photos · collage will download at "+c.width+" × "+c.height+" px.";
+  }
+  ["colLayout","colBg","colGap"].forEach(function(id){$("#"+id,root).addEventListener("input",preview)});
+  $("#colGo",root).addEventListener("click",function(){
+    if(items.length<2)return;
+    var c=draw();
+    downloadCanvas(c,"collage-"+items.length+"-photos-"+c.width+"x"+c.height+".png","image/png");
+    $("#colStatus",root).textContent="Collage downloaded ✓ "+c.width+" × "+c.height+" px PNG.";
+  });
+};
+BUILDERS["random-number-generator"]=function(root){
+  root.innerHTML='<div class="panel"><div class="cols">'
+    +'<div><label class="flabel" for="rndMin">Smallest number</label>'
+    +'<input class="inp" id="rndMin" type="number" step="1" value="1"></div>'
+    +'<div><label class="flabel" for="rndMax">Largest number</label>'
+    +'<input class="inp" id="rndMax" type="number" step="1" value="100"></div></div>'
+    +'<div class="cols" style="margin-top:14px"><div><label class="flabel" for="rndCount">How many numbers</label>'
+    +'<input class="inp" id="rndCount" type="number" min="1" max="1000" step="1" value="6"></div>'
+    +'<div class="checkrow" style="margin-top:20px"><label><input type="checkbox" id="rndUnique" checked> No repeats</label>'
+    +'<label><input type="checkbox" id="rndSort"> Sort smallest first</label></div></div>'
+    +'<div class="row mt"><button class="btn primary" id="rndGo">🎲 Generate Numbers</button>'
+    +'<button class="btn" id="rndCopy" disabled>📋 Copy Numbers</button></div>'
+    +'<div class="rand-out" id="rndOut" aria-live="polite"></div>'
+    +'<p class="status" id="rndStatus"></p></div>';
+  var last=[];
+  function randInt(min,max){
+    var range=max-min+1;
+    if(range<=4294967296){
+      var limit=Math.floor(4294967296/range)*range,buf=new Uint32Array(1),v;
+      do{crypto.getRandomValues(buf);v=buf[0]}while(v>=limit);
+      return min+(v%range);
+    }
+    return min+Math.floor(Math.random()*range);
+  }
+  function generate(){
+    var min=Math.floor(parseFloat($("#rndMin",root).value));
+    var max=Math.floor(parseFloat($("#rndMax",root).value));
+    var count=Math.floor(parseFloat($("#rndCount",root).value));
+    var unique=$("#rndUnique",root).checked,sort=$("#rndSort",root).checked;
+    var st=$("#rndStatus",root);
+    function fail(msg){
+      st.className="status err";st.textContent=msg;
+      $("#rndOut",root).innerHTML="";$("#rndCopy",root).disabled=true;last=[];
+    }
+    if(!isFinite(min)||!isFinite(max))return fail("Enter whole numbers for the smallest and largest values.");
+    if(min>max){var t=min;min=max;max=t;
+      $("#rndMin",root).value=min;$("#rndMax",root).value=max}
+    if(!(count>=1&&count<=1000))return fail("Choose between 1 and 1000 numbers.");
+    var range=max-min+1;
+    if(unique&&count>range)
+      return fail("No repeats needs at least "+count+" different values, but "+min+" to "+max+" only has "+range+". Widen the range or untick No repeats.");
+    var nums=[],seen={};
+    while(nums.length<count){
+      var v=randInt(min,max);
+      if(unique&&seen[v])continue;
+      seen[v]=1;nums.push(v);
+    }
+    if(sort)nums.sort(function(a,b){return a-b});
+    last=nums;
+    $("#rndOut",root).innerHTML=nums.map(function(n){
+      return '<span class="rand-num">'+n.toLocaleString("en-US")+"</span>"}).join("");
+    $("#rndCopy",root).disabled=false;
+    st.className="status ok";
+    st.textContent="✓ "+count+" random number"+(count===1?"":"s")+" between "+min.toLocaleString("en-US")
+      +" and "+max.toLocaleString("en-US")+(unique?", no repeats":"")+".";
+  }
+  $("#rndGo",root).addEventListener("click",generate);
+  $("#rndCopy",root).addEventListener("click",function(){
+    if(last.length)copyText(last.join(", "),"Numbers copied ✓");
+  });
+  generate();
+};
+BUILDERS["tip-calculator"]=function(root){
+  root.innerHTML='<div class="panel"><div class="cols">'
+    +b4Field("tipBill","Bill amount",100,' min="0"')
+    +b4Field("tipPct","Tip (%)",20,' min="0"')+"</div>"
+    +'<div class="row mt">'+[10,15,18,20,25].map(function(p){
+      return '<button class="hash-chip" data-tip="'+p+'">'+p+"%</button>"}).join("")+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("tipPeople","Split between (people)",4,' min="1" step="1"')
+    +'<div><label class="flabel" for="tipSym">Currency symbol</label>'+b4Sym("tipSym")+"</div></div>"
+    +'<div class="checkrow"><label><input type="checkbox" id="tipRound"> Round each share up to a whole amount</label></div>'
+    +'<div class="kv" id="tipOut" style="margin-top:20px"></div>'
+    +'<p class="status" id="tipStatus"></p></div>';
+  function calc(){
+    var bill=b4Num(root,"tipBill"),pct=b4Num(root,"tipPct"),
+      people=Math.round(b4Num(root,"tipPeople")),sym=$("#tipSym",root).value,
+      round=$("#tipRound",root).checked;
+    if(!(bill>=0)||!(pct>=0)||!(people>=1))
+      return b4Fail(root,"tipOut","tipStatus","Enter a bill of 0 or more, a tip of 0% or more, and at least 1 person.");
+    var tip=bill*pct/100,total=bill+tip,each=total/people;
+    var pairs=[
+      ["Tip amount",moneyFmt(tip,sym)],
+      ["Total bill",moneyFmt(total,sym)],
+      ["Each person pays",moneyFmt(each,sym)],
+      ["Tip per person",moneyFmt(tip/people,sym)]
+    ];
+    if(round){
+      var eachR=Math.ceil(each),totalR=eachR*people,tipR=totalR-bill;
+      pairs=[
+        ["Each person pays (rounded up)",moneyFmt(eachR,sym)],
+        ["New total",moneyFmt(totalR,sym)],
+        ["Effective tip",moneyFmt(tipR,sym)+(bill>0?" ("+(tipR/bill*100).toFixed(1)+"%)":"")],
+        ["Original total",moneyFmt(total,sym)]
+      ];
+      $("#tipOut",root).innerHTML=b4Kv(pairs);
+      b4Ok(root,"tipStatus","✓ Rounded up: "+people+" × "+moneyFmt(eachR,sym)+" = "+moneyFmt(totalR,sym)
+        +" (tip of "+moneyFmt(tipR,sym)+").");
+      return;
+    }
+    $("#tipOut",root).innerHTML=b4Kv(pairs);
+    b4Ok(root,"tipStatus","✓ "+pct+"% tip on "+moneyFmt(bill,sym)+" is "+moneyFmt(tip,sym)
+      +"; total "+moneyFmt(total,sym)+" split by "+people+" = "+moneyFmt(each,sym)+" each.");
+  }
+  $$("[data-tip]",root).forEach(function(b){b.addEventListener("click",function(){
+    $("#tipPct",root).value=b.getAttribute("data-tip");calc();
+  })});
+  b4Wire(root,["tipBill","tipPct","tipPeople","tipSym","tipRound"],calc);
+};
+BUILDERS["fuel-cost-calculator"]=function(root){
+  root.innerHTML='<div class="panel">'
+    +'<div class="toggles" id="fuelMode"><button class="tgl on" data-fuel="imperial">Imperial (miles · mpg)</button>'
+    +'<button class="tgl" data-fuel="metric">Metric (km · L/100 km)</button></div>'
+    +'<div class="cols" style="margin-top:16px">'
+    +b4Field("fuelDist","Distance (miles)",300,' min="0"')
+    +b4Field("fuelCons","Consumption (mpg)",30,' min="0"')+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("fuelPrice","Fuel price (per gallon)",4,' min="0"')
+    +'<div><label class="flabel" for="fuelSym">Currency symbol</label>'+b4Sym("fuelSym")+"</div></div>"
+    +'<div class="kv" id="fuelOut" style="margin-top:20px"></div>'
+    +'<p class="status" id="fuelStatus"></p></div>';
+  var mode="imperial";
+  function labels(){
+    var imp=mode==="imperial";
+    $("label[for=fuelDist]",root).textContent=imp?"Distance (miles)":"Distance (km)";
+    $("label[for=fuelCons]",root).textContent=imp?"Consumption (mpg)":"Consumption (litres per 100 km)";
+    $("label[for=fuelPrice]",root).textContent=imp?"Fuel price (per gallon)":"Fuel price (per litre)";
+  }
+  function calc(){
+    labels();
+    var dist=b4Num(root,"fuelDist"),cons=b4Num(root,"fuelCons"),
+      price=b4Num(root,"fuelPrice"),sym=$("#fuelSym",root).value;
+    if(!(dist>=0)||!(cons>0)||!(price>=0))
+      return b4Fail(root,"fuelOut","fuelStatus","Enter a distance of 0 or more, consumption above 0, and a fuel price of 0 or more.");
+    var fuel,cost,unit,perUnit;
+    if(mode==="imperial"){
+      fuel=dist/cons;unit="gallons";perUnit="mile";
+    }else{
+      fuel=dist*cons/100;unit="litres";perUnit="km";
+    }
+    cost=fuel*price;
+    $("#fuelOut",root).innerHTML=b4Kv([
+      ["Total fuel cost",moneyFmt(cost,sym)],
+      ["Fuel needed",fuel.toFixed(2)+" "+unit],
+      ["Cost per "+perUnit,dist>0?moneyFmt(cost/dist,sym):"—"],
+      ["Distance",dist.toLocaleString("en-US")+" "+(mode==="imperial"?"miles":"km")]
+    ]);
+    b4Ok(root,"fuelStatus","✓ "+dist.toLocaleString("en-US")+" "+(mode==="imperial"?"miles at "+cons+" mpg":"km at "+cons+" L/100 km")
+      +" needs "+fuel.toFixed(2)+" "+unit+", costing "+moneyFmt(cost,sym)+".");
+  }
+  $$("[data-fuel]",root).forEach(function(b){b.addEventListener("click",function(){
+    var next=b.getAttribute("data-fuel");
+    if(next!==mode){
+      mode=next;
+      $$("[data-fuel]",root).forEach(function(x){x.classList.toggle("on",x===b)});
+      if(mode==="metric"){
+        $("#fuelDist",root).value=500;$("#fuelCons",root).value=8;$("#fuelPrice",root).value=1.6;
+      }else{
+        $("#fuelDist",root).value=300;$("#fuelCons",root).value=30;$("#fuelPrice",root).value=4;
+      }
+    }
+    calc();
+  })});
+  b4Wire(root,["fuelDist","fuelCons","fuelPrice","fuelSym"],calc);
+};
+
+BUILDERS["morse-code-translator"]=function(root){
+  var MAP={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",
+    K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",
+    V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..","0":"-----","1":".----","2":"..---","3":"...--",
+    "4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.",
+    ".":".-.-.-",",":"--..--","?":"..--..","'":".----.","!":"-.-.--","/":"-..-.","(":"-.--.",")":"-.--.-",
+    "&":".-...",";":"-.-.-.","=":"-...-","+":".-.-.","-":"-....-","_":"..--.-",'"':".-..-.",
+    "$":"...-..-","@":".--.-.",":":"---..."};
+  var REV={};Object.keys(MAP).forEach(function(k){REV[MAP[k]]=k});
+  root.innerHTML='<div class="panel"><label class="flabel" for="morseIn">Text or Morse code</label>'
+    +'<textarea class="inp" id="morseIn" style="min-height:110px" placeholder="Type a message, or paste Morse like ... --- ...">SOS HELP</textarea>'
+    +'<div class="row mt"><button class="btn primary" id="morseEnc">Text → Morse</button>'
+    +'<button class="btn" id="morseDec">Morse → Text</button>'
+    +'<button class="btn" id="morseSwap">⇅ Swap</button>'
+    +'<button class="btn" id="morsePlay">🔊 Play Sound</button></div>'
+    +'<label class="flabel" for="morseOut" style="margin-top:18px">Result</label>'
+    +'<textarea class="inp mono" id="morseOut" style="min-height:110px" readonly placeholder="Translation appears here"></textarea>'
+    +'<div class="row mt"><button class="btn dark" id="morseCopy">📋 Copy Result</button></div>'
+    +'<p class="status" id="morseStatus">Letters are separated by a space, words by “ / ”.</p>'
+    +'<h4 style="margin:20px 0 10px;font-size:14px">Morse reference</h4><div class="kv">'
+    +"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").map(function(ch){
+      return '<div class="k" style="text-align:center"><small>'+ch+'</small><b class="mono">'+MAP[ch]+"</b></div>";
+    }).join("")+"</div></div>";
+  var inp=$("#morseIn",root),out=$("#morseOut",root),st=$("#morseStatus",root);
+  function encode(){
+    var skipped=[],words=inp.value.toUpperCase().trim().split(/\s+/).filter(Boolean);
+    var encoded=words.map(function(word){
+      return word.split("").map(function(ch){
+        if(MAP[ch])return MAP[ch];
+        skipped.push(ch);return "";
+      }).filter(Boolean).join(" ");
+    }).filter(Boolean).join(" / ");
+    out.value=encoded;
+    st.className="status "+(encoded?"ok":"err");
+    st.textContent=encoded
+      ?"✓ Encoded to Morse."+(skipped.length?" Skipped unsupported: "+skipped.join(" "):"")
+      :"Nothing to encode — type a message first.";
+  }
+  function decode(){
+    var unknown=[];
+    var text=inp.value.trim().split(/\s*\/\s*/).map(function(word){
+      return word.trim().split(/\s+/).filter(Boolean).map(function(code){
+        code=code.replace(/·/g,".").replace(/[−–—]/g,"-");
+        if(REV[code])return REV[code];
+        unknown.push(code);return "�";
+      }).join("");
+    }).join(" ");
+    out.value=text;
+    st.className="status "+(unknown.length?"err":"ok");
+    st.textContent=unknown.length
+      ?"Decoded, but these codes are not valid Morse: "+unknown.join(", ")
+      :"✓ Decoded to text.";
+  }
+  $("#morseEnc",root).addEventListener("click",encode);
+  $("#morseDec",root).addEventListener("click",decode);
+  $("#morseSwap",root).addEventListener("click",function(){
+    var t=inp.value;inp.value=out.value;out.value=t;toast("Swapped")});
+  $("#morseCopy",root).addEventListener("click",function(){
+    if(out.value)copyText(out.value,"Copied ✓");else toast("Translate something first")});
+  var audioCtx=null,playing=false;
+  $("#morsePlay",root).addEventListener("click",function(){
+    var code=/^[.\-\s\/]+$/.test(inp.value.trim())&&/[.-]/.test(inp.value)?inp.value.trim():out.value.trim();
+    if(!/^[.\-\s\/]+$/.test(code)||!/[.-]/.test(code)){
+      encode();code=out.value.trim();
+    }
+    if(!code){toast("Nothing to play yet");return}
+    if(playing){toast("Already playing…");return}
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      playing=true;st.textContent="🔊 Playing Morse sound…";
+      var unit=0.09,t=audioCtx.currentTime+0.05;
+      code.split("").forEach(function(ch){
+        if(ch==="."||ch==="-"){
+          var dur=ch==="."?unit:unit*3;
+          var osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+          osc.frequency.value=650;osc.type="sine";
+          gain.gain.setValueAtTime(0.0001,t);
+          gain.gain.exponentialRampToValueAtTime(0.25,t+0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+          osc.connect(gain);gain.connect(audioCtx.destination);
+          osc.start(t);osc.stop(t+dur+0.02);
+          t+=dur+unit;
+        }else if(ch==="/"){t+=unit*4}
+        else if(ch===" "){t+=unit*2}
+      });
+      setTimeout(function(){playing=false;st.className="status ok";st.textContent="✓ Playback finished."},
+        Math.max(300,(t-audioCtx.currentTime)*1000));
+    }catch(e){
+      playing=false;st.className="status err";
+      st.textContent="Sound playback is not available in this browser.";
+    }
+  });
+  encode();
+};
+
+BUILDERS["binary-translator"]=function(root){
+  root.innerHTML='<div class="panel"><label class="flabel" for="binIn">Text or binary</label>'
+    +'<textarea class="inp" id="binIn">Hello</textarea>'
+    +'<div class="row mt"><button class="btn primary" id="binEnc">Text → Binary</button>'
+    +'<button class="btn" id="binDec">Binary → Text</button>'
+    +'<button class="btn" id="binSwap">⇅ Swap</button></div>'
+    +'<label class="flabel" for="binOut" style="margin-top:18px">Result</label>'
+    +'<textarea class="inp mono" id="binOut" readonly style="font-size:14px"></textarea>'
+    +'<div class="row mt"><button class="btn" id="binCopy">📋 Copy Result</button>'
+    +'<button class="btn" id="binDownload">⬇ Download .txt</button></div>'
+    +'<p class="status" id="binStatus"></p></div>';
+  var inp=$("#binIn",root),out=$("#binOut",root),st=$("#binStatus",root);
+  $("#binEnc",root).addEventListener("click",function(){
+    var bytes=new TextEncoder().encode(inp.value);
+    out.value=Array.prototype.map.call(bytes,function(b){
+      return ("00000000"+b.toString(2)).slice(-8)}).join(" ");
+    st.className="status ok";
+    st.textContent="✓ "+inp.value.length+" character(s) → "+bytes.length+" byte(s) of binary.";
+  });
+  $("#binDec",root).addEventListener("click",function(){
+    var clean=inp.value.replace(/[\s,]+/g,"");
+    if(!clean){st.className="status err";st.textContent="Paste binary code first (0s and 1s).";return}
+    if(/[^01]/.test(clean)){
+      st.className="status err";
+      st.textContent="✗ Binary can only contain 0 and 1. Remove other characters and try again.";
+      return;
+    }
+    if(clean.length%8!==0){
+      st.className="status err";
+      st.textContent="✗ Binary length must be a multiple of 8 bits (yours is "+clean.length+"). A group is incomplete.";
+      return;
+    }
+    var bytes=new Uint8Array(clean.length/8);
+    for(var i=0;i<bytes.length;i++)bytes[i]=parseInt(clean.substr(i*8,8),2);
+    try{
+      out.value=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+      st.className="status ok";
+      st.textContent="✓ "+bytes.length+" byte(s) decoded back to text.";
+    }catch(e){
+      out.value="";
+      st.className="status err";
+      st.textContent="✗ Those bytes are not valid text. Check the binary code and try again.";
+    }
+  });
+  $("#binSwap",root).addEventListener("click",function(){
+    var t=inp.value;inp.value=out.value;out.value=t;toast("Swapped");
+  });
+  $("#binCopy",root).addEventListener("click",function(){
+    if(out.value)copyText(out.value,"Copied ✓");else toast("Translate something first");
+  });
+  $("#binDownload",root).addEventListener("click",function(){
+    if(out.value)downloadText(out.value,"binary-translation.txt");else toast("Translate something first");
+  });
+  $("#binEnc",root).click();
+};
+
+BUILDERS["lorem-ipsum-generator"]=function(root){
+  root.innerHTML='<div class="panel"><div class="cols">'
+    +'<div><label class="flabel" for="loremType">Generate</label>'
+    +'<select class="inp" id="loremType"><option value="paragraphs" selected>Paragraphs</option>'
+    +'<option value="sentences">Sentences</option><option value="words">Words</option></select></div>'
+    +'<div><label class="flabel" for="loremCount">How many</label>'
+    +'<input class="inp" id="loremCount" type="number" min="1" max="100" value="3"></div></div>'
+    +'<div class="checkrow"><label><input type="checkbox" id="loremStart" checked> Start with “Lorem ipsum dolor sit amet…”</label></div>'
+    +'<div class="row mt"><button class="btn primary" id="loremGo">✍ Generate Text</button>'
+    +'<button class="btn dark" id="loremCopy">📋 Copy Text</button>'
+    +'<button class="btn" id="loremDl">⬇ Download .txt</button></div>'
+    +'<p class="status" id="loremStatus"></p>'
+    +'<textarea class="inp" id="loremOut" style="min-height:220px;margin-top:12px" readonly placeholder="Placeholder text appears here"></textarea></div>';
+  var WORDS=("lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore "
+    +"et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea "
+    +"commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur "
+    +"excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum "
+    +"perspiciatis unde omnis iste natus error voluptatem accusantium doloremque laudantium totam rem aperiam "
+    +"eaque ipsa quae ab illo inventore veritatis quasi architecto beatae vitae dicta explicabo nemo enim").split(" ");
+  function pick(){return WORDS[Math.floor(Math.random()*WORDS.length)]}
+  function sentence(first){
+    if(first&&$("#loremStart",root).checked)
+      return "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+    var n=6+Math.floor(Math.random()*10),words=[];
+    for(var i=0;i<n;i++)words.push(pick());
+    var s=words.join(" ");
+    if(n>9&&Math.random()<0.6){
+      var cut=3+Math.floor(Math.random()*(n-6));
+      s=words.slice(0,cut).join(" ")+", "+words.slice(cut).join(" ");
+    }
+    return s.charAt(0).toUpperCase()+s.slice(1)+".";
+  }
+  function generate(){
+    var type=$("#loremType",root).value;
+    var count=Math.max(1,Math.min(100,parseInt($("#loremCount",root).value,10)||1));
+    $("#loremCount",root).value=count;
+    var text="";
+    if(type==="words"){
+      var words=[];
+      if($("#loremStart",root).checked){
+        var start="Lorem ipsum dolor sit amet consectetur adipiscing elit".split(" ");
+        words=start.slice(0,Math.min(count,start.length));
+      }
+      while(words.length<count)words.push(pick());
+      text=words.join(" ");
+      text=text.charAt(0).toUpperCase()+text.slice(1)+".";
+    }else if(type==="sentences"){
+      var ss=[];for(var i=0;i<count;i++)ss.push(sentence(i===0));
+      text=ss.join(" ");
+    }else{
+      var paras=[];
+      for(var p=0;p<count;p++){
+        var n=3+Math.floor(Math.random()*4),ps=[];
+        for(var k=0;k<n;k++)ps.push(sentence(p===0&&k===0));
+        paras.push(ps.join(" "));
+      }
+      text=paras.join("\n\n");
+    }
+    $("#loremOut",root).value=text;
+    var wc=text.trim().split(/\s+/).length;
+    $("#loremStatus",root).className="status ok";
+    $("#loremStatus",root).textContent="✓ Generated "+count+" "+type+" · "+wc+" words · "+text.length+" characters.";
+  }
+  $("#loremGo",root).addEventListener("click",generate);
+  ["loremType","loremCount","loremStart"].forEach(function(id){
+    $("#"+id,root).addEventListener("change",generate)});
+  $("#loremCopy",root).addEventListener("click",function(){
+    var v=$("#loremOut",root).value;if(v)copyText(v,"Placeholder text copied ✓");else toast("Generate text first")});
+  $("#loremDl",root).addEventListener("click",function(){
+    var v=$("#loremOut",root).value;if(v)downloadText(v,"lorem-ipsum.txt");else toast("Generate text first")});
+  generate();
+};
+
+BUILDERS["number-to-words"]=function(root){
+  root.innerHTML='<div class="panel"><div class="cols">'
+    +'<div><label class="flabel" for="nwIn">Number</label>'
+    +'<input class="inp" id="nwIn" type="text" inputmode="decimal" value="1250.75"></div>'
+    +'<div><label class="flabel" for="nwStyle">Style</label>'
+    +'<select class="inp" id="nwStyle"><option value="plain">Plain number</option>'
+    +'<option value="money" selected>Money (dollars and cents)</option></select></div></div>'
+    +'<div class="row mt">'+[42,100,1000,1000000].map(function(n){
+      return '<button class="hash-chip" data-nw="'+n+'">'+n.toLocaleString("en-US")+"</button>"}).join("")+'</div>'
+    +'<label class="flabel" style="margin-top:18px">In words</label>'
+    +'<div class="big-out" id="nwOut" aria-live="polite" style="font-family:inherit;font-size:19px"></div>'
+    +'<div class="row mt"><button class="btn primary" id="nwCopy">📋 Copy Words</button></div>'
+    +'<p class="status" id="nwStatus"></p></div>';
+  var ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve",
+    "thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  var TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  var SCALES=["","thousand","million","billion","trillion","quadrillion"];
+  function under1000(n){
+    var parts=[];
+    if(n>=100){parts.push(ONES[Math.floor(n/100)]+" hundred");n%=100}
+    if(n>=20){parts.push(TENS[Math.floor(n/10)]+(n%10?"-"+ONES[n%10]:""))}
+    else if(n>0)parts.push(ONES[n]);
+    return parts.join(" ");
+  }
+  function intWords(digits){
+    digits=digits.replace(/^0+(?=\d)/,"");
+    if(digits==="0")return "zero";
+    if(digits.length>SCALES.length*3)return null;
+    var groups=[];
+    while(digits.length>3){groups.unshift(digits.slice(-3));digits=digits.slice(0,-3)}
+    groups.unshift(digits);
+    var parts=[];
+    groups.forEach(function(g,i){
+      var n=parseInt(g,10);if(!n)return;
+      var scale=SCALES[groups.length-1-i];
+      parts.push(under1000(n)+(scale?" "+scale:""));
+    });
+    return parts.join(" ");
+  }
+  function convert(){
+    var raw=$("#nwIn",root).value.trim().replace(/,/g,"");
+    var out=$("#nwOut",root),st=$("#nwStatus",root);
+    var m=raw.match(/^(-?)(\d*)(?:\.(\d*))?$/);
+    if(!raw||!m||(!m[2]&&!m[3])){
+      out.textContent="—";st.className="status err";
+      st.textContent="Type a number like 1250.75 (commas are fine).";
+      return "";
+    }
+    var neg=m[1]==="-",intPart=m[2]||"0",frac=m[3]||"";
+    var intW=intWords(intPart);
+    if(intW===null){
+      out.textContent="—";st.className="status err";
+      st.textContent="That number is too large — up to hundreds of quadrillions is supported.";
+      return "";
+    }
+    var words;
+    if($("#nwStyle",root).value==="money"){
+      var cents=parseInt((frac+"00").slice(0,2),10);
+      var extra=frac.length>2&&/[1-9]/.test(frac.slice(2));
+      words=intW+(intPart.replace(/^0+(?=\d)/,"")==="1"?" dollar":" dollars");
+      if(cents>0||frac)words+=" and "+intWords(String(cents))+(cents===1?" cent":" cents");
+      if(extra)words+=" (rounded to the nearest cent)";
+    }else{
+      words=intW;
+      if(frac)words+=" point "+frac.split("").map(function(d){return ONES[+d]}).join(" ");
+    }
+    if(neg&&(intW!=="zero"||/[1-9]/.test(frac)))words="minus "+words;
+    words=words.charAt(0).toUpperCase()+words.slice(1);
+    out.textContent=words;
+    st.className="status ok";st.textContent="✓ "+raw+" in words.";
+    return words;
+  }
+  ["nwIn","nwStyle"].forEach(function(id){$("#"+id,root).addEventListener("input",convert)});
+  $$("[data-nw]",root).forEach(function(b){b.addEventListener("click",function(){
+    $("#nwIn",root).value=b.getAttribute("data-nw");convert();
+  })});
+  convert();
+  $("#nwCopy",root).addEventListener("click",function(){
+    var w=convert();
+    if(w)copyText(w,"Words copied ✓");else toast("Fix the number first");
+  });
+};
+
+BUILDERS["business-name-generator"]=function(root){
+  root.innerHTML='<div class="panel"><div class="cols">'
+    +'<div><label class="flabel" for="bizKeyword">Keyword</label>'
+    +'<input class="inp" id="bizKeyword" type="text" value="Nova" maxlength="30"></div>'
+    +'<div><label class="flabel" for="bizIndustry">Industry</label><select class="inp" id="bizIndustry">'
+    +'<option value="tech" selected>Tech &amp; software</option><option value="food">Food &amp; drink</option>'
+    +'<option value="fitness">Fitness &amp; health</option><option value="beauty">Beauty &amp; care</option>'
+    +'<option value="home">Home &amp; living</option><option value="creative">Creative &amp; media</option>'
+    +'<option value="general">General business</option></select></div></div>'
+    +'<div class="cols" style="margin-top:14px">'
+    +'<div><label class="flabel" for="bizStyle">Style</label><select class="inp" id="bizStyle">'
+    +'<option value="modern" selected>Modern &amp; clean</option><option value="playful">Playful &amp; friendly</option>'
+    +'<option value="premium">Premium &amp; elegant</option><option value="bold">Bold &amp; strong</option></select></div>'
+    +'<div style="display:flex;align-items:end"><button class="btn primary" id="bizGo" style="width:100%">✨ Generate Names</button></div></div>'
+    +'<div id="bizOut" style="margin-top:8px"></div>'
+    +'<div id="bizFavs"></div>'
+    +'<p class="status" id="bizStatus"></p></div>';
+  var INDUSTRY={
+    tech:["Labs","Systems","Cloud","Digital","Soft","Works","Byte","Stack"],
+    food:["Kitchen","Table","Bites","Cafe","Pantry","Fork","Oven","Fresh"],
+    fitness:["Fit","Strong","Pulse","Motion","Peak","Active","Core","Form"],
+    beauty:["Glow","Beauty","Studio","Skin","Bloom","Care","Luxe","Pure"],
+    home:["Home","Living","Nest","Space","House","Decor","Corner","Haven"],
+    creative:["Studio","Media","Design","Craft","Works","Frame","Ink","Pixel"],
+    general:["Group","Co","Partners","Works","Ventures","Collective","Studio","Hub"]
+  };
+  var STYLE={
+    modern:{pre:["","Get","Try","Go","Hello"],suf:["ly","hub","base","loop","wave",""]},
+    playful:{pre:["Happy","Little","Sunny","Bouncy","Merry"],suf:["Pop","Joy","Bee","Box","Club"]},
+    premium:{pre:["Maison","Atelier","The","Grand","Royal"],suf:["& Co","Reserve","Signature","Elite",""]},
+    bold:{pre:["Iron","Apex","Prime","Titan","Forge"],suf:["Force","Edge","Power","Works",""]}
+  };
+  var favs=[];
+  function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+  function generate(){
+    var kw=$("#bizKeyword",root).value.trim();
+    if(!kw)return b4Fail(root,"bizOut","bizStatus","Type a keyword first — one word works best.");
+    var ind=INDUSTRY[$("#bizIndustry",root).value]||INDUSTRY.general;
+    var sty=STYLE[$("#bizStyle",root).value]||STYLE.modern;
+    var K=cap(kw),names=[],seen={};
+    function add(name){
+      name=name.replace(/\s+/g," ").trim();
+      var key=name.toLowerCase();
+      if(name&&!seen[key]&&name.toLowerCase().indexOf(kw.toLowerCase())>-1){
+        seen[key]=1;names.push(name);
+      }
+    }
+    ind.forEach(function(w){add(K+" "+w)});
+    sty.pre.forEach(function(p){if(p)add(p+" "+K)});
+    sty.suf.forEach(function(s){if(s)add(K+s)});
+    ind.forEach(function(w){sty.suf.forEach(function(s){if(s&&s!=="ly")add(K+" "+w+" "+cap(s))})});
+    sty.pre.forEach(function(p){ind.forEach(function(w){if(p)add(p+" "+K+" "+w)})});
+    add(K);add(K+" & Co");add("The "+K+" "+ind[0]);
+    /* shuffle with secure randomness, keep 12 */
+    for(var i=names.length-1;i>0;i--){
+      var buf=new Uint32Array(1);crypto.getRandomValues(buf);
+      var j=buf[0]%(i+1),t=names[i];names[i]=names[j];names[j]=t;
+    }
+    names=names.slice(0,12);
+    $("#bizOut",root).innerHTML=names.map(function(n){
+      var fav=favs.indexOf(n)>-1;
+      return '<div class="find"><span style="font-weight:700;font-size:16px">'+esc(n)+"</span>"
+        +'<span class="row" style="gap:6px"><button class="btn sm" data-bizfav="'+esc(n)+'">'
+        +(fav?"★ Saved":"☆ Save")+'</button><button class="btn sm" data-copy="'+esc(n)+'">Copy</button></span></div>';
+    }).join("");
+    wireCopyButtons($("#bizOut",root));
+    $$("[data-bizfav]",root).forEach(function(b){b.addEventListener("click",function(){
+      var n=b.getAttribute("data-bizfav");
+      if(favs.indexOf(n)>-1)favs=favs.filter(function(x){return x!==n});
+      else favs.push(n);
+      renderFavs();generateKeep(names);
+    })});
+    renderFavs();
+    b4Ok(root,"bizStatus","✓ "+names.length+" unique name ideas containing “"+kw+"”. Star the ones you like, or generate again for a fresh set.");
+  }
+  function generateKeep(names){
+    /* re-render star states without reshuffling */
+    $$("[data-bizfav]",root).forEach(function(b){
+      b.textContent=favs.indexOf(b.getAttribute("data-bizfav"))>-1?"★ Saved":"☆ Save";
+    });
+  }
+  function renderFavs(){
+    $("#bizFavs",root).innerHTML=favs.length
+      ?'<h4 style="margin:18px 0 4px;font-size:14px">★ Your favourites ('+favs.length+")</h4>"
+        +favs.map(function(n){
+          return '<div class="find"><span style="font-weight:700">'+esc(n)+'</span>'
+            +'<button class="btn sm" data-copy="'+esc(n)+'">Copy</button></div>';
+        }).join(""):"";
+    wireCopyButtons($("#bizFavs",root));
+  }
+  $("#bizGo",root).addEventListener("click",generate);
+  ["bizIndustry","bizStyle"].forEach(function(id){$("#"+id,root).addEventListener("input",generate)});
+  generate();
+};
+
+BUILDERS["add-text-to-image"]=function(root){
+  imageToolShell(root,"wm",
+    '<label class="flabel" for="wmText">Your text / watermark</label>'
+    +'<textarea class="inp" id="wmText" style="min-height:74px" placeholder="Type text here…">© My Photo</textarea>'
+    +'<div class="cols" style="margin-top:14px"><div><label class="flabel" for="wmPos">Position</label>'
+    +'<select class="inp" id="wmPos"><option value="bottom-right" selected>Bottom right</option><option value="bottom-left">Bottom left</option>'
+    +'<option value="bottom-center">Bottom centre</option><option value="center">Centre</option><option value="top-right">Top right</option>'
+    +'<option value="top-left">Top left</option><option value="top-center">Top centre</option></select></div>'
+    +'<div><label class="flabel" for="wmColor">Text colour</label><input class="inp" id="wmColor" type="color" value="#ffffff" style="padding:6px;height:48px"></div></div>'
+    +'<label class="flabel" for="wmSize" style="margin-top:14px">Text size: <span id="wmSizeV">6</span>% of image width</label>'
+    +'<input type="range" id="wmSize" min="2" max="18" value="6">'
+    +'<label class="flabel" for="wmOpacity">Opacity: <span id="wmOpacityV">85</span>%</label>'
+    +'<input type="range" id="wmOpacity" min="10" max="100" value="85">'
+    +'<div class="checkrow"><label><input type="checkbox" id="wmBold" checked> Bold text</label>'
+    +'<label><input type="checkbox" id="wmShadow" checked> Shadow / outline</label></div>'
+    +'<div class="row mt"><button class="btn primary" id="wmGo" disabled>⬇ Download Image with Text</button>'
+    +'<select class="inp" id="wmFmt" style="width:auto;min-height:46px" aria-label="Download format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>');
+  var state=wireImageTool(root,"wm",function(){$("#wmGo",root).disabled=false;preview()});
+  function draw(canvas){
+    var img=state.loaded.img;canvas.width=state.loaded.width;canvas.height=state.loaded.height;
+    var x=canvas.getContext("2d");
+    var fmt=$("#wmFmt",root).value;
+    if(fmt==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,canvas.width,canvas.height)}
+    x.drawImage(img,0,0);
+    var text=$("#wmText",root).value;if(!text.trim())return;
+    var size=Math.max(10,canvas.width*(+$("#wmSize",root).value)/100);
+    x.font=($("#wmBold",root).checked?"800 ":"600 ")+size+"px Arial, sans-serif";
+    x.globalAlpha=+$("#wmOpacity",root).value/100;
+    x.fillStyle=$("#wmColor",root).value;
+    if($("#wmShadow",root).checked){x.shadowColor="rgba(0,0,0,.65)";x.shadowBlur=size/6;x.shadowOffsetY=size/18}
+    var lines=text.split("\n"),lh=size*1.25,pad=size*0.7,pos=$("#wmPos",root).value;
+    var blockH=lh*lines.length;
+    lines.forEach(function(line,i){
+      var w=x.measureText(line).width,px,py;
+      if(pos.indexOf("left")>-1)px=pad;else if(pos.indexOf("right")>-1)px=canvas.width-pad-w;else px=(canvas.width-w)/2;
+      if(pos.indexOf("top")===0)py=pad+size+i*lh;
+      else if(pos==="center")py=(canvas.height-blockH)/2+size+i*lh;
+      else py=canvas.height-pad-blockH+size+i*lh;
+      x.fillText(line,px,py);
+    });
+    x.globalAlpha=1;
+  }
+  function preview(){
+    if(!state.loaded)return;
+    var c=document.createElement("canvas");draw(c);
+    var scale=Math.min(1,900/c.width);
+    var pc=document.createElement("canvas");pc.width=Math.round(c.width*scale);pc.height=Math.round(c.height*scale);
+    pc.getContext("2d").drawImage(c,0,0,pc.width,pc.height);
+    $("#wmOut",root).innerHTML='<img class="preview" alt="Preview with text added" src="'+pc.toDataURL("image/png")+'">'
+      +'<p class="status" style="text-align:center">Live preview · download is full size '+c.width+" × "+c.height+" px</p>";
+    $("#wmStatus",root).className="status ok";$("#wmStatus",root).textContent="Preview updated ✓ Adjust anything, then download.";
+  }
+  ["wmText","wmPos","wmColor","wmSize","wmOpacity","wmBold","wmShadow","wmFmt"].forEach(function(id){
+    $("#"+id,root).addEventListener("input",function(){
+      $("#wmSizeV",root).textContent=$("#wmSize",root).value;
+      $("#wmOpacityV",root).textContent=$("#wmOpacity",root).value;
+      preview();
+    });
+  });
+  $("#wmGo",root).addEventListener("click",function(){
+    if(!state.loaded)return;
+    if(!$("#wmText",root).value.trim()){$("#wmStatus",root).className="status err";$("#wmStatus",root).textContent="Type the text or watermark first — the box above is empty.";$("#wmText",root).focus();return}
+    var c=document.createElement("canvas");draw(c);
+    var fmt=$("#wmFmt",root).value;
+    downloadCanvas(c,baseName(state.file,"image")+"-with-text"+(fmt==="image/jpeg"?".jpg":".png"),fmt,0.92);
+  });
+};
+
+BUILDERS["rotate-flip-image"]=function(root){
+  imageToolShell(root,"rot",
+    '<div class="toggles">'
+    +'<button class="tgl" id="rotLeft">↺ Rotate left 90°</button>'
+    +'<button class="tgl" id="rotRight">↻ Rotate right 90°</button>'
+    +'<button class="tgl" id="rotFlipH">⇋ Flip horizontal</button>'
+    +'<button class="tgl" id="rotFlipV">⇵ Flip vertical</button>'
+    +'<button class="tgl" id="rotReset">Reset</button></div>'
+    +'<p class="status" id="rotState">No rotation or flip yet.</p>'
+    +'<div class="row mt"><button class="btn primary" id="rotGo" disabled>⬇ Download Rotated Image</button></div>');
+  var angle=0,flipH=false,flipV=false;
+  var state=wireImageTool(root,"rot",function(){$("#rotGo",root).disabled=false;preview()});
+  function draw(canvas){
+    var W=state.loaded.width,H=state.loaded.height,swap=angle===90||angle===270;
+    canvas.width=swap?H:W;canvas.height=swap?W:H;
+    var x=canvas.getContext("2d");
+    x.translate(canvas.width/2,canvas.height/2);
+    x.rotate(angle*Math.PI/180);
+    x.scale(flipH?-1:1,flipV?-1:1);
+    x.drawImage(state.loaded.img,-W/2,-H/2);
+    return canvas;
+  }
+  function preview(){
+    if(!state.loaded)return;
+    var c=draw(document.createElement("canvas"));
+    $("#rotOut",root).innerHTML=previewCanvasHTML(c,"Rotated image preview","Live preview · download is full size");
+    paintPreview(root);
+    $("#rotState",root).textContent="Rotation "+angle+"°"+(flipH?" · flipped horizontal":"")+(flipV?" · flipped vertical":"")
+      +" · result "+c.width+" × "+c.height+" px";
+    $("#rotStatus",root).className="status ok";
+    $("#rotStatus",root).textContent="Preview updated ✓ Download when it looks right.";
+  }
+  $("#rotLeft",root).addEventListener("click",function(){angle=(angle+270)%360;preview()});
+  $("#rotRight",root).addEventListener("click",function(){angle=(angle+90)%360;preview()});
+  $("#rotFlipH",root).addEventListener("click",function(){flipH=!flipH;this.classList.toggle("on",flipH);preview()});
+  $("#rotFlipV",root).addEventListener("click",function(){flipV=!flipV;this.classList.toggle("on",flipV);preview()});
+  $("#rotReset",root).addEventListener("click",function(){
+    angle=0;flipH=false;flipV=false;
+    $("#rotFlipH",root).classList.remove("on");$("#rotFlipV",root).classList.remove("on");
+    preview();toast("Rotation reset");
+  });
+  $("#rotGo",root).addEventListener("click",function(){
+    if(!state.loaded)return;
+    var c=draw(document.createElement("canvas"));
+    downloadCanvas(c,baseName(state.file,"image")+"-rotated-"+c.width+"x"+c.height+".png","image/png");
+    $("#rotStatus",root).textContent="Downloaded ✓ "+c.width+" × "+c.height+" px PNG.";
+  });
+};
+
+
 /* ---------- SEO: keyword map, meta, schema, breadcrumbs ----------
    Pre-launch scheme: one indexable page per tool at /p/<slug>.html and one
    hub per category at /p/<category>-tools.html (Blogger page URLs). In this
@@ -8705,42 +8721,43 @@ var SEO_KW={
  "qr-generator":"qr code generator","qr-reader":"qr code reader from image","password-generator":"password generator",
  "word-counter":"word counter","case-converter":"case converter","base64":"base64 encode decode",
  "json-formatter":"json formatter","color-converter":"color converter","unit-converter":"unit converter",
- "image-cropper":"image cropper","add-text-to-image":"add text to image","photo-filters":"photo filters online",
- "color-palette-extractor":"color palette from image","favicon-generator":"favicon generator",
+ "image-cropper":"image cropper","photo-filters":"photo filters online",
+ "favicon-generator":"favicon generator",
  "image-to-pdf":"image to pdf converter","text-diff-checker":"text diff checker","hashtag-generator":"hashtag generator",
- "duplicate-line-remover":"remove duplicate lines","lorem-ipsum-generator":"lorem ipsum generator",
+ "duplicate-line-remover":"remove duplicate lines",
  "age-calculator":"age calculator","percentage-calculator":"percentage calculator","bmi-calculator":"bmi calculator",
- "uuid-generator":"uuid generator","morse-code-translator":"morse code translator","url-encoder":"url encoder decoder",
- "meme-generator":"meme generator","photo-collage-maker":"photo collage maker","gif-maker":"gif maker",
- "blur-pixelate-image":"blur image online","rotate-flip-image":"rotate image online",
- "social-media-resizer":"social media image resizer","image-color-picker":"color picker from image",
+ "uuid-generator":"uuid generator","url-encoder":"url encoder decoder",
+ "meme-generator":"meme generator","gif-maker":"gif maker",
+ "blur-pixelate-image":"blur image online",
+ "social-media-resizer":"social media image resizer",
  "svg-to-png":"svg to png converter","text-to-speech":"text to speech","speech-to-text":"speech to text",
  "find-and-replace":"find and replace text","slug-generator":"slug generator",
- "number-to-words":"number to words converter","binary-translator":"binary translator",
+ 
  "scientific-calculator":"scientific calculator","emi-loan-calculator":"emi calculator",
  "discount-calculator":"discount calculator","date-difference-calculator":"date difference calculator",
- "stopwatch-timer":"stopwatch online","random-number-generator":"random number generator",
+ "stopwatch-timer":"stopwatch online",
  "mortgage-calculator":"mortgage calculator","compound-interest-calculator":"compound interest calculator",
- "roi-calculator":"roi calculator","salary-calculator":"salary calculator","tip-calculator":"tip calculator",
+ "roi-calculator":"roi calculator","salary-calculator":"salary calculator",
  "vat-sales-tax-calculator":"vat calculator","invoice-generator":"invoice generator",
- "fuel-cost-calculator":"fuel cost calculator","calorie-tdee-calculator":"tdee calculator",
+ "calorie-tdee-calculator":"tdee calculator",
  "pregnancy-due-date-calculator":"due date calculator","gpa-calculator":"gpa calculator",
- "grade-calculator":"grade calculator","typing-speed-test":"typing speed test",
+ "grade-calculator":"grade calculator",
  "citation-generator":"citation generator","fancy-text-generator":"fancy text generator",
- "emoji-picker":"emoji picker","business-name-generator":"business name generator",
+ 
  "merge-pdf":"merge pdf","signature-generator":"signature generator","barcode-generator":"barcode generator",
  "random-name-picker":"random name picker",
  "split-pdf":"split pdf","compress-pdf":"compress pdf","pdf-to-jpg":"pdf to jpg",
  "rotate-pdf":"rotate pdf","organize-pdf":"organize pdf pages",
  "watermark-pdf":"add watermark to pdf","add-page-numbers":"add page numbers to pdf",
  "crop-pdf":"crop pdf","pdf-to-text":"pdf to text converter","sign-pdf":"sign pdf online",
- "csv-to-json":"csv to json converter","json-to-csv":"json to csv converter","regex-tester":"regex tester",
+ "morse-code-translator":"morse code translator","binary-translator":"binary translator","lorem-ipsum-generator":"lorem ipsum generator","number-to-words":"number to words converter","business-name-generator":"business name generator","add-text-to-image":"add text to image","rotate-flip-image":"rotate image online","csv-to-json":"csv to json converter","json-to-csv":"json to csv converter","regex-tester":"regex tester",
  "jwt-decoder":"jwt decoder","hash-generator":"hash generator","zip-creator":"zip creator",
  "zip-extractor":"zip extractor","batch-image":"batch image resize","exif-remover":"exif remover",
  "gradient-generator":"gradient generator","timestamp-converter":"timestamp converter",
  "cron-helper":"cron expression helper","sql-formatter":"sql formatter","yaml-to-json":"yaml to json converter",
  "markdown-preview":"markdown preview","image-to-base64":"image to base64","contrast-checker":"contrast checker",
- "wifi-qr-generator":"wifi qr generator","loan-calculator":"loan calculator","og-image-maker":"og image maker"
+ "wifi-qr-generator":"wifi qr generator","loan-calculator":"loan calculator","og-image-maker":"og image maker",
+ "emoji-picker":"emoji picker","typing-speed-test":"typing speed test","color-palette-extractor":"color palette from image","image-color-picker":"color picker from image","photo-collage-maker":"photo collage maker","random-number-generator":"random number generator","tip-calculator":"tip calculator","fuel-cost-calculator":"fuel cost calculator"
 };
 var SEO_TITLE={
  "image-to-text":"Image to Text Converter Online Free — OCR, No Upload | ToolSpy",
@@ -8779,7 +8796,7 @@ var CAT_SEO={
   desc:"14 free developer tools that run in your browser: regex tester, JWT decoder, hash generator, CSV and JSON converters, gradient and OG image makers. No upload.",
   sub:"Regex, JWT, hashes, data converters and design helpers — privately, with no upload."},
  Finance:{slug:"finance-tools",title:"Free Finance Calculators — Mortgage, Compound Interest & More | ToolSpy",
-  desc:"9 free finance tools: mortgage, loan, compound interest, ROI, salary, tip, VAT and fuel cost calculators, plus an invoice generator. Estimates only, no sign-up.",
+  desc:"9 free finance tools: mortgage, loan, compound interest, ROI, salary and VAT calculators, plus an invoice generator. Estimates only, no sign-up.",
   sub:"Money estimates and an invoice maker — free, private, no sign-up."}
 };
 var HOME_SEO={title:"ToolSpy — 101 Free Online Tools: Image to Text, PDF Tools & Spy Mode",
@@ -8828,9 +8845,10 @@ function setSEO(o){
   document.title=o.title;
   setMeta("metaDesc","content",o.desc);
   setMeta("metaRobots","content",o.robots||"index,follow,max-image-preview:large,max-snippet:-1");
-  setMeta("metaCanonical","href",o.path);
+  var absPath=/^https?:\/\//.test(o.path)?o.path:"https://toolspy-tools.blogspot.com"+o.path;
+  setMeta("metaCanonical","href",absPath);
   setMeta("ogType","content",o.type||"website");
-  setMeta("ogTitle","content",o.title);setMeta("ogDesc","content",o.desc);setMeta("ogUrl","content",o.path);
+  setMeta("ogTitle","content",o.title);setMeta("ogDesc","content",o.desc);setMeta("ogUrl","content",absPath);
   setMeta("twTitle","content",o.title);setMeta("twDesc","content",o.desc);
   var sc=document.getElementById("seoSchema");
   if(sc&&o.schema)sc.textContent=JSON.stringify(o.schema);
@@ -8870,6 +8888,30 @@ function toolSchema(t){
    {"@type":"HowTo","name":"How to use "+t.name,
     "step":t.how.map(function(s,i){return {"@type":"HowToStep","position":i+1,"text":s}})},
    faqNode(t.faq)]};
+}
+
+/* Data-driven depth section (Quick Facts / When to use / Good to know):
+   built from the tool's own name, description, steps and category so every
+   tool page carries useful, honest, non-duplicated copy without bloating
+   the bundle with 101 hand-written blocks. */
+var CAT_PITFALL={
+ Image:"Very large photos can be slow on older phones, and saving as JPG removes transparency — keep a copy of your original file before editing.",
+ Text:"Check the result before you rely on it for important documents, especially with special characters or very long text.",
+ PDF:"Password-protected PDFs cannot be processed in the browser, and very large documents depend on your device memory. Keep your original file as a backup.",
+ Utility:"Double-check values before using them for anything important — a small typing mistake changes the result.",
+ Finance:"This is an estimate for planning only, not financial advice. Lender fees, taxes and exact dates can change the real figures.",
+ Developer:"Never paste live passwords, private keys or production tokens into any online tool — test with sample data first."};
+function toolDepthHTML(t){
+  var upload=t.id==="speech-to-text"?"Uses your microphone with permission":"No — runs in your browser";
+  var rows=[["Price","Free"],["Sign-up","Not needed"],["File upload",upload],
+    ["Works on","Phone and computer"],["Category",t.cat+" tools"],["Watermark","None"]];
+  return '<section class="howto"><h2 style="font-size:22px;margin:0 0 12px">Quick facts</h2>'
+    +'<table class="facts-table"><tbody>'
+    +rows.map(function(r){return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>"}).join("")
+    +"</tbody></table>"
+    +'<h3 style="margin:18px 0 6px">When to use '+esc(t.name)+"</h3><p>"
+    +esc(t.desc)+" Use it when you need the job done quickly without installing an app, creating an account or sending your file to a server — open the page, follow the steps above, then copy or download the result.</p>"
+    +'<h3 style="margin:18px 0 6px">Good to know</h3><p>'+esc(CAT_PITFALL[t.cat]||CAT_PITFALL.Utility)+"</p></section>";
 }
 /* Related tools by real relevance (shared keyword tokens), plus the next two
    tools in the same category so every tool is linked from its neighbours and
@@ -9017,6 +9059,7 @@ function openTool(id,skipHash){
     +adSlot("tool-rectangle","rectangle")
     +'<section class="howto"><h2 style="font-size:22px;margin:0 0 12px">How to use '+esc(t.name)+"</h2><ol>"
     +t.how.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ol></section>"
+    +toolDepthHTML(t)
     +adSlot("tool-in-article","in-article")
     +'<section class="howto"><h2 style="font-size:22px;margin:0 0 6px">Frequently asked questions</h2>'
     +t.faq.map(function(f){return '<details class="faq"><summary>'+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>"}).join("")+"</section>"
