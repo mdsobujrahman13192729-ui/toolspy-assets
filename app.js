@@ -8857,8 +8857,9 @@ function orgNode(){return {"@type":"Organization","@id":"/#organization","name":
   "description":"ToolSpy makes 101 free online tools that run privately in your browser — image to text OCR, Spy Mode hidden text extract, image, text, PDF, utility, developer and finance tools with no upload and no sign-up."}}
 function faqNode(faq){return {"@type":"FAQPage","mainEntity":faq.map(function(f){
   return {"@type":"Question","name":f[0],"acceptedAnswer":{"@type":"Answer","text":f[1]}}})}}
+function absUrl(p){return /^https?:\/\//.test(p)?p:"https://toolspy-tools.blogspot.com"+p}
 function crumbNode(items){return {"@type":"BreadcrumbList","itemListElement":items.map(function(it,i){
-  return {"@type":"ListItem","position":i+1,"name":it[0],"item":it[1]}})}}
+  return {"@type":"ListItem","position":i+1,"name":it[0],"item":absUrl(it[1])}})}}
 function homeSchema(){return {"@context":"https://schema.org","@graph":[orgNode(),
   {"@type":"WebSite","@id":"/#website","name":"ToolSpy","url":"/","publisher":{"@id":"/#organization"},
    "description":HOME_SEO.desc,"inLanguage":"en"},
@@ -8873,12 +8874,12 @@ function catSchema(cat){
     "isPartOf":{"@type":"WebSite","name":"ToolSpy","url":"/"}},
    crumbNode([["Home","/"],[cat+" Tools",catPath(cat)]]),
    {"@type":"ItemList","name":cat+" tools on ToolSpy","numberOfItems":list.length,
-    "itemListElement":list.map(function(t,i){return {"@type":"ListItem","position":i+1,"name":t.name,"url":toolPath(t)}})}]};
+    "itemListElement":list.map(function(t,i){return {"@type":"ListItem","position":i+1,"name":t.name,"url":absUrl(toolPath(t))}})}]};
 }
 var APP_CAT={Image:"MultimediaApplication",Text:"UtilitiesApplication",PDF:"UtilitiesApplication",Utility:"UtilitiesApplication",Finance:"FinanceApplication",Developer:"DeveloperApplication"};
 function toolSchema(t){
   return {"@context":"https://schema.org","@graph":[orgNode(),
-   {"@type":"WebApplication","@id":toolPath(t)+"#app","name":t.name,"url":toolPath(t),
+   {"@type":"WebApplication","@id":toolPath(t)+"#app","name":t.name,"url":absUrl(toolPath(t)),
     "description":toolSeoDesc(t),"applicationCategory":APP_CAT[t.cat]||"UtilitiesApplication",
     "operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript. Works in a modern web browser on phone or computer.",
     "inLanguage":"en","isAccessibleForFree":true,
