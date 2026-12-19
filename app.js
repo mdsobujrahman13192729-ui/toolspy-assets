@@ -1,4 +1,8 @@
-
+/* ToolSpy app.js — 122 tools (6 pro suites), GEO answer-first upgrade.
+   Synced from demo 2026-12-20; live adapters preserved: real /p/ link
+   interception, static-page detection, absolute canonical/schema URLs
+   (absUrl), multi-candidate asset resolver, theme colors, ad placeholders.
+   Cache-bust: ?v=20261220geo122 */
 "use strict";
 
 /* ---------- theme colors ---------- */
@@ -282,6 +286,26 @@ var ICONS={
  organize:icon('<rect x="3" y="3" width="7" height="10" rx="1"/><rect x="14" y="3" width="7" height="10" rx="1"/><path d="M6.5 17v4M4.5 19h4M17.5 21v-4M15.5 19h4"/>'),
  hashnum:icon('<path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M10.5 12l-1 7M14.5 12l-1 7M9 14.5h6M8.7 17h6"/>'),
  jpgimg:icon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/>'),
+ clapper:icon('<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3.5 9l1.2-5.2A2 2 0 0 1 7 2.4l13.4 2.5a2 2 0 0 1 1.6 2.4L21.5 9M8 3.2L6.8 8.6M13 4.1L11.8 9M18 5l-1.2 4"/><path d="M10.5 12.5l5 2.8-5 2.8z"/>'),
+ caption:icon('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M10 16.5h4M10 19h2.5"/><circle cx="15.6" cy="13.5" r="1.1"/><circle cx="15.6" cy="17" r="1.1"/>'),
+ safezone:icon('<rect x="7" y="2" width="10" height="20" rx="2.5"/><rect x="9.2" y="5.5" width="4.6" height="9" rx="1" stroke-dasharray="2.5 2"/><path d="M7 19h10M15.5 12v7"/>'),
+ sponsor:icon('<path d="M3 11v3a1 1 0 0 0 1 1h2l5 4.5V5.5L6 10H4a1 1 0 0 0-1 1z"/><path d="M14.5 9a4.5 4.5 0 0 1 0 7M17.5 6.5a8 8 0 0 1 0 12"/>'),
+ briefcase:icon('<rect x="2.5" y="7.5" width="19" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2.5 2.5 0 0 1 2.5-2.5h2A2.5 2.5 0 0 1 15.5 6v1.5M2.5 13h19M10 13v2h4v-2"/>'),
+ latefee:icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>'),
+ gateway:icon('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>'),
+ cart:icon('<circle cx="9.5" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M2.5 3.5h2.2l2.5 11.5a2 2 0 0 0 2 1.5h8.4a2 2 0 0 0 2-1.6L21.5 7H6"/>'),
+ spine:icon('<path d="M5 3h4v18H5zM9 3h3v18H9zM12 3h7a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-7z"/><path d="M15 8h2.5M15 12h2.5"/>'),
+ roller:icon('<rect x="3" y="3.5" width="14" height="5" rx="1.5"/><path d="M17 6h2.5a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1H12v3M10 14.5h4v7h-4z"/>'),
+ tiles:icon('<rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>'),
+ shovel:icon('<path d="M13.5 3.5l7 7M11 6l7 7-3.5 3.5-7-7z"/><path d="M9.5 12.5L3 19a2.1 2.1 0 0 0 3 3l6.5-6.5"/>'),
+ quote:icon('<path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19M9 12h7M9 16h4.5M16.5 19.5l1.5 1.5 3-3.5"/>'),
+ calendar:icon('<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14.5l2.5 2.5 4.5-5"/>'),
+ target:icon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>'),
+ reSplit:icon('<path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/><path d="M12 9.5V21M8.5 13.5h.01M15.5 13.5h.01"/>'),
+ reNet:icon('<path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/><path d="M9 21v-5.5h6V21M9 12.5h6"/>'),
+ reBroker:icon('<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20"/><path d="M8 7h.01M12 7h.01M8 11h.01M12 11h.01M8 15h.01M12 15h.01"/>'),
+ reGap:icon('<path d="M3 7h7M14 7h7M3 17h7M14 17h7"/><path d="M10 4v16M14 4v16" stroke-dasharray="2.5 2.5"/>'),
+ reOpen:icon('<path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M3 21h18"/><path d="M16 8l5-2v13l-5 2M13 12h.01"/>'),
  arena:icon('<circle cx="7" cy="8" r="3.2"/><circle cx="17" cy="8" r="3.2"/><circle cx="12" cy="17" r="3.6"/><path d="M12 3l1.2 2.4L16 6l-2 1.9.5 2.7L12 9.3l-2.5 1.3L10 7.9 8 6l2.8-.6z"/>')
 };
 var TOOLS=[
@@ -466,10 +490,10 @@ var TOOLS=[
   desc:"Add tax to a price, or remove tax from a total to find the net amount — any rate, instantly.",
   how:["Choose Add Tax or Remove Tax.","Enter the amount and the tax rate.","Read the net amount, tax amount and total."],
   faq:[["How is tax removed from a total?","The total is divided by 1 plus the rate, so a total of 120 at 20% gives 100 net plus 20 tax."],["Which rate should I use?","Use the rate that applies to your sale or purchase; the calculator works with any rate."],["Is my data stored?","No. Calculations stay in your browser."]]},
- {id:"invoice-generator",name:"Invoice Generator",cat:"Finance",icon:"invoice",color:"#0369a1",pop:1,isNew:1,keys:"invoice generator bill maker pdf download freelance business tax discount",
-  desc:"Create a clean invoice with line items, tax and discount, preview it, and download a real PDF.",
-  how:["Fill in your details and your client's details.","Add line items with quantity and price.","Set discount and tax percentages and pick a currency symbol.","Check the preview, then download the PDF invoice."],
-  faq:[["Is the download a real PDF?","Yes — a proper PDF file you can email or print, created entirely in your browser."],["How are totals calculated?","Subtotal first, then discount, then tax on the discounted amount."],["Is my business data uploaded?","No. The invoice is built on your device and nothing is stored."]]},
+ {id:"invoice-generator",name:"Quote & Invoice Generator",cat:"Finance",icon:"invoice",color:"#0369a1",pop:1,isNew:1,keys:"invoice generator quote estimate bill maker pdf download print freelance client business tax discount freelancer suite",
+  desc:"Send a quote first, then turn the same lines into an invoice. Line items, discount, tax, terms — download a real PDF or print it.",
+  how:["Choose Invoice or Quote at the top — the wording, dates and totals follow.","Fill in your details and your client's, then add line items.","Set discount, tax and payment terms.","Check the preview, then download the PDF or print it."],
+  faq:[["What changes in quote mode?","The document says QUOTE, the client is who it is prepared for, and the due date becomes a valid-until date. The maths stays identical, so an accepted quote becomes the invoice in one tap."],["Is the download a real PDF?","Yes — a proper PDF file you can email or print, created entirely in your browser."],["How are totals calculated?","Subtotal first, then discount, then tax on the discounted amount."],["Is my business data uploaded?","No. The invoice is built on your device and nothing is stored."]]},
  {id:"calorie-tdee-calculator",name:"Calorie / TDEE Calculator",cat:"Utility",icon:"flame",color:"#e11d48",pop:0,isNew:1,keys:"calorie calculator tdee bmr daily calories weight loss maintenance",
   desc:"Estimate your daily calorie needs (BMR and TDEE) with maintain, lose and gain targets.",
   how:["Enter age, sex, weight and height.","Pick your activity level.","Read your BMR, daily needs and calorie targets."],
@@ -478,17 +502,17 @@ var TOOLS=[
   desc:"Estimate a due date from the first day of the last period, with current week and trimester.",
   how:["Pick the first day of the last period.","Adjust the average cycle length if it is not 28 days.","See the estimated due date, current week and days remaining."],
   faq:[["How is the due date estimated?","280 days from the last period, adjusted for cycle length — the standard estimate."],["How accurate is it?","Only an estimate. Most babies arrive within a few weeks either side; scans give a better date."],["Is this medical advice?","No. For care and personal guidance, please see a qualified health professional."]]},
- {id:"gpa-calculator",name:"GPA Calculator",cat:"Utility",icon:"grad",color:"#2563eb",pop:0,isNew:1,keys:"gpa calculator grade point average credits semester cumulative college",
-  desc:"Calculate semester GPA from courses, credits and letter grades, plus your cumulative GPA.",
-  how:["Add each course with its credits and letter grade.","Optionally enter your previous cumulative credits and GPA.","Read your semester GPA and updated cumulative GPA."],
-  faq:[["What scale is used?","A generic 4.0 scale: A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0, with plus and minus steps."],["How is GPA weighted?","By credits — a 4-credit course counts more than a 1-credit course."],["Is my data stored?","No. Grades never leave your browser."]]},
+ {id:"gpa-calculator",name:"GPA & CGPA Target Calculator",cat:"Utility",icon:"grad",color:"#2563eb",pop:0,isNew:1,keys:"gpa calculator cgpa target grade point average credits semester cumulative college grades needed academic",
+  desc:"Semester and cumulative GPA from your courses — plus the exact grades you need next semester to reach a target CGPA.",
+  how:["Add each course with its credits and letter grade.","Optionally enter your previous cumulative credits and GPA.","Read your semester GPA and updated cumulative GPA.","Below, enter your current CGPA and the target you want — the calculator shows the exact semester GPA and grade mix that gets you there."],
+  faq:[["What if the target needs more than a 4.0?","The calculator says so plainly, then shows the best CGPA this semester can reach and how many credits at straight A would get you to the target."],["What scale is used?","A generic 4.0 scale: A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0, with plus and minus steps."],["How is GPA weighted?","By credits — a 4-credit course counts more than a 1-credit course."],["Is my data stored?","No. Grades never leave your browser."]]},
  {id:"grade-calculator",name:"Grade Calculator",cat:"Utility",icon:"grade",color:"#0d9488",pop:0,isNew:1,keys:"grade calculator final exam needed weighted categories target grade",
   desc:"Find your current weighted grade and exactly what you need on the final exam to hit your target.",
   how:["Add each graded category with its weight and your grade.","Enter the final exam weight and your target grade.","See your current grade and the final-exam score needed."],
   faq:[["What if the needed score is over 100?","The calculator says so honestly — that target cannot be reached, and shows the best possible result."],["Should weights add up to 100?","Yes, including the final exam. A warning appears if they do not."],["Is my data stored?","No. Everything is worked out on your device."]]},
- {id:"citation-generator",name:"Citation Generator",cat:"Text",icon:"book",color:"#92400e",pop:0,isNew:1,keys:"citation generator apa mla chicago bibliography reference book website",
-  desc:"Create book and website citations in APA, MLA and Chicago styles, ready to copy.",
-  how:["Choose Book or Website.","Fill in the author, year, title and source details.","Copy the citation in the style you need."],
+ {id:"citation-generator",name:"Citation Generator",cat:"Text",icon:"book",color:"#92400e",pop:0,isNew:1,keys:"citation generator apa mla chicago bibliography reference book website journal article doi in-text academic",
+  desc:"Books, websites and journal articles in APA, MLA and Chicago — full reference and the in-text citation, ready to copy.",
+  how:["Choose Book, Website or Journal article.","Fill in the author, year and title, plus the source details — journal, volume, issue, pages and DOI for an article.","Copy the full reference in APA, MLA or Chicago, and the in-text citation underneath."],
   faq:[["Which styles are included?","APA (7th), MLA (9th) and Chicago (17th) bibliography formats."],["Should I double-check citations?","Yes — always check against your institution's guide, as small requirements vary."],["Is my data stored?","No. Citations are formatted in your browser."]]},
  {id:"fancy-text-generator",name:"Fancy Text Generator",cat:"Text",icon:"sparkle",color:"#9333ea",pop:0,isNew:1,keys:"fancy text generator stylish fonts unicode bold script copy paste",
   desc:"Turn plain text into stylish Unicode fonts — bold, script, circled and more — tap to copy.",
@@ -579,10 +603,10 @@ var TOOLS=[
   desc:"Open a ZIP file in your browser, see every file inside, and download the ones you need.",
   how:["Drop or choose a .zip file.","See the full file list with sizes.","Download single files, or all of them."],
   faq:[["Which ZIPs work?","Standard ZIPs with stored or deflated files. Password-protected and exotic-method ZIPs are reported honestly."],["Is my ZIP uploaded?","No. It is opened inside your browser."]]},
- {id:"batch-image",name:"Batch Image Resize & Convert",cat:"Image",icon:"collage",color:"#9d174d",pop:0,isNew:1,keys:"batch image resize convert multiple images bulk webp jpg png",
-  desc:"Resize and convert many images at once, then download them together as one ZIP.",
-  how:["Add multiple images.","Set max width, format and quality.","Tap Process, then download the ZIP."],
-  faq:[["How many images at once?","As many as your device can handle — 50 typical photos is comfortable on most phones."],["Are originals changed?","No. You download new copies; originals stay untouched."]]},
+ {id:"batch-image",name:"Batch Image Resize, Convert & Watermark",cat:"Image",icon:"collage",color:"#9d174d",pop:0,isNew:1,keys:"batch image resize convert multiple images bulk product photos etsy shopify amazon kdp watermark webp jpg png seller",
+  desc:"Bulk product images at exact marketplace sizes — padded on white or cropped to fill, with an optional watermark. One ZIP, no upload.",
+  how:["Add as many images as you like.","Pick a marketplace size, or keep the simple max-width mode.","Add a watermark if you want one, and check the preview of the first image.","Tap Process and download everything as one ZIP."],
+  faq:[["Pad or crop for product photos?","Pad. It keeps the whole product visible on a clean background at the exact size, which is what marketplaces want. Crop suits pins, covers and thumbnails, where filling the frame matters more."],["How many images at once?","As many as your device can handle — 50 typical photos is comfortable on most phones."],["Are originals changed?","No. You download new copies; originals stay untouched."]]},
  {id:"exif-remover",name:"EXIF Remover",cat:"Image",icon:"spy",color:"#134e4a",pop:0,isNew:1,keys:"exif remover remove metadata location gps photo privacy strip",
   desc:"Strip EXIF metadata — location, device, date — from a photo before sharing it.",
   how:["Add your photo.","See what metadata Spy Mode-style scanning finds.","Download the clean copy with metadata removed."],
@@ -691,6 +715,91 @@ var TOOLS=[
   desc:"Estimate trip fuel cost from distance, consumption and fuel price — metric and imperial modes.",
   how:["Choose imperial (miles and mpg) or metric (km and litres per 100 km).","Enter the distance, your vehicle consumption and the fuel price.","See fuel needed, total cost and cost per distance unit."],
   faq:[["Where do I find my consumption?","Your vehicle dashboard or manual usually shows average mpg or litres per 100 km."],["Does it include other trip costs?","No — fuel only, so you can add tolls, parking and food separately."],["Is my data stored?","No. Everything is calculated locally."]]}
+ ,
+ {id:"script-pacing-calculator",name:"Hook & Script Pacing Calculator",cat:"Creator",icon:"clapper",color:"#e11d48",pop:0,isNew:1,keys:"script pacing calculator voiceover length words per minute shorts tiktok reels hook timer how long script 60 seconds words creator",
+  desc:"Paste a script and see exactly how long it runs at 130–160 words per minute, whether the hook lands in three seconds, and how many words to cut.",
+  how:["Paste your full voiceover script — the first sentence counts as the hook.","Pick the target length and slide the pace between 130 and 160 words per minute.","Read the spoken length, the word budget and the words to cut or add.","Check the section timing to see where each part starts in the video."],
+  faq:[["How many words fit in a 60-second video?","Around 140–150 words at a natural creator pace once pauses are counted, fewer if you speak calmly. The calculator shows the exact budget for your pace and sentence length."],["Why is my video longer than the word count suggests?","Pauses. Every sentence costs a breath, so a script of short sentences runs longer than words-per-minute alone predicts. That is why the pause setting exists."],["How long should a hook be?","Ideally finished inside three seconds — roughly seven or eight words. Say the payoff first and explain afterwards."]]},
+ {id:"caption-character-counter",name:"Title & Caption Character Counter",cat:"Creator",icon:"caption",color:"#7c3aed",pop:0,isNew:1,keys:"caption character counter tiktok caption limit reels hashtags youtube title 100 characters preview safe zone creator",
+  desc:"Check one title and caption against Shorts, TikTok and Reels limits at once, with phone previews showing what viewers actually see before “more”.",
+  how:["Type your handle, video title and caption.","Watch the limit cards for the Shorts title, YouTube description, TikTok and Reels.","Look at the three phone previews to see how much text survives clipping.","Move the hook into the first line, then post with confidence."],
+  faq:[["What are the current limits?","YouTube titles allow 100 characters and descriptions 5,000. TikTok and Instagram captions allow 2,200 characters, and Instagram now limits most accounts to five hashtags per post."],["Why does the preview show so little?","Because that is the truth of the feed: Reels shows about a line, TikTok about two, and Shorts shows the title rather than the description."],["Are the previews exact?","Close, not exact. Apps change layouts and phones differ, so use the clipping as a guide and keep the important words early."]]},
+ {id:"safe-zone-overlay-tester",name:"Safe-Zone Overlay Tester",cat:"Creator",icon:"safezone",color:"#0891b2",pop:0,isNew:1,keys:"safe zone tester tiktok shorts reels overlay thumbnail buttons cover text 9:16 template creator canvas",
+  desc:"Drop in a frame or thumbnail and see exactly where TikTok, Shorts and Reels buttons, captions and navigation will cover it. Nothing is uploaded.",
+  how:["Add a video frame or thumbnail, or use the sample frame.","Pick the format and the app overlay — or all three combined for one safe box.","Move text and faces inside the green dashed box in your editor.","Download the overlay PNG to keep beside your timeline."],
+  faq:[["Where do subtitles belong?","Inside the green box, usually in its lower third but above the caption block. The combined overlay gives you one position that survives every app."],["Does it cover thumbnails too?","Yes. The 16:9 format marks the duration badge in the bottom-right corner, which is where important text most often gets hidden."],["Is my image uploaded?","No. The image is drawn on a canvas in your browser tab and never leaves your device."]]},
+ {id:"rpm-sponsorship-estimator",name:"RPM & Sponsorship Rate Estimator",cat:"Creator",icon:"sponsor",color:"#65a30d",pop:0,isNew:1,keys:"rpm calculator youtube earnings estimator sponsorship rate brand deal cpm niche views shorts tiktok creator money",
+  desc:"Estimate ad revenue by niche and views, then price the brand deal properly — integration, dedicated video and a four-video package.",
+  how:["Pick the format and niche; typical RPM and sponsor ranges fill in for you.","Enter monthly views and how many videos you post.","Replace the ranges with your own dashboard numbers when you have them.","Read the ad estimate and the sponsorship asking price."],
+  faq:[["What is RPM?","Revenue per thousand views, after the platform's share. It counts every view, not only monetised ones, which is why it looks lower than CPM."],["Why is short-form RPM so small?","Shorts and similar feeds share one ad pool across billions of views. For most short-form creators, sponsorships and products earn far more than ads."],["How should I price a brand deal?","Start from average views per video, not subscribers. Dedicated videos cost roughly two and a half times an integration, and usage rights for ads should always cost extra."]]},
+ {id:"freelance-rate-calculator",name:"Freelance Rate Calculator",cat:"Freelancer",icon:"briefcase",color:"#2563eb",pop:0,isNew:1,keys:"freelance hourly rate calculator what to charge day rate project price taxes unpaid hours profit margin side hustle",
+  desc:"Work backwards from the pay you want to the hourly rate you must charge, with taxes, unpaid admin hours, holidays and profit included.",
+  how:["Enter the take-home pay you want and your monthly business expenses.","Set a tax reserve, a profit margin and weeks off per year.","Be honest about billable versus unpaid hours in a normal week.","Read your minimum hourly rate, day rate and example project price."],
+  faq:[["Why is the rate higher than I expected?","Usually because of unpaid time. If you bill 25 hours in a 35-hour week, those 25 hours have to carry the whole business, including tax and holidays."],["Is this the rate I should quote?","It is your floor. If your niche pays more, charge more — the point is knowing the number below which the work quietly loses you money."],["What tax percentage should I use?","Use the share of revenue you realistically need to set aside where you live, and check with an accountant for anything serious."]]},
+ {id:"late-fee-retainer-calculator",name:"Late Fee & Retainer Calculator",cat:"Freelancer",icon:"latefee",color:"#b45309",pop:0,isNew:1,keys:"late fee calculator overdue invoice interest retainer discount calculator freelance contract clause",
+  desc:"Calculate the late fee on an overdue invoice, copy a contract clause, and price a retainer discount without giving away your rate.",
+  how:["Enter the invoice amount, due date and the fee you agreed in writing.","Choose daily prorating or a full fee per month started.","Copy the clause into your next contract or invoice.","Below, price a retainer and compare discount levels side by side."],
+  faq:[["Can I charge a late fee I never mentioned?","Generally you need it agreed in writing before the work starts, and many places cap the rate. The copyable clause here is a starting point, not legal advice."],["What discount is normal for a retainer?","Five to fifteen percent is common for guaranteed monthly hours. Beyond that, check the effective hourly rate — you may be buying stability too dearly."],["Should unused retainer hours roll over?","Decide in writing before the first invoice. Expiring hours protect you; one month of rollover feels fairer to good clients."]]},
+ {id:"gateway-fee-reverse-calculator",name:"Payment Fee Reverse Calculator",cat:"Freelancer",icon:"gateway",color:"#0f766e",pop:0,isNew:1,keys:"paypal fee calculator reverse how much to charge receive exact amount payoneer wise stripe fees invoice freelancer",
+  desc:"Enter the amount you want to receive and see what to invoice through PayPal, Payoneer, Wise or Stripe so the exact amount lands.",
+  how:["Enter the amount you want in your account.","Pick the payment service, then edit the fees to match your own account.","Invoice the figure shown — the check line proves it lands exactly.","Compare every service for the same amount in the table below."],
+  faq:[["Why not just add the percentage on top?","Because the percentage is then charged on the bigger amount too, which leaves you short. The reverse formula divides instead of adding, so the result is exact."],["Are these fees exact for my account?","They are typical starting points. Fees vary by account, currency and how the client pays, so copy the numbers from your last real payment."],["Can I pass the fee to the client?","Some services and marketplaces restrict surcharging. Building the cost into your price is usually the safer route."]]},
+ {id:"profit-margin-roas-calculator",name:"Profit Margin & Break-Even ROAS",cat:"E-Commerce",icon:"cart",color:"#ea580c",pop:0,isNew:1,keys:"profit margin calculator break even roas etsy shopify amazon fees cogs dropshipping print on demand ad spend",
+  desc:"See the real profit on one order after platform fees, discounts and returns — and the exact ROAS and cost per click your ads must beat.",
+  how:["Enter price, product cost, shipping and where you sell.","Edit the fees to match a real payout statement.","Add your typical discount, return rate and ad conversion rate.","Read profit per order, break-even ROAS and maximum cost per click."],
+  faq:[["What is break-even ROAS?","Revenue per order divided by profit per order. Below that number your ads lose money on every sale, however good the sales graph looks."],["Why include returns?","A returned order refunds the revenue while the product and outbound shipping are usually gone. Even a 4% return rate moves the break-even point."],["Are the platform fees exact?","They are common starting points. Categories, payment methods and regulatory fees differ, so replace them with figures from your own statement."]]},
+ {id:"kdp-cover-calculator",name:"KDP Spine & Cover Calculator",cat:"E-Commerce",icon:"spine",color:"#b45309",pop:0,isNew:1,keys:"kdp cover calculator spine width page count cream white paper bleed dimensions pixels 300 dpi paperback template",
+  desc:"Exact paperback cover size from trim, page count and paper — spine width, bleed, pixels at 300 DPI and a to-scale diagram.",
+  how:["Pick the trim size and enter the final formatted page count.","Choose the ink and paper your interior uses.","Read the full cover size in inches, millimetres and pixels.","Check the diagram for bleed, safe text area and the barcode box."],
+  faq:[["How is spine width calculated?","Page count multiplied by the thickness KDP publishes for your paper: 0.002252 in for white, 0.0025 in for cream, 0.002347 in for premium colour."],["When can I put text on the spine?","From 79 pages. Thinner spines must stay blank, and the calculator shows the widest text that will not wrap onto the covers."],["Does this replace KDP's template?","Use it to plan and check your design, then download KDP's template for your exact book as the final check before printing."]]},
+ {id:"sku-title-formatter",name:"SKU & Product Title Formatter",cat:"E-Commerce",icon:"barcode",color:"#334155",pop:0,isNew:1,keys:"sku generator product title character limit etsy 140 amazon ebay shopify variants csv listing",
+  desc:"Generate clean SKUs for every colour and size, download the variant CSV, and check your title against marketplace character limits.",
+  how:["Enter brand, product type, variants and sizes.","Check the SKU table for duplicates, then copy or download the CSV.","Paste your product title and read the limit cards.","Clean up spacing and shouting words with one tap."],
+  faq:[["What makes a good SKU?","The same order every time — brand, product, variant, size, sequence — in plain capitals and hyphens. Future you should be able to read it without a lookup table."],["Are title limits the same everywhere?","No, and they vary by category too. Etsy and eBay commonly allow 140 characters, while search engines show about 60, so the opening words do the heavy lifting."],["Can I import the variants?","The CSV carries SKU, brand, product, variant and size, which is the shape most store imports and spreadsheets expect."]]},
+ {id:"paint-coverage-calculator",name:"Paint Coverage & Cost Calculator",cat:"Trade",icon:"roller",color:"#2563eb",pop:0,isNew:1,keys:"paint calculator how much paint room coverage gallons litres doors windows coats primer cost decorator",
+  desc:"How much paint a room really needs once doors and windows come out — coats, primer, tin sizes to buy and material cost.",
+  how:["Measure the room and count doors and windows.","Set coats of paint and primer, plus the coverage printed on the tin.","Add prices and a little extra for touch-ups.","Buy the tin sizes shown, ideally from one batch."],
+  faq:[["How much does a gallon cover?","Around 350 sq ft on smooth, primed walls is a fair planning figure. Rough, dark or unpainted surfaces drink noticeably more."],["Do I need primer?","On bare plaster, stains or a big colour change, yes — it is cheaper than a third coat of good paint and the finish looks better."],["Why buy it all at once?","Tints mixed on different days can differ just enough to show on a large wall. One batch, plus leftovers for touch-ups, saves arguments."]]},
+ {id:"tile-flooring-estimator",name:"Tile, Flooring & Grout Estimator",cat:"Trade",icon:"tiles",color:"#0d9488",pop:0,isNew:1,keys:"tile calculator flooring estimator grout adhesive waste 10 percent boxes diagonal herringbone laminate",
+  desc:"Tiles, boxes, grout and adhesive for a floor, with the right 10–15% cutting buffer for your layout — or plank flooring by the box.",
+  how:["Measure the floor and pick the layout, which sets the waste buffer.","Enter tile size and tiles per box, or switch to plank flooring.","Use the grout and adhesive coverage printed on the bags.","Order the whole boxes shown and keep the spares."],
+  faq:[["How much waste should I allow?","Ten percent for a straight lay, about twelve for large tiles, and fifteen for diagonal or herringbone where every edge is a cut."],["Why keep a spare box?","Tiles get discontinued. A box in the loft turns a future cracked tile into a small repair instead of a new floor."],["Does grout coverage vary much?","A lot, with joint width and tile size. Small tiles with wide joints can use several times more grout, so trust the bag over any calculator default."]]},
+ {id:"mulch-soil-gravel-calculator",name:"Mulch, Soil & Gravel Calculator",cat:"Trade",icon:"shovel",color:"#65a30d",pop:0,isNew:1,keys:"mulch calculator topsoil gravel sand volume cubic yards bags landscaping depth delivery",
+  desc:"Volume, bags, bulk yards, weight and cost for mulch, topsoil, compost, gravel or sand — with an honest bags-versus-bulk answer.",
+  how:["Pick the material and measure the bed, rectangle or circle.","Set the finished depth in inches.","Check bag size and prices, plus bulk price and delivery.","Compare the bag total with bulk plus delivery before ordering."],
+  faq:[["How deep should mulch be?","Two to three inches, which settles to about two. Keep it a few inches away from trunks and siding so moisture does not sit against them."],["When does bulk beat bags?","Usually beyond about a cubic yard, even after delivery — but only if a truck can tip it somewhere sensible. The calculator compares your actual prices."],["How heavy is a cubic yard?","Mulch is roughly 500 lb, topsoil well over a ton, and gravel heavier still. Wet material weighs more, so check payload limits first."]]},
+ {id:"job-quote-generator",name:"Job Quote Generator",cat:"Trade",icon:"quote",color:"#7c3aed",pop:0,isNew:1,keys:"job quote generator estimate builder trades labour materials deposit pdf print painter landscaper contractor",
+  desc:"Build a clean itemised quote with labour and materials separated, deposit and balance — then download the PDF or print it.",
+  how:["Fill in your business, the client and the job.","Add labour and material lines with quantities and rates.","Set tax, the deposit percentage and what is included.","Download the PDF, print it, or copy it as plain text for a message."],
+  faq:[["Should labour and materials be separate?","Yes. Clients trust a quote they can read, and it protects you when material prices move or the scope grows."],["What deposit is reasonable?","Enough to cover materials and book the date is common, often 20–30%. Local rules can cap deposits for some work, so check yours."],["Is client data uploaded?","No. The quote and PDF are built in your browser and nothing is stored."]]},
+ {id:"study-planner",name:"Study Planner & Exam Countdown",cat:"Academic",icon:"calendar",color:"#2563eb",pop:0,isNew:1,keys:"study planner exam countdown timetable chapters days revision plan student schedule progress",
+  desc:"List your chapters and the planner spreads them across the days before the exam, protects revision days, and remembers your ticks.",
+  how:["Set the exam date and list chapters, with hours if you know them.","Say how many hours a day you can really do, and keep weekends free if you like.","Follow the day-by-day plan and tick topics off as you finish them.","Download a copy if you want it somewhere safer than one browser."],
+  faq:[["Does the plan save?","Yes — topics, dates and ticks save in this browser on this device. Nothing is uploaded, so clearing browser data clears the plan."],["What if everything does not fit?","The planner says so plainly and shows the hours per day you would need. Cutting low-value topics beats sacrificing sleep and revision."],["How many revision days should I keep?","Two or three for most exams, spent on timed past papers and your mistake list rather than new material."]]},
+ {id:"word-limit-tracker",name:"Reading Time & Word-Limit Tracker",cat:"Academic",icon:"target",color:"#be185d",pop:0,isNew:1,keys:"word limit tracker essay condenser reading time speaking time cut words tolerance abstract assignment",
+  desc:"Track an essay against a strict word limit, see reading and speaking time, and find the cheapest words to cut — filler first.",
+  how:["Set the word limit, the tolerance your course allows, and the type of limit.","Paste the essay or abstract.","Read how far you are from the range, plus reading and speaking time.","Cut from the filler list and longest sentences below."],
+  faq:[["What tolerance is normal?","Many courses allow ten percent either way, but some limits are strict maximums with marks deducted. Check your brief and set the tracker to match."],["How do I cut 200 words without ruining it?","Remove a weak point first, then filler phrases, then tighten the longest sentences. Shaving adjectives everywhere is the slowest route."],["Is my essay stored?","No. The text is counted in your browser and never sent or saved anywhere."]]},
+ {id:"commission-split-calculator",name:"Commission & Split Calculator",cat:"Real Estate",icon:"reSplit",color:"#166534",pop:0,isNew:1,keys:"real estate commission calculator agent split seller concession buyer agent fee who pays 70 30 80 20 100 percent flat fee brokerage closing",
+  desc:"See who pays what when the seller pays both fees, the buyer pays their own agent, or the buyer fee is split — then what you keep after your brokerage split.",
+  how:["Enter the sale price and the fees from your actual signed agreements, as percentages or flat amounts.","Compare the three payment scenarios side by side: seller pays both, buyer pays their agent, or a split concession.","Pick your role and your brokerage model — 70/30, 80/20, 90/10, 100% plus a flat fee, or your own split.","Read what you keep, and copy the plain-English summary for your client."],
+  faq:[["Is there a standard commission rate?","No. Broker fees and commissions are negotiable and are not set by law, which is why this calculator starts with editable examples rather than a recommended rate. Always type in the figures from your signed agreements."],["Does the scenario change what the agents earn?","No — the agents earn the same total in all three scenarios. What changes is who writes which cheque, and how much cash the buyer needs at closing. That is exactly why it is worth negotiating openly."],["What is a seller concession toward the buyer-agent fee?","It is an amount the seller agrees to contribute toward the fee in the buyer's signed agreement. If the concession is smaller than that fee, the buyer usually covers the difference — the fee gap calculator in this suite runs that case."]]},
+ {id:"seller-net-proceeds",name:"Seller Net-Proceeds Estimator",cat:"Real Estate",icon:"reNet",color:"#0f766e",pop:0,isNew:1,keys:"seller net proceeds calculator what will i walk away with closing costs mortgage payoff tax proration listing presentation estimate pdf print",
+  desc:"What the seller actually walks away with after the payoff, fees, closing costs and property tax proration — as a clean statement you can print or download as a PDF.",
+  how:["Enter the expected price and a real payoff figure from the lender.","Add the listing fee, any concession toward the buyer-agent fee, closing costs and the year's property tax.","Check the break-even price and what a different price really changes.","Download the PDF, print the statement, or copy it as text for a message."],
+  faq:[["Why is the payoff higher than the loan balance?","A payoff quote includes interest up to the closing date, and sometimes release fees. Ask the lender for the real figure before a listing presentation rather than copying the last statement."],["How is the property tax split?","This estimate runs the seller's share from 1 January up to the closing date. If the seller already paid the full year, the buyer reimburses the part they will own. Conventions vary by place, so treat it as a close estimate."],["Does this include tax on the gain?","No. It estimates cash at closing only. Income tax on a gain depends on the seller's situation and local rules, and belongs in a conversation with a tax professional."]]},
+ {id:"brokerage-split-simulator",name:"Brokerage Split Annual Take-Home Simulator",cat:"Real Estate",icon:"reBroker",color:"#1e40af",pop:0,isNew:1,keys:"brokerage split calculator 70 30 vs 80 20 vs 100 commission cap desk fee flat fee annual take home should i switch brokerages agent income",
+  desc:"Run a whole year of deals through a traditional split, a capped split and 100% commission plus a flat fee, and see where the models cross over.",
+  how:["Enter your deals per year, average price and average fee — your last twelve months beat a hopeful guess.","Fill in the three offers: splits, caps, monthly desk or tech fees and the flat fee per deal.","Read what you keep under each, and the deal count where the flat-fee model starts winning.","Check the table at the deal count you honestly expect next year."],
+  faq:[["When does 100% commission beat a split?","Usually once you close enough deals that the split takes more than the flat fees plus monthly costs. The simulator finds that crossover for your numbers instead of quoting a rule of thumb."],["What does a cap actually do?","It stops the brokerage share at a set amount each year. If you never reach the cap at your deal count, it is worth nothing to you yet — the cards here say so plainly."],["Should I switch brokerages for a better split?","Not on the split alone. Leads, training, support, technology, contract terms and how a cap resets all belong in the decision. This tool makes sure the money part is at least honest."]]},
+ {id:"buyer-fee-gap-calculator",name:"Buyer Representation Fee Gap Calculator",cat:"Real Estate",icon:"reGap",color:"#b45309",pop:0,isNew:1,keys:"buyer representation agreement fee gap seller concession shortfall cash to close buyer owes agent fee out of pocket calculator",
+  desc:"Check whether the seller's concession covers the fee in the buyer's signed agreement — and exactly how much extra cash the buyer needs if it does not.",
+  how:["Enter the price and the fee in the buyer's signed agreement.","Add the concession the seller is offering toward that fee.","Add the down payment and closing costs to see the true cash to close.","Copy the plain-English explanation before you tour, not after."],
+  faq:[["What happens if the concession is smaller than the agreed fee?","The buyer generally owes the difference at closing, unless the parties renegotiate — a larger concession, a different price, or a revised fee in writing. This calculator shows the gap so nobody meets it at the closing table."],["Can the agent keep a concession larger than the agreement?","Generally no: the signed agreement is the ceiling. Any excess needs agreeing in writing, often as a lower price or help with closing costs. Check your agreement and local rules."],["Can the gap be added to the loan?","Lenders treat fees and concessions differently, and the rules vary. Ask the buyer's lender before promising anything about financing the gap."]]},
+ {id:"open-house-follow-up",name:"Open-House Follow-Up & Disclosure Text Formatter",cat:"Real Estate",icon:"reOpen",color:"#7c2d12",pop:0,isNew:1,keys:"open house follow up text message template disclosure commissions negotiable not set by law email script agent sms character count",
+  desc:"Turn a visitor's name and two highlights into a clean follow-up text and email, with conspicuous negotiability disclosure and a real segment count.",
+  how:["Enter the visitor, the property and one highlight per line.","Pick the message — thanks for visiting, an invitation, a price improvement, an offer deadline, or keeping in touch.","Choose which disclosures to include; the email carries the full block.","Copy the text or the email and send it while the visit is still fresh."],
+  faq:[["Why include the negotiability line?","Because broker fees and commissions are negotiable and are not set by law, and many brokerages and places require that language conspicuously in writing. This formatter keeps it readable instead of burying it in small print."],["Why does the segment count matter?","Plain text fits 160 characters per segment, but an emoji or curly quote switches the message to Unicode at 70. The counter here shows what your message really costs and how it will arrive."],["Is this legal wording for my brokerage?","No — it is clean, honest copy. Follow your brokerage's required wording and the messaging-consent rules where you are, and swap in their exact disclosure if they have one."]]}
 
 ];
 function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null}
@@ -3934,7 +4043,11 @@ function b4BuildPdf(pages){
 BUILDERS["invoice-generator"]=function(root){
   var today=b4Iso(new Date());
   var due=new Date(Date.now()+14*86400000);
-  root.innerHTML='<div class="panel"><h3>1 · Your details &amp; client</h3><div class="cols">'
+  root.innerHTML='<div class="panel"><div class="toggles">'
+    +'<button class="tgl on" data-invdoc="invoice">🧾 Invoice — please pay</button>'
+    +'<button class="tgl" data-invdoc="quote">📋 Quote — here is the price</button></div>'
+    +'<p class="status" id="invDocNote" style="margin:10px 0 0">Same lines either way. Send the quote first, then flip this switch when the client says yes.</p>'
+    +'<h3 style="margin-top:20px">1 · Your details &amp; client</h3><div class="cols">'
     +'<div><label class="flabel" for="invSeller">Your name / business</label>'
     +'<input class="inp" id="invSeller" type="text" value="Alex Morgan Studio"></div>'
     +'<div><label class="flabel" for="invClient">Client name</label>'
@@ -3945,25 +4058,34 @@ BUILDERS["invoice-generator"]=function(root){
     +'<div><label class="flabel" for="invClientInfo">Client contact (optional)</label>'
     +'<input class="inp" id="invClientInfo" type="text" value="accounts@example.com"></div></div>'
     +'<div class="cols" style="margin-top:14px">'
-    +'<div><label class="flabel" for="invNo">Invoice number</label>'
+    +'<div><label class="flabel" for="invNo" id="invNoLabel">Invoice number</label>'
     +'<input class="inp" id="invNo" type="text" value="INV-1001"></div>'
     +'<div><label class="flabel" for="invSym">Currency symbol</label>'+b4Sym("invSym")+"</div></div>"
     +'<div class="cols" style="margin-top:14px">'
-    +'<div><label class="flabel" for="invDate">Invoice date</label>'
+    +'<div><label class="flabel" for="invDate" id="invDateLabel">Invoice date</label>'
     +'<input class="inp" id="invDate" type="date" value="'+today+'"></div>'
-    +'<div><label class="flabel" for="invDue">Due date</label>'
+    +'<div><label class="flabel" for="invDue" id="invDueLabel">Due date</label>'
     +'<input class="inp" id="invDue" type="date" value="'+b4Iso(due)+'"></div></div></div>'
     +'<div class="panel"><h3>2 · Line items</h3><div id="invItems"></div>'
     +'<div class="row mt"><button class="btn sm" id="invAdd">+ Add item</button></div>'
     +'<div class="cols" style="margin-top:16px">'
     +b4Field("invDiscount","Discount (%)",10,' min="0" max="100"')
     +b4Field("invTax","Tax (%)",20,' min="0"')+"</div>"
+    +'<label class="flabel" for="invNotes" style="margin-top:16px">Payment terms / notes (optional)</label>'
+    +'<textarea class="inp" id="invNotes" style="min-height:74px">Payment by bank transfer, please. Two rounds of revisions are included.</textarea>'
     +'<div class="kv" id="invOut" style="margin-top:20px"></div>'
     +'<p class="status" id="invStatus"></p></div>'
     +'<div class="panel"><h3>3 · Print preview &amp; download</h3>'
     +'<div class="inv-preview" id="invPreview"></div>'
-    +'<div class="row mt"><button class="btn primary" id="invPdf">⬇ Download PDF Invoice</button></div>'
+    +'<div class="row mt"><button class="btn primary" id="invPdf">⬇ Download PDF Invoice</button>'
+    +'<button class="btn" id="invPrint">🖨 Print / save as PDF</button></div>'
     +'<p class="status">The preview above is exactly what the PDF contains. Nothing is uploaded or stored.</p></div>';
+  var docType="invoice";
+  function docWords(){
+    return docType==="quote"
+      ?{title:"QUOTE",noun:"quote",to:"Prepared for",due:"Valid until",total:"Total",number:"Quote number",date:"Quote date"}
+      :{title:"INVOICE",noun:"invoice",to:"Billed to",due:"Due",total:"Total due",number:"Invoice number",date:"Invoice date"};
+  }
   var items=[
     {desc:"Design service",qty:2,price:150},
     {desc:"Hosting (monthly)",qty:1,price:50}
@@ -4010,18 +4132,18 @@ BUILDERS["invoice-generator"]=function(root){
       ["Subtotal",moneyFmt(t.sub,sym)],
       ["Discount ("+t.discPct+"%)","− "+moneyFmt(t.disc,sym)],
       ["Tax ("+t.taxPct+"%)",moneyFmt(t.tax,sym)],
-      ["Total due",moneyFmt(t.total,sym)]
+      [docWords().total,moneyFmt(t.total,sym)]
     ]);
     var seller=$("#invSeller",root).value||"Your business",
       client=$("#invClient",root).value||"Client";
     $("#invPreview",root).innerHTML=
-      '<div class="inv-head"><div><div class="inv-title">INVOICE</div>'
+      '<div class="inv-head"><div><div class="inv-title">'+docWords().title+'</div>'
       +'<div>'+esc($("#invNo",root).value)+"</div></div>"
       +'<div style="text-align:right"><b>'+esc(seller)+"</b><br>"+esc($("#invSellerInfo",root).value)+"</div></div>"
-      +'<p style="margin:14px 0 4px"><b>Billed to:</b> '+esc(client)
+      +'<p style="margin:14px 0 4px"><b>'+docWords().to+':</b> '+esc(client)
       +($("#invClientInfo",root).value?"<br>"+esc($("#invClientInfo",root).value):"")+"</p>"
       +'<p style="margin:0 0 12px">Date: '+esc($("#invDate",root).value)
-      +" · Due: "+esc($("#invDue",root).value)+"</p>"
+      +" · "+docWords().due+": "+esc($("#invDue",root).value)+"</p>"
       +'<table class="tbl"><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th style="text-align:right">Amount</th></tr></thead><tbody>'
       +items.map(function(it){
         return "<tr><td>"+esc(it.desc)+"</td><td>"+it.qty+"</td><td>"+moneyFmt(it.price,sym)
@@ -4031,30 +4153,47 @@ BUILDERS["invoice-generator"]=function(root){
       +"<div><span>Subtotal</span><b>"+moneyFmt(t.sub,sym)+"</b></div>"
       +"<div><span>Discount ("+t.discPct+"%)</span><b>− "+moneyFmt(t.disc,sym)+"</b></div>"
       +"<div><span>Tax ("+t.taxPct+"%)</span><b>"+moneyFmt(t.tax,sym)+"</b></div>"
-      +'<div class="inv-grand"><span>Total due</span><b>'+moneyFmt(t.total,sym)+"</b></div></div>";
+      +'<div class="inv-grand"><span>'+docWords().total+'</span><b>'+moneyFmt(t.total,sym)+"</b></div></div>"
+      +($("#invNotes",root).value.trim()?'<p style="margin:18px 0 0;font-size:13.5px;line-height:1.65;clear:both"><b>Terms:</b> '+esc($("#invNotes",root).value)+"</p>":"");
     var hasNegative=items.some(function(it){return it.qty<0||it.price<0});
     $("#invPdf",root).disabled=hasNegative;
     if(hasNegative){var ist=$("#invStatus",root);ist.className="status err";
       ist.textContent="Quantity and price cannot be negative — fix the highlighted amounts to download the PDF.";return}
-    b4Ok(root,"invStatus","✓ Total due: "+moneyFmt(t.total,sym)
+    b4Ok(root,"invStatus","✓ "+docWords().total+": "+moneyFmt(t.total,sym)
       +" (subtotal "+moneyFmt(t.sub,sym)+", discount −"+moneyFmt(t.disc,sym)
       +", tax "+moneyFmt(t.tax,sym)+").");
   }
   $("#invAdd",root).addEventListener("click",function(){
     readItems();items.push({desc:"New item",qty:1,price:0});renderItems();calc();
   });
-  ["invSeller","invClient","invSellerInfo","invClientInfo","invNo","invSym","invDate","invDue","invDiscount","invTax"]
+  ["invSeller","invClient","invSellerInfo","invClientInfo","invNo","invSym","invDate","invDue","invDiscount","invTax","invNotes"]
     .forEach(function(id){$("#"+id,root).addEventListener("input",calc)});
+  $$("[data-invdoc]",root).forEach(function(b){b.addEventListener("click",function(){
+    docType=b.getAttribute("data-invdoc");
+    $$("[data-invdoc]",root).forEach(function(x){x.classList.toggle("on",x===b)});
+    var w=docWords();
+    $("#invNoLabel",root).textContent=w.number;
+    $("#invDateLabel",root).textContent=w.date;
+    $("#invDueLabel",root).textContent=docType==="quote"?"Valid until":"Due date";
+    $("#invPdf",root).textContent="⬇ Download PDF "+(docType==="quote"?"Quote":"Invoice");
+    var no=$("#invNo",root);
+    if(docType==="quote"&&no.value==="INV-1001")no.value="Q-1001";
+    if(docType==="invoice"&&no.value==="Q-1001")no.value="INV-1001";
+    calc();
+  })});
+  $("#invPrint",root).addEventListener("click",function(){
+    sxPrint('<div class="inv-preview">'+$("#invPreview",root).innerHTML+"</div>");
+  });
   $("#invPdf",root).addEventListener("click",function(){
     var sym=$("#invSym",root).value,t=totals();
     var lines=[
-      {t:"INVOICE",x:48,y:64,s:26,b:1},
+      {t:docWords().title,x:48,y:64,s:26,b:1},
       {t:$("#invNo",root).value,x:547,y:64,s:12,align:"right"},
       {t:$("#invSeller",root).value||"Your business",x:547,y:88,s:12,b:1,align:"right"},
       {t:$("#invSellerInfo",root).value,x:547,y:106,s:11,align:"right"},
-      {t:"Billed to: "+($("#invClient",root).value||"Client"),x:48,y:120,s:12,b:1},
+      {t:docWords().to+": "+($("#invClient",root).value||"Client"),x:48,y:120,s:12,b:1},
       {t:$("#invClientInfo",root).value,x:48,y:138,s:11},
-      {t:"Date: "+$("#invDate",root).value+"    Due: "+$("#invDue",root).value,x:48,y:162,s:11},
+      {t:"Date: "+$("#invDate",root).value+"    "+docWords().due+": "+$("#invDue",root).value,x:48,y:162,s:11},
       {t:"Description",x:48,y:198,s:11,b:1},
       {t:"Qty",x:360,y:198,s:11,b:1,align:"right"},
       {t:"Price",x:450,y:198,s:11,b:1,align:"right"},
@@ -4072,14 +4211,24 @@ BUILDERS["invoice-generator"]=function(root){
     [["Subtotal",moneyFmt(t.sub,sym),0],
      ["Discount ("+t.discPct+"%)","- "+moneyFmt(t.disc,sym),0],
      ["Tax ("+t.taxPct+"%)",moneyFmt(t.tax,sym),0],
-     ["Total due",moneyFmt(t.total,sym),1]].forEach(function(row){
+     [docWords().total,moneyFmt(t.total,sym),1]].forEach(function(row){
       lines.push({t:row[0],x:450,y:y,s:row[2]?13:11,b:row[2],align:"right"});
       lines.push({t:row[1],x:547,y:y,s:row[2]?13:11,b:row[2],align:"right"});
       y+=24;
     });
+    var notes=$("#invNotes",root).value.trim();
+    if(notes){
+      y+=12;lines.push({t:"Terms",x:48,y:y,s:12,b:1});y+=19;
+      var wordsLeft=notes.split(/\s+/),line="";
+      wordsLeft.forEach(function(wd){
+        if((line+" "+wd).length>92){lines.push({t:line,x:48,y:y,s:10});y+=15;line=wd}
+        else line=line?line+" "+wd:wd;
+      });
+      if(line)lines.push({t:line,x:48,y:y,s:10});
+    }
     var blob=b4BuildPdf([lines]);
-    downloadBlob(blob,($("#invNo",root).value||"invoice").replace(/[^\w\-]+/g,"-")+".pdf");
-    b4Ok(root,"invStatus","✓ PDF invoice downloaded ("+fmtBytes(blob.size)+"). Total due "+moneyFmt(t.total,sym)+".");
+    downloadBlob(blob,($("#invNo",root).value||docWords().noun).replace(/[^\w\-]+/g,"-")+".pdf");
+    b4Ok(root,"invStatus","✓ PDF "+docWords().noun+" downloaded ("+fmtBytes(blob.size)+"). "+docWords().total+" "+moneyFmt(t.total,sym)+".");
   });
   renderItems();calc();
 };
@@ -4176,7 +4325,18 @@ BUILDERS["gpa-calculator"]=function(root){
     +b4Field("gpaPrevCredits","Previous credits (optional)",0,' min="0"')
     +b4Field("gpaPrevGpa","Previous cumulative GPA (optional)",0,' min="0" max="4"')+"</div>"
     +'<div class="kv" id="gpaOut" style="margin-top:20px"></div>'
-    +'<p class="status" id="gpaStatus"></p></div>';
+    +'<p class="status" id="gpaStatus"></p></div>'
+    +'<div class="panel"><h3>What do I need next semester?</h3>'
+    +'<p class="status" style="margin-top:0">Set the cumulative GPA you are aiming for. The answer is the exact semester GPA that gets you there, translated into grades you can actually plan around.</p>'
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("gpaCur","Current CGPA",3.2,' min="0" max="4" step="0.01"')
+    +b4Field("gpaDone","Credits completed",60,' min="0" step="1"')
+    +b4Field("gpaTarget","Target CGPA",3.3,' min="0" max="4" step="0.01"')+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("gpaNext","Credits next semester",15,' min="1" step="1"')
+    +b4Field("gpaLeft","Credits left in the degree (optional)",60,' min="0" step="1"')+"</div>"
+    +'<div id="gpaTargetVerdict"></div><div class="kv" id="gpaTargetOut" style="margin-top:16px"></div>'
+    +'<div id="gpaTargetTable"></div></div>';
   var courses=[{name:"Course 1",credits:3,grade:"A"},{name:"Course 2",credits:3,grade:"B"}];
   function gradePoints(g){
     for(var i=0;i<GRADES.length;i++)if(GRADES[i][0]===g)return GRADES[i][1];
@@ -4237,7 +4397,52 @@ BUILDERS["gpa-calculator"]=function(root){
     read();courses.push({name:"Course "+(courses.length+1),credits:3,grade:"A"});render();calc();
   });
   ["gpaPrevCredits","gpaPrevGpa"].forEach(function(id){$("#"+id,root).addEventListener("input",calc)});
-  render();calc();
+  function calcTarget(){
+    var cur=sxN(root,"gpaCur"),done=sxN(root,"gpaDone"),target=sxN(root,"gpaTarget");
+    var next=Math.max(1,sxN(root,"gpaNext")),left=sxN(root,"gpaLeft");
+    var r=SX_MATH.gpaRequired({current:cur,doneCredits:done,target:target,nextCredits:next,scale:4});
+    var mix=SX_MATH.gradeMix(Math.max(0,Math.min(4,r.required)),next);
+    var mixText=mix.map(function(m){return m.credits+" credits of "+m.grade}).join(" and ");
+    if(r.alreadyThere){
+      $("#gpaTargetVerdict",root).innerHTML=sxVerdict("good",
+        "<b>You are already at "+cur.toFixed(2)+", above the "+target.toFixed(2)+" target.</b> "
+        +"To stay there next semester you need at least a "+Math.max(0,r.required).toFixed(2)
+        +" across "+next+" credits — roughly "+mixText+".");
+    }else if(!r.feasible){
+      $("#gpaTargetVerdict",root).innerHTML=sxVerdict("warn",
+        "<b>"+target.toFixed(2)+" cannot happen in one semester.</b> It would need a "+r.required.toFixed(2)
+        +" semester GPA, and the scale stops at 4.00. Straight A grades next semester take you to <b>"
+        +r.maxCgpa.toFixed(2)+"</b>, and the target arrives after about <b>"
+        +(isFinite(r.creditsAtTop)?r.creditsAtTop+" credits":"more credits than a degree usually holds")
+        +"</b> of A grades. Aim at the number you can reach, then re-plan.");
+    }else{
+      $("#gpaTargetVerdict",root).innerHTML=sxVerdict(r.required>=3.7?"warn":"good",
+        "<b>You need a "+r.required.toFixed(2)+" semester GPA across "+next+" credits.</b> "
+        +"In plain grades that is about "+mixText+"."
+        +(r.required>=3.7?" That is a demanding semester — protect the high-credit courses first, because they move the average most.":""));
+    }
+    var degreeMax=left>0?(cur*done+4*left)/(done+left):0;
+    $("#gpaTargetOut",root).innerHTML=b4Kv([
+      ["Semester GPA needed",r.required.toFixed(2)],
+      ["Grade mix that does it",mixText],
+      ["Best CGPA next semester",r.maxCgpa.toFixed(2)+" (straight A)"],
+      ["Credits of A to reach target",isFinite(r.creditsAtTop)?sxFmt(r.creditsAtTop):"Not reachable"],
+      ["Best possible by graduation",left>0?degreeMax.toFixed(2):"Add credits left"],
+      ["Grade points needed",r.pointsNeeded.toFixed(1)]
+    ]);
+    $("#gpaTargetTable",root).innerHTML='<h4 style="margin:20px 0 0;font-size:15px">Where different semesters land you</h4>'
+      +sxTable(["Next semester","Semester GPA","New CGPA","Against your target"],
+        [["Straight A",4],["Mostly A",3.7],["A and B mix",3.5],["Mostly B",3.0],["B and C mix",2.5]].map(function(row){
+          var cg=(cur*done+row[1]*next)/(done+next);
+          return [row[0],row[1].toFixed(2),"<b>"+cg.toFixed(2)+"</b>",
+            cg>=target?'<span style="color:var(--good);font-weight:700">✓ reaches it</span>'
+              :(target-cg).toFixed(2)+" short"];
+        }));
+  }
+  ["gpaCur","gpaDone","gpaTarget","gpaNext","gpaLeft"].forEach(function(id){
+    $("#"+id,root).addEventListener("input",calcTarget);
+  });
+  render();calc();calcTarget();
 };
 
 BUILDERS["grade-calculator"]=function(root){
@@ -4325,7 +4530,8 @@ BUILDERS["citation-generator"]=function(root){
   var year=new Date().getFullYear();
   root.innerHTML='<div class="panel">'
     +'<div class="toggles"><button class="tgl on" data-cite="book">📕 Book</button>'
-    +'<button class="tgl" data-cite="website">🌐 Website</button></div>'
+    +'<button class="tgl" data-cite="website">🌐 Website</button>'
+    +'<button class="tgl" data-cite="journal">🔬 Journal article</button></div>'
     +'<div class="cols" style="margin-top:16px">'
     +'<div><label class="flabel" for="citeLast">Author last name</label>'
     +'<input class="inp" id="citeLast" type="text" value="Smith"></div>'
@@ -4345,6 +4551,17 @@ BUILDERS["citation-generator"]=function(root){
     +'<input class="inp" id="citeSite" type="text" value="Focus Weekly"></div>'
     +'<div><label class="flabel" for="citeUrl">URL</label>'
     +'<input class="inp" id="citeUrl" type="text" value="https://example.com/art-of-focus"></div></div>'
+    +'<div id="citeJournalFields" style="display:none">'
+    +'<div class="cols" style="margin-top:14px">'
+    +'<div><label class="flabel" for="citeJournal">Journal name</label>'
+    +'<input class="inp" id="citeJournal" type="text" value="Journal of Applied Focus"></div>'
+    +'<div><label class="flabel" for="citeDoi">DOI (optional)</label>'
+    +'<input class="inp" id="citeDoi" type="text" value="10.1000/jaf.2020.114"></div></div>'
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("citeVolume","Volume",12,' min="1" step="1"')
+    +b4Field("citeIssue","Issue",3,' min="1" step="1"')
+    +'<div><label class="flabel" for="citePages">Pages</label>'
+    +'<input class="inp" id="citePages" type="text" value="114–132"></div></div></div>'
     +'<div id="citeOut" style="margin-top:20px"></div>'
     +'<p class="status" id="citeStatus"></p></div>';
   var mode="book";
@@ -4380,6 +4597,20 @@ BUILDERS["citation-generator"]=function(root){
       mla=fullAuthor+". "+ensurePeriod(titleCase(title))+(pub?" "+pub+",":"")+" "+yr+".";
       chicago=fullAuthor+". "+ensurePeriod(titleCase(title))+" "
         +(place?place+": ":"")+(pub?pub+", ":"")+yr+".";
+    }else if(mode==="journal"){
+      var journal=$("#citeJournal",root).value.trim(),doi=$("#citeDoi",root).value.trim()
+        .replace(/^https?:\/\/(dx\.)?doi\.org\//i,"");
+      var vol=Math.round(b4Num(root,"citeVolume")),iss=Math.round(b4Num(root,"citeIssue"));
+      var pages=$("#citePages",root).value.trim();
+      apa=apaAuthor+" ("+yr+"). "+ensurePeriod(sentenceCase(title))+" "+titleCase(journal)
+        +(vol?", "+vol+(iss?"("+iss+")":""):"")+(pages?", "+pages:"")+"."
+        +(doi?" https://doi.org/"+doi:"");
+      mla=fullAuthor+'. "'+ensurePeriod(titleCase(title))+'" '+titleCase(journal)
+        +(vol?", vol. "+vol:"")+(iss?", no. "+iss:"")+", "+yr
+        +(pages?", pp. "+pages:"")+(doi?", https://doi.org/"+doi:"")+".";
+      chicago=fullAuthor+'. "'+ensurePeriod(titleCase(title))+'" '+titleCase(journal)
+        +(vol?" "+vol:"")+(iss?", no. "+iss:"")+" ("+yr+")"
+        +(pages?": "+pages:"")+"."+(doi?" https://doi.org/"+doi+".":"");
     }else{
       var site=$("#citeSite",root).value.trim(),url=$("#citeUrl",root).value.trim();
       var bareUrl=url.replace(/^https?:\/\//,"");
@@ -4390,7 +4621,8 @@ BUILDERS["citation-generator"]=function(root){
       chicago=fullAuthor+'. "'+ensurePeriod(titleCase(title))+'"'
         +(site?" "+ensurePeriod(titleCase(site)):"")+" "+yr+"."+(url?" "+url+".":"");
     }
-    var rows=[["APA (7th)",apa],["MLA (9th)",mla],["Chicago (17th)",chicago]];
+    var rows=[["APA (7th)",apa],["MLA (9th)",mla],["Chicago (17th)",chicago],
+      ["In-text citation","APA ("+last+", "+yr+")  ·  MLA ("+last+")  ·  Chicago ("+last+" "+yr+")"]];
     $("#citeOut",root).innerHTML=rows.map(function(r){
       return '<h4 style="margin:16px 0 6px;font-size:14px">'+r[0]+"</h4>"
         +'<div class="find"><span>'+esc(r[1])+'</span><button class="btn sm" data-copy="'+esc(r[1])+'">Copy</button></div>';
@@ -4403,13 +4635,18 @@ BUILDERS["citation-generator"]=function(root){
     $$("[data-cite]",root).forEach(function(x){x.classList.toggle("on",x===b)});
     $("#citeBookFields",root).style.display=mode==="book"?"grid":"none";
     $("#citeWebFields",root).style.display=mode==="website"?"grid":"none";
+    $("#citeJournalFields",root).style.display=mode==="journal"?"block":"none";
+    if(mode==="journal"&&($("#citeTitle",root).value==="The Art of Focus"||$("#citeTitle",root).value==="How to Focus at Work"))
+      $("#citeTitle",root).value="Attention training and exam performance in undergraduates";
+    if(mode!=="journal"&&$("#citeTitle",root).value==="Attention training and exam performance in undergraduates")
+      $("#citeTitle",root).value=mode==="website"?"How to Focus at Work":"The Art of Focus";
     if(mode==="website"&&$("#citeTitle",root).value==="The Art of Focus")
       $("#citeTitle",root).value="How to Focus at Work";
     if(mode==="book"&&$("#citeTitle",root).value==="How to Focus at Work")
       $("#citeTitle",root).value="The Art of Focus";
     calc();
   })});
-  ["citeLast","citeFirst","citeYear","citeTitle","citePublisher","citePlace","citeSite","citeUrl"]
+  ["citeLast","citeFirst","citeYear","citeTitle","citePublisher","citePlace","citeSite","citeUrl","citeJournal","citeDoi","citeVolume","citeIssue","citePages"]
     .forEach(function(id){$("#"+id,root).addEventListener("input",calc)});
   calc();
 };
@@ -4913,7 +5150,7 @@ BUILDERS["barcode-generator"]=function(root){
     +"114131 311141 411131 211412 211214 211232 2331112").split(" ");
   root.innerHTML='<div class="panel">'
     +'<label class="flabel" for="bcText">Text or number to encode</label>'
-    +'<input class="inp" id="bcText" type="text" value="TOOLSPY-101" maxlength="60">'
+    +'<input class="inp" id="bcText" type="text" value="TOOLSPY-122" maxlength="60">'
     +'<div class="cols" style="margin-top:14px">'
     +'<div><label class="flabel" for="bcSize">Bar width</label><select class="inp" id="bcSize">'
     +'<option value="2">Small</option><option value="3" selected>Medium</option><option value="4">Large</option></select></div>'
@@ -7260,36 +7497,153 @@ BUILDERS["zip-extractor"]=function(root){
   dz.addEventListener("drop",function(e){if(e.dataTransfer.files[0])open(e.dataTransfer.files[0])});
 };
 BUILDERS["batch-image"]=function(root){
-  ntPanel(root,'<div class="drop" id="biDrop" role="button" tabindex="0"><strong>📁 Tap to add images</strong><span>or drag &amp; drop many images</span></div>'
+  var PRESETS=[
+    ["custom","Custom — max width only",0,0,"max"],
+    ["etsy","Etsy listing · 2000 × 2000",2000,2000,"pad"],
+    ["shopify","Shopify product · 2048 × 2048",2048,2048,"pad"],
+    ["amazon","Amazon main image · 2000 × 2000, white",2000,2000,"pad"],
+    ["ebay","eBay · 1600 × 1600",1600,1600,"pad"],
+    ["pinterest","Pinterest pin · 1000 × 1500",1000,1500,"crop"],
+    ["ig-square","Instagram square · 1080 × 1080",1080,1080,"crop"],
+    ["ig-portrait","Instagram portrait · 1080 × 1350",1080,1350,"crop"],
+    ["kdp","KDP eBook cover · 1600 × 2560",1600,2560,"crop"],
+    ["thumbnail","Video thumbnail · 1280 × 720",1280,720,"crop"]
+  ];
+  root.innerHTML='<div class="panel"><h3>1 · Product images</h3>'
+   +'<div class="drop" id="biDrop" role="button" tabindex="0"><strong>📁 Tap to add images</strong><span>or drag &amp; drop many images — they never leave this browser</span></div>'
    +'<input type="file" id="biFile" accept="image/*" multiple hidden>'
-   +'<div class="cols" style="margin-top:14px"><div><label class="flabel" for="biW">Max width (px, 0 = keep)</label><input class="inp" id="biW" type="number" value="1600" min="0"></div>'
-   +'<div><label class="flabel" for="biFmt">Format</label><select class="inp" id="biFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>'
-   +'<div><label class="flabel" for="biQ">Quality %</label><input class="inp" id="biQ" type="number" value="82" min="10" max="100"></div></div>'
-   +'<div class="row mt"><button class="btn primary" id="biGo">Process &amp; Download ZIP</button></div><p class="status" id="biSt">No images yet.</p><div id="biList"></div>');
-  var files=[];
-  function render(){$("#biList",root).innerHTML=files.map(function(f){return '<div class="find"><span>'+esc(f.name)+' <small>('+fmtBytes(f.size)+')</small></span></div>'}).join("");
-    ntStatus(root,"biSt",files.length?files.length+" image(s) ready":"No images yet.",files.length?true:null)}
+   +'<div class="sx-3cols" style="margin-top:16px">'
+   +sxSelect("biPreset","Marketplace size",PRESETS.map(function(p){return [p[0],p[1]]}),"custom")
+   +sxSelect("biMode","How to fit the size",[["max","Shrink to a max width"],["pad","Pad to exact size (no cropping)"],["crop","Crop to fill exact size"]],"max")
+   +'<div><label class="flabel" for="biFmt">Format</label><select class="inp" id="biFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div></div>'
+   +'<div class="sx-3cols" style="margin-top:14px">'
+   +'<div><label class="flabel" for="biW">Max width (px, 0 = keep)</label><input class="inp" id="biW" type="number" value="1600" min="0"></div>'
+   +b4Field("biExactW","Exact width (px)",2000,' min="16" step="1"')
+   +b4Field("biExactH","Exact height (px)",2000,' min="16" step="1"')+"</div>"
+   +'<div class="sx-3cols" style="margin-top:14px">'
+   +'<div><label class="flabel" for="biQ">Quality %</label><input class="inp" id="biQ" type="number" value="82" min="10" max="100"></div>'
+   +'<div><label class="flabel" for="biBg">Padding background</label><input class="inp" id="biBg" type="color" value="#ffffff" style="padding:4px 8px"></div>'
+   +sxText("biPrefix","File name prefix (optional)","")+"</div>"
+   +'<h3 style="margin-top:24px">2 · Watermark (optional)</h3>'
+   +'<div class="sx-3cols">'+sxText("biWmText","Watermark text","")
+   +sxSelect("biWmPos","Position",[["br","Bottom right"],["bl","Bottom left"],["center","Centre, diagonal"],["tiled","Tiled across the image"],["tr","Top right"]],"br")
+   +sxSelect("biWmColor","Colour",[["#ffffff","White with dark outline"],["#111111","Dark with light outline"]],"#ffffff")+"</div>"
+   +'<div class="cols" style="margin-top:14px">'
+   +b4Field("biWmOpacity","Opacity (%)",55,' min="5" max="100"')
+   +b4Field("biWmSize","Text size (% of width)",4,' min="1" max="14" step="0.5"')+"</div>"
+   +'<div id="biPreview"></div>'
+   +'<div class="row mt"><button class="btn primary" id="biGo">Process &amp; Download ZIP</button></div>'
+   +'<p class="status" id="biSt">No images yet.</p><div id="biList"></div>'
+   +'<p class="status">Padding keeps the whole product visible on a clean background, which is what marketplaces want for main images. Cropping fills the frame and suits pins, covers and thumbnails. Some marketplaces reject watermarks on the main image, so keep one clean set.</p></div>';
+  var files=[],firstImg=null;
+  function opts(){
+    return {mode:sxV(root,"biMode"),maxW:sxN(root,"biW"),
+      w:Math.max(16,Math.round(sxN(root,"biExactW"))),h:Math.max(16,Math.round(sxN(root,"biExactH"))),
+      bg:sxV(root,"biBg"),fmt:sxV(root,"biFmt"),
+      wm:sxV(root,"biWmText").trim(),wmPos:sxV(root,"biWmPos"),wmColor:sxV(root,"biWmColor"),
+      wmOpacity:Math.min(100,Math.max(5,sxN(root,"biWmOpacity")||55))/100,
+      wmSize:sxN(root,"biWmSize")||4};
+  }
+  function drawWatermark(x,W,H,o){
+    if(!o.wm)return;
+    var size=Math.max(10,W*o.wmSize/100);
+    x.save();
+    x.globalAlpha=o.wmOpacity;
+    x.font="800 "+size+"px system-ui,sans-serif";
+    x.fillStyle=o.wmColor;
+    x.strokeStyle=o.wmColor==="#ffffff"?"rgba(0,0,0,.75)":"rgba(255,255,255,.8)";
+    x.lineWidth=Math.max(1,size/9);
+    function stamp(cx,cy,angle,align){
+      x.save();x.translate(cx,cy);if(angle)x.rotate(angle);
+      x.textAlign=align||"center";x.textBaseline="middle";
+      x.strokeText(o.wm,0,0);x.fillText(o.wm,0,0);x.restore();
+    }
+    var pad=W*0.03;
+    if(o.wmPos==="br")stamp(W-pad,H-pad-size/2,0,"right");
+    else if(o.wmPos==="bl")stamp(pad,H-pad-size/2,0,"left");
+    else if(o.wmPos==="tr")stamp(W-pad,pad+size/2,0,"right");
+    else if(o.wmPos==="center")stamp(W/2,H/2,-0.42,"center");
+    else{
+      var stepX=Math.max(W/3,x.measureText(o.wm).width*1.7),stepY=H/4;
+      for(var yy=stepY/2,row=0;yy<H;yy+=stepY,row++){
+        for(var xx=(row%2?stepX/2:0)+stepX/2;xx<W+stepX/2;xx+=stepX)stamp(xx,yy,-0.42,"center");
+      }
+    }
+    x.restore();
+  }
+  function process(img,o){
+    var sw=img.naturalWidth,sh=img.naturalHeight,c=document.createElement("canvas"),x;
+    if(o.mode==="max"){
+      var scale=o.maxW&&sw>o.maxW?o.maxW/sw:1;
+      c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));
+      x=c.getContext("2d");
+      if(o.fmt==="image/jpeg"){x.fillStyle=o.bg;x.fillRect(0,0,c.width,c.height)}
+      x.drawImage(img,0,0,c.width,c.height);
+    }else{
+      c.width=o.w;c.height=o.h;x=c.getContext("2d");
+      x.fillStyle=o.bg;x.fillRect(0,0,o.w,o.h);
+      var s=o.mode==="pad"?Math.min(o.w/sw,o.h/sh):Math.max(o.w/sw,o.h/sh);
+      var dw=sw*s,dh=sh*s;
+      x.drawImage(img,(o.w-dw)/2,(o.h-dh)/2,dw,dh);
+    }
+    drawWatermark(x,c.width,c.height,o);
+    return c;
+  }
+  function renderPreview(){
+    var el=$("#biPreview",root);
+    if(!firstImg){el.innerHTML="";return}
+    var o=opts(),c=process(firstImg,o);
+    var scale=Math.min(1,420/Math.max(c.width,c.height));
+    var small=document.createElement("canvas");
+    small.width=Math.max(1,Math.round(c.width*scale));
+    small.height=Math.max(1,Math.round(c.height*scale));
+    small.getContext("2d").drawImage(c,0,0,small.width,small.height);
+    el.innerHTML='<h4 style="margin:20px 0 0;font-size:15px">Preview of the first image — downloads at '
+      +sxFmt(c.width)+" × "+sxFmt(c.height)+' px</h4><div class="sx-canvas-wrap" id="biPreviewWrap"></div>';
+    $("#biPreviewWrap",root).appendChild(small);
+  }
+  function render(){
+    $("#biList",root).innerHTML=files.map(function(f){
+      return '<div class="find"><span>'+esc(f.name)+' <small>('+fmtBytes(f.size)+')</small></span></div>';
+    }).join("");
+    ntStatus(root,"biSt",files.length?files.length+" image(s) ready":"No images yet.",files.length?true:null);
+    if(files.length&&!firstImg){
+      loadImage(files[0]).then(function(r){firstImg=r.img;renderPreview()}).catch(function(){});
+    }else renderPreview();
+  }
   var dz=$("#biDrop",root),fi=$("#biFile",root);
   dz.addEventListener("click",function(){fi.click()});
   fi.addEventListener("change",function(){files=files.concat(Array.prototype.slice.call(fi.files));fi.value="";render()});
   ["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over")})});
   ["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over")})});
   dz.addEventListener("drop",function(e){files=files.concat(Array.prototype.slice.call(e.dataTransfer.files));render()});
+  $("#biPreset",root).addEventListener("change",function(){
+    var p=PRESETS.filter(function(x){return x[0]===sxV(root,"biPreset")})[0];
+    if(p&&p[2]){$("#biExactW",root).value=p[2];$("#biExactH",root).value=p[3];$("#biMode",root).value=p[4]}
+    else if(p)$("#biMode",root).value="max";
+    if(sxV(root,"biPreset")==="amazon")$("#biBg",root).value="#ffffff";
+    renderPreview();
+  });
+  ["biMode","biW","biExactW","biExactH","biBg","biFmt","biWmText","biWmPos","biWmColor","biWmOpacity","biWmSize"]
+    .forEach(function(id){
+      var el=$("#"+id,root);
+      el.addEventListener("input",renderPreview);el.addEventListener("change",renderPreview);
+    });
   $("#biGo",root).addEventListener("click",function(){
     if(!files.length){toast("Add images first");return}
-    var maxW=Number($("#biW",root).value)||0,fmt=$("#biFmt",root).value,q=Math.min(100,Math.max(10,Number($("#biQ",root).value)||82))/100;
+    var o=opts(),fmt=o.fmt,q=Math.min(100,Math.max(10,Number($("#biQ",root).value)||82))/100;
     var ext=fmt==="image/png"?"png":fmt==="image/webp"?"webp":"jpg",done=0,failed=[];
+    var prefix=sxV(root,"biPrefix").trim();
     ntStatus(root,"biSt","Processing 0 / "+files.length+"…");
-    Promise.all(files.map(function(f){
+    Promise.all(files.map(function(f,i){
       return loadImage(f).then(function(r){
-        var scale=maxW&&r.width>maxW?maxW/r.width:1;
-        var c=imgToCanvas(r.img,Math.max(1,Math.round(r.width*scale)),Math.max(1,Math.round(r.height*scale)));
-        if(fmt==="image/jpeg"){var c2=document.createElement("canvas");c2.width=c.width;c2.height=c.height;var x=c2.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(c,0,0);c=c2}
+        var c=process(r.img,o);
         return new Promise(function(res){c.toBlob(function(b){res(b)},fmt,q)}).then(function(blob){
           if(!blob)throw new Error("encode failed");
           return blob.arrayBuffer().then(function(b){
             done++;ntStatus(root,"biSt","Processing "+done+" / "+files.length+"…");
-            return {name:f.name.replace(/\.[^.]+$/,"")+"."+ext,bytes:new Uint8Array(b)};
+            var base=prefix?prefix+"-"+String(i+1).padStart(2,"0"):f.name.replace(/\.[^.]+$/,"");
+            return {name:base+"."+ext,bytes:new Uint8Array(b)};
           });
         });
       }).catch(function(){failed.push(f.name);return null});
@@ -7297,7 +7651,10 @@ BUILDERS["batch-image"]=function(root){
       items=items.filter(Boolean);
       if(!items.length){ntStatus(root,"biSt","✗ None of those files could be read as images.",false);return}
       downloadBlob(zipStore(items),"toolspy-images.zip");
-      ntStatus(root,"biSt","✓ "+items.length+" image(s) in ZIP"+(failed.length?" · skipped: "+failed.join(", "):""),true);
+      ntStatus(root,"biSt","✓ "+items.length+" image(s) in ZIP"
+        +(o.mode==="max"?"":" at "+sxFmt(o.w)+" × "+sxFmt(o.h)+" px")
+        +(o.wm?" with your watermark":"")
+        +(failed.length?" · skipped: "+failed.join(", "):""),true);
     });
   });
   render();
@@ -7638,7 +7995,7 @@ BUILDERS["loan-calculator"]=function(root){
   ["lnAmt","lnRate","lnYears"].forEach(function(id){$("#"+id,root).addEventListener("input",go)});go();
 };
 BUILDERS["og-image-maker"]=function(root){
-  ntPanel(root,'<label class="flabel" for="ogTitle">Title</label><input class="inp" id="ogTitle" value="101 Free Online Tools" maxlength="80">'
+  ntPanel(root,'<label class="flabel" for="ogTitle">Title</label><input class="inp" id="ogTitle" value="122 Free Online Tools" maxlength="80">'
    +'<label class="flabel" for="ogSub" style="margin-top:12px">Subtitle</label><input class="inp" id="ogSub" value="No upload. No sign-up. Runs in your browser." maxlength="110">'
    +'<label class="flabel" for="ogBrand" style="margin-top:12px">Brand / footer</label><input class="inp" id="ogBrand" value="ToolSpy" maxlength="40">'
    +'<div class="cols" style="margin-top:12px"><div><label class="flabel" for="ogBg">Background</label><input class="inp" id="ogBg" type="color" value="#14532d"></div>'
@@ -8715,6 +9072,2842 @@ BUILDERS["rotate-flip-image"]=function(root){
    for in-app routing; #/tool/<slug> and #/category/<name> hash routes still work),
    and title/meta/OG/canonical/JSON-LD update per view so the Blogger version
    launches with identical, already-checked values. */
+/* ---------- pro suites: pure maths (no DOM, unit-testable) ---------- */
+/* SX_MATH_START */
+var SX_MATH=(function(){
+  function words(t){return (String(t||"").match(/\S+/g)||[]).length}
+  function wordList(t){return String(t||"").match(/\S+/g)||[]}
+  function sentences(t){
+    var clean=String(t||"").replace(/\s+/g," ").trim();
+    if(!clean)return [];
+    var parts=clean.match(/[^.!?…]+[.!?…]+["')\]]*|[^.!?…]+$/g)||[];
+    return parts.map(function(s){return s.trim()}).filter(function(s){return words(s)>0});
+  }
+  function pacingSeconds(wordCount,sentenceCount,wpm,pauseSec){
+    if(!(wpm>0))return 0;
+    return wordCount/wpm*60+Math.max(0,sentenceCount)*(pauseSec||0);
+  }
+  function wordsForSeconds(seconds,wpm,pauseSec,avgSentenceWords){
+    var avg=avgSentenceWords>0?avgSentenceWords:12;
+    var perWord=60/wpm+(pauseSec||0)/avg;
+    return perWord>0?Math.floor(seconds/perWord):0;
+  }
+  function hashtags(t){return String(t||"").match(/#[\p{L}\p{N}_]+/gu)||[]}
+  function mentions(t){return String(t||"").match(/@[\p{L}\p{N}_.]+/gu)||[]}
+  function rpmEstimate(o){
+    var videos=o.videos>0?o.videos:1;
+    var avgViews=o.monthlyViews/videos;
+    var adLow=o.monthlyViews/1000*o.rpmLow,adHigh=o.monthlyViews/1000*o.rpmHigh;
+    var sponsorMid=avgViews/1000*o.sponsorCpm*(o.integrationMult||1);
+    return {avgViews:avgViews,adLow:adLow,adHigh:adHigh,
+      adYearLow:adLow*12,adYearHigh:adHigh*12,
+      perVideoLow:adLow/videos,perVideoHigh:adHigh/videos,
+      sponsorLow:sponsorMid*0.7,sponsorMid:sponsorMid,sponsorHigh:sponsorMid*1.3,
+      sponsorDedicated:avgViews/1000*o.sponsorCpm*2.5,
+      sponsorPackage4:sponsorMid*4*0.85};
+  }
+  function freelanceRate(o){
+    var keep=1-((o.taxPct||0)+(o.profitPct||0))/100;
+    var weeks=Math.max(1,52-(o.weeksOff||0));
+    var billableYear=o.billableWeek*weeks;
+    var unpaidYear=(o.unpaidWeek||0)*weeks;
+    var needed=o.takeHomeMonthly*12+(o.expensesMonthly||0)*12;
+    var revenue=keep>0?needed/keep:0;
+    var hourly=billableYear>0?revenue/billableYear:0;
+    return {revenueYear:revenue,revenueMonth:revenue/12,weeks:weeks,
+      billableYear:billableYear,unpaidYear:unpaidYear,hourly:hourly,
+      effective:(billableYear+unpaidYear)>0?revenue/(billableYear+unpaidYear):0,
+      dayRate:hourly*8,
+      project:hourly*(o.projectHours||0)*(1+(o.bufferPct||0)/100),
+      taxReserve:revenue*(o.taxPct||0)/100,profit:revenue*(o.profitPct||0)/100};
+  }
+  function lateFee(o){
+    var chargeable=Math.max(0,(o.daysLate||0)-(o.graceDays||0));
+    var interest=0,months=0;
+    if(chargeable>0){
+      if(o.method==="started"){months=Math.ceil(chargeable/30);interest=o.amount*o.monthlyPct/100*months}
+      else{months=chargeable/30;interest=o.amount*o.monthlyPct/100*chargeable/30}
+    }
+    var flat=chargeable>0?(o.flatFee||0):0;
+    return {chargeableDays:chargeable,months:months,interest:interest,flat:flat,
+      fee:interest+flat,total:o.amount+interest+flat,
+      perDay:o.amount*o.monthlyPct/100/30};
+  }
+  function retainer(o){
+    var normal=o.hours*o.rate;
+    var price=normal*(1-(o.discountPct||0)/100);
+    return {normal:normal,price:price,savingMonth:normal-price,
+      savingTotal:(normal-price)*(o.months||1),total:price*(o.months||1),
+      effectiveHourly:o.hours>0?price/o.hours:0,overage:o.rate};
+  }
+  function gatewayReverse(net,pct,fixed,extraPct){
+    var totalPct=(pct||0)+(extraPct||0);
+    var keep=1-totalPct/100;
+    if(keep<=0)return {charge:0,fee:0,totalPct:totalPct,check:0};
+    var charge=(net+(fixed||0))/keep;
+    return {charge:charge,fee:charge-net,totalPct:totalPct,
+      check:charge-charge*totalPct/100-(fixed||0)};
+  }
+  function profitRoas(o){
+    var revenue=o.price*(1-(o.discountPct||0)/100)+(o.shipCharged||0);
+    var fees=revenue*(o.feePct||0)/100+(o.feeFixed||0);
+    var costs=(o.cogs||0)+(o.shipCost||0)+(o.otherCost||0);
+    var profit=revenue-fees-costs;
+    var r=Math.min(1,Math.max(0,(o.returnPct||0)/100));
+    /* A returned order refunds the revenue (platform fees assumed
+       refunded) but the product and outbound shipping are lost. */
+    var expected=(1-r)*profit-r*((o.cogs||0)+(o.shipCost||0));
+    return {revenue:revenue,fees:fees,costs:costs,profit:profit,expected:expected,
+      margin:revenue>0?expected/revenue*100:0,
+      markup:costs>0?expected/costs*100:0,
+      breakEvenRoas:expected>0?revenue/expected:Infinity,
+      maxCpa:expected,
+      maxCpc:expected>0&&o.conversionPct>0?expected*o.conversionPct/100:0,
+      targetRoas:(expected-(o.desiredProfit||0))>0?revenue/(expected-(o.desiredProfit||0)):Infinity,
+      ordersForGoal:expected>0&&o.monthlyGoal>0?Math.ceil(o.monthlyGoal/expected):0};
+  }
+  function kdpCover(o){
+    var bleed=0.125,dpi=o.dpi||300;
+    var spine=o.pages*o.factor;
+    var w=bleed+o.trimW+spine+o.trimW+bleed;
+    var h=bleed+o.trimH+bleed;
+    return {bleed:bleed,spine:spine,width:w,height:h,
+      widthPx:Math.ceil(w*dpi),heightPx:Math.ceil(h*dpi),spinePx:Math.round(spine*dpi),
+      frontPxW:Math.round(o.trimW*dpi),frontPxH:Math.round(o.trimH*dpi),
+      spineMm:spine*25.4,widthMm:w*25.4,heightMm:h*25.4,
+      spineText:o.pages>=79,
+      spineTextMax:Math.max(0,spine-0.126)};
+  }
+  function codePart(s,n){
+    var clean=String(s||"").toUpperCase().replace(/[^A-Z0-9]+/g,"");
+    return n?clean.slice(0,n):clean;
+  }
+  function sku(o){
+    var parts=[];
+    if(o.prefix)parts.push(codePart(o.prefix,0));
+    else{
+      if(codePart(o.brand,4))parts.push(codePart(o.brand,4));
+      if(codePart(o.type,4))parts.push(codePart(o.type,4));
+    }
+    if(codePart(o.color,3))parts.push(codePart(o.color,3));
+    if(codePart(o.size,6))parts.push(codePart(o.size,6));
+    var seq=String(Math.max(0,o.sequence||1));
+    while(seq.length<3)seq="0"+seq;
+    parts.push(seq);
+    return parts.join("-");
+  }
+  function paint(o){
+    var gross=2*(o.length+o.width)*o.height;
+    var openings=(o.doors||0)*(o.doorArea||0)+(o.windows||0)*(o.windowArea||0);
+    var walls=Math.max(0,gross-openings);
+    var ceiling=o.includeCeiling?o.length*o.width:0;
+    var area=walls+ceiling;
+    var total=area*(o.coats||1)*(1+(o.wastePct||0)/100);
+    var amount=o.coverage>0?total/o.coverage:0;
+    var primer=o.coverage>0?area*(o.primerCoats||0)/o.coverage:0;
+    var step=o.metric?0.5:0.25;
+    var buy=Math.ceil(amount/step)*step;
+    var buyPrimer=primer>0?Math.ceil(primer/step)*step:0;
+    return {gross:gross,openings:openings,walls:walls,ceiling:ceiling,area:area,
+      totalArea:total,amount:amount,buy:buy,primer:primer,buyPrimer:buyPrimer,
+      cost:buy*(o.pricePerUnit||0),primerCost:buyPrimer*(o.primerPrice||0)};
+  }
+  function tile(o){
+    var area=o.length*o.width*(o.rooms||1);
+    var withWaste=area*(1+(o.wastePct||0)/100);
+    var out={area:area,withWaste:withWaste};
+    if(o.mode==="flooring"){
+      out.boxes=o.boxCoverage>0?Math.ceil(withWaste/o.boxCoverage):0;
+      out.pieces=0;out.leftoverArea=out.boxes*(o.boxCoverage||0)-withWaste;
+    }else{
+      out.tilesExact=o.tileArea>0?area/o.tileArea:0;
+      out.pieces=o.tileArea>0?Math.ceil(withWaste/o.tileArea):0;
+      out.boxes=o.perBox>0?Math.ceil(out.pieces/o.perBox):0;
+      out.leftover=out.boxes*(o.perBox||0)-out.pieces;
+    }
+    out.groutBags=o.groutCoverage>0?Math.ceil(area/o.groutCoverage):0;
+    out.adhesiveBags=o.adhesiveCoverage>0?Math.ceil(area/o.adhesiveCoverage):0;
+    out.boxCost=out.boxes*(o.pricePerBox||0);
+    out.groutCost=out.groutBags*(o.groutPrice||0);
+    out.adhesiveCost=out.adhesiveBags*(o.adhesivePrice||0);
+    out.totalCost=out.boxCost+out.groutCost+out.adhesiveCost;
+    return out;
+  }
+  function volume(o){
+    var area=o.shape==="circle"?Math.PI*Math.pow(o.length/2,2):o.length*o.width;
+    var cubicFeet=area*(o.depthInches/12)*(o.beds||1);
+    var cubicYards=cubicFeet/27;
+    var bags=o.bagCubicFeet>0?Math.ceil(cubicFeet/o.bagCubicFeet):0;
+    return {area:area,cubicFeet:cubicFeet,cubicYards:cubicYards,
+      cubicMetres:cubicFeet*0.0283168,litres:cubicFeet*28.3168,
+      bags:bags,weightLb:cubicYards*(o.densityLbPerYard||0),
+      weightKg:cubicYards*(o.densityLbPerYard||0)*0.453592,
+      bagCost:bags*(o.pricePerBag||0),
+      bulkYards:Math.ceil(cubicYards*2)/2,
+      bulkCost:(Math.ceil(cubicYards*2)/2)*(o.pricePerYard||0)};
+  }
+  function docTotals(items,taxPct,depositPct){
+    var materials=0,labour=0,subtotal=0;
+    (items||[]).forEach(function(it){
+      var amt=(it.qty||0)*(it.price||0);subtotal+=amt;
+      if(it.kind==="labour")labour+=amt;else materials+=amt;
+    });
+    var tax=subtotal*(taxPct||0)/100;
+    var total=subtotal+tax;
+    var deposit=total*(depositPct||0)/100;
+    return {materials:materials,labour:labour,subtotal:subtotal,tax:tax,total:total,
+      deposit:deposit,balance:total-deposit};
+  }
+  function gpaRequired(o){
+    var scale=o.scale||4;
+    var req=o.nextCredits>0?(o.target*(o.doneCredits+o.nextCredits)-o.current*o.doneCredits)/o.nextCredits:0;
+    var maxCgpa=(o.doneCredits+o.nextCredits)>0?(o.current*o.doneCredits+scale*o.nextCredits)/(o.doneCredits+o.nextCredits):0;
+    var creditsAtTop=Infinity;
+    if(o.target<=o.current)creditsAtTop=0;
+    else if(o.target<scale)creditsAtTop=Math.ceil(o.doneCredits*(o.target-o.current)/(scale-o.target));
+    return {required:req,maxCgpa:maxCgpa,creditsAtTop:creditsAtTop,
+      feasible:req<=scale,alreadyThere:o.current>=o.target,
+      pointsNeeded:req*o.nextCredits};
+  }
+  function gradeMix(required,credits){
+    /* Two neighbouring letter grades that average to the required GPA. */
+    var grades=[["A",4],["B",3],["C",2],["D",1],["F",0]];
+    if(required>=4)return [{grade:"A",credits:credits}];
+    if(required<=0)return [{grade:"F",credits:credits}];
+    for(var i=0;i<grades.length-1;i++){
+      var hi=grades[i],lo=grades[i+1];
+      if(required<=hi[1]&&required>=lo[1]){
+        var hiCredits=Math.round(credits*(required-lo[1])/(hi[1]-lo[1])*2)/2;
+        hiCredits=Math.max(0,Math.min(credits,hiCredits));
+        var out=[];
+        if(hiCredits>0)out.push({grade:hi[0],credits:hiCredits});
+        if(credits-hiCredits>0)out.push({grade:lo[0],credits:credits-hiCredits});
+        return out;
+      }
+    }
+    return [{grade:"A",credits:credits}];
+  }
+  function parseISO(s){
+    var p=String(s||"").split("-").map(Number);
+    if(p.length!==3||!p[0])return null;
+    return new Date(p[0],p[1]-1,p[2]);
+  }
+  function isoOf(d){
+    return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  }
+  function studyPlan(o){
+    var start=parseISO(o.start),exam=parseISO(o.exam);
+    if(!start||!exam)return null;
+    var dayMs=86400000;
+    var daysLeft=Math.round((exam-start)/dayMs);
+    var revisionDays=Math.max(0,o.revisionDays||0);
+    var studyDates=[],revisionDates=[];
+    for(var i=0;i<daysLeft;i++){
+      var d=new Date(start.getTime()+i*dayMs);
+      var isRevision=i>=daysLeft-revisionDays;
+      if(isRevision){revisionDates.push(isoOf(d));continue}
+      if(o.weekendsOff&&(d.getDay()===0||d.getDay()===6))continue;
+      studyDates.push(isoOf(d));
+    }
+    var topics=o.topics||[];
+    var totalHours=topics.reduce(function(s,t){return s+(t.hours||1)},0);
+    var capacity=o.hoursPerDay>0?o.hoursPerDay:1;
+    var days=studyDates.map(function(date){return {date:date,topics:[],hours:0}});
+    var di=0,unscheduled=[];
+    topics.forEach(function(t,idx){
+      var h=t.hours||1;
+      while(di<days.length&&days[di].topics.length&&days[di].hours+h>capacity+0.001)di++;
+      if(di>=days.length){unscheduled.push(idx);return}
+      days[di].topics.push(idx);days[di].hours+=h;
+    });
+    return {daysLeft:daysLeft,studyDates:studyDates,revisionDates:revisionDates,
+      days:days.filter(function(d){return d.topics.length}),
+      freeDays:days.filter(function(d){return !d.topics.length}).length,
+      unscheduled:unscheduled,totalHours:totalHours,
+      neededPerDay:studyDates.length?totalHours/studyDates.length:Infinity,
+      availableHours:studyDates.length*capacity};
+  }
+  var FILLER=["very","really","just","actually","basically","literally","quite","rather","simply","truly","certainly","definitely","obviously","clearly","somewhat","perhaps","maybe","in order to","due to the fact that","a lot of","lots of","kind of","sort of","i think","i believe","in my opinion"];
+  function wordStats(t){
+    var text=String(t||"");
+    var sents=sentences(text);
+    var paras=text.split(/\n\s*\n|\n/).map(function(p){return p.trim()}).filter(function(p){return words(p)>0});
+    var lower=" "+text.toLowerCase().replace(/[^a-z0-9\s']/g," ")+" ";
+    var filler=0,fillerFound=[];
+    FILLER.forEach(function(f){
+      var m=lower.match(new RegExp("\\b"+f.replace(/ /g,"\\s+")+"\\b","g"));
+      if(m&&m.length){filler+=m.length;fillerFound.push([f,m.length])}
+    });
+    var w=words(text);
+    return {words:w,chars:text.length,charsNoSpaces:text.replace(/\s/g,"").length,
+      sentences:sents.length,paragraphs:paras.length,
+      avgSentence:sents.length?w/sents.length:0,
+      longest:sents.map(function(s){return {text:s,words:words(s)}})
+        .sort(function(a,b){return b.words-a.words}).slice(0,5),
+      paragraphWords:paras.map(function(p){return words(p)}),
+      filler:filler,fillerFound:fillerFound.sort(function(a,b){return b[1]-a[1]})};
+  }
+  /* ---- Real Estate suite maths ----
+     Generic deal maths only: every rate is an input, because broker
+     fees and commissions are negotiable and not set by law. Nothing
+     here assumes one place's forms, rules or customary rates. */
+  function reFeeAmount(price,value,type){
+    return type==="flat"?(value||0):(price||0)*(value||0)/100;
+  }
+  function reCommission(o){
+    var price=o.price||0;
+    var listFee=reFeeAmount(price,o.listValue,o.feeType);
+    var buyFee=reFeeAmount(price,o.buyValue,o.feeType);
+    var share=Math.min(100,Math.max(0,o.concessionSharePct==null?50:o.concessionSharePct));
+    /* A: seller pays both fees. B: buyer pays their own agent directly.
+       C: seller covers an agreed share of the buyer-agent fee and the
+       buyer covers the rest. The agents earn the same either way —
+       what changes is who writes the cheque. */
+    function scenario(concession){
+      return {concession:concession,
+        sellerPays:listFee+concession,
+        buyerPays:buyFee-concession,
+        sellerPct:price?(listFee+concession)/price*100:0,
+        buyerPct:price?(buyFee-concession)/price*100:0};
+    }
+    var scenarios={A:scenario(buyFee),B:scenario(0),C:scenario(buyFee*share/100)};
+    var gross=o.role==="buyer"?buyFee:o.role==="both"?listFee+buyFee:listFee;
+    var brokerageShare,capApplied=false;
+    if(o.model==="flat"){brokerageShare=o.flatFee||0}
+    else{
+      brokerageShare=gross*(100-Math.min(100,Math.max(0,o.splitPct==null?80:o.splitPct)))/100;
+      if(o.capRemaining>0&&brokerageShare>o.capRemaining){brokerageShare=o.capRemaining;capApplied=true}
+    }
+    var perDeal=o.perDealFees||0;
+    var takeHome=gross-brokerageShare-perDeal;
+    return {listFee:listFee,buyFee:buyFee,totalFees:listFee+buyFee,
+      totalPct:price?(listFee+buyFee)/price*100:0,
+      scenarios:scenarios,chosen:scenarios[o.scenario]||scenarios.A,
+      gross:gross,brokerageShare:brokerageShare,perDealFees:perDeal,
+      takeHome:takeHome,capApplied:capApplied,
+      keptPct:gross?takeHome/gross*100:0,
+      effectivePct:price?takeHome/price*100:0};
+  }
+  function reTaxProration(annual,isoDate,paidInFull){
+    var d=parseISO(isoDate);
+    if(!d||!(annual>0))return {adjustment:0,elapsed:0,remaining:0,daysInYear:365,sellerShare:0,buyerShare:0};
+    var y=d.getFullYear();
+    var daysInYear=((y%4===0&&y%100!==0)||y%400===0)?366:365;
+    /* Seller's share runs from 1 January up to the closing date. Exact
+       conventions (closing day itself, tax year start) vary by place,
+       which the tool says plainly. */
+    var elapsed=Math.round((d-new Date(y,0,1))/86400000);
+    elapsed=Math.min(daysInYear,Math.max(0,elapsed));
+    var remaining=daysInYear-elapsed;
+    var sellerShare=annual*elapsed/daysInYear;
+    var buyerShare=annual*remaining/daysInYear;
+    return {elapsed:elapsed,remaining:remaining,daysInYear:daysInYear,
+      sellerShare:sellerShare,buyerShare:buyerShare,
+      /* Not paid yet: the seller is debited their share. Paid in full:
+         the buyer reimburses the part of the year they will own. */
+      adjustment:paidInFull?buyerShare:-sellerShare};
+  }
+  function reNetProceeds(o){
+    var price=o.price||0;
+    var listFee=reFeeAmount(price,o.listValue,o.feeType);
+    var concession=reFeeAmount(price,o.concessionValue,o.feeType);
+    var costs=(o.otherLiens||0)+listFee+concession+(o.buyerCredit||0)
+      +(o.closingCosts||0)+(o.transferCosts||0)+(o.association||0)
+      +(o.repairs||0)+(o.otherCosts||0);
+    var net=price-(o.payoff||0)-costs+(o.taxAdjustment||0);
+    return {listFee:listFee,concession:concession,costs:costs,net:net,
+      equity:price-(o.payoff||0)-(o.otherLiens||0),
+      feesTotal:listFee+concession,
+      netPct:price?net/price*100:0,
+      costsPct:price?costs/price*100:0,
+      /* Price at which the seller walks away with exactly nothing.
+         Percentage fees shrink with the price, fixed costs do not. */
+      breakEvenPrice:(function(){
+        var fixed=(o.payoff||0)+(o.otherLiens||0)+(o.buyerCredit||0)
+          +(o.closingCosts||0)+(o.transferCosts||0)+(o.association||0)
+          +(o.repairs||0)+(o.otherCosts||0)-(o.taxAdjustment||0);
+        if(o.feeType==="flat")return fixed+(o.listValue||0)+(o.concessionValue||0);
+        var keep=1-((o.listValue||0)+(o.concessionValue||0))/100;
+        return keep>0?fixed/keep:Infinity;
+      })()};
+  }
+  function reBrokerageYear(o){
+    var deals=Math.max(0,o.deals||0);
+    var grossPerDeal=o.grossPerDeal||0;
+    var gross=deals*grossPerDeal;
+    var share,capApplied=false,dealsToCap=null;
+    if(o.model==="flat"){share=deals*(o.flatFee||0)}
+    else{
+      var rate=(100-Math.min(100,Math.max(0,o.splitPct==null?80:o.splitPct)))/100;
+      share=gross*rate;
+      if(o.cap>0){
+        if(grossPerDeal*rate>0)dealsToCap=Math.ceil(o.cap/(grossPerDeal*rate));
+        if(share>o.cap){share=o.cap;capApplied=true}
+      }
+    }
+    var fees=(o.monthlyFee||0)*12+deals*(o.perDealFees||0);
+    var net=gross-share-fees;
+    var takeHome=net-(o.expenses||0);
+    return {deals:deals,gross:gross,brokerageShare:share,fees:fees,net:net,
+      takeHome:takeHome,capApplied:capApplied,dealsToCap:dealsToCap,
+      perDeal:deals?takeHome/deals:0,
+      keptPct:gross?net/gross*100:0,
+      afterTaxReserve:takeHome>0?takeHome*(1-(o.taxPct||0)/100):takeHome};
+  }
+  function reFeeGap(o){
+    var price=o.price||0;
+    var agreed=reFeeAmount(price,o.agreedValue,o.agreedType);
+    var concession=reFeeAmount(price,o.concessionValue,o.concessionType);
+    var gap=Math.max(0,agreed-concession);
+    var excess=Math.max(0,concession-agreed);
+    var down=price*(o.downPct||0)/100;
+    var closing=o.closingCosts||0;
+    return {agreed:agreed,concession:concession,gap:gap,excess:excess,
+      gapPct:price?gap/price*100:0,
+      coveredPct:agreed?Math.min(100,concession/agreed*100):100,
+      down:down,closing:closing,
+      cashWithoutGap:down+closing,
+      cashWithGap:down+closing+gap,
+      shortfall:(o.cashSetAside>0)?Math.max(0,down+closing+gap-o.cashSetAside):0,
+      loan:price-down};
+  }
+  function reSmsSegments(text){
+    var t=String(text||"");
+    /* Plain Latin text packs 160 characters into one segment (153 each
+       once it splits). Emoji and most accented characters switch the
+       message to Unicode: 70, then 67. */
+    var gsm=/^[\x20-\x7E\n\r£¥€]*$/.test(t);
+    var n=t.length;
+    if(!n)return {chars:0,segments:0,unicode:!gsm,perSegment:gsm?160:70};
+    var single=gsm?160:70,multi=gsm?153:67;
+    return {chars:n,segments:n<=single?1:Math.ceil(n/multi),
+      unicode:!gsm,perSegment:n<=single?single:multi};
+  }
+  return {words:words,wordList:wordList,sentences:sentences,pacingSeconds:pacingSeconds,
+    wordsForSeconds:wordsForSeconds,hashtags:hashtags,mentions:mentions,
+    rpmEstimate:rpmEstimate,freelanceRate:freelanceRate,lateFee:lateFee,retainer:retainer,
+    gatewayReverse:gatewayReverse,profitRoas:profitRoas,kdpCover:kdpCover,
+    codePart:codePart,sku:sku,paint:paint,tile:tile,volume:volume,
+    docTotals:docTotals,gpaRequired:gpaRequired,gradeMix:gradeMix,
+    parseISO:parseISO,isoOf:isoOf,studyPlan:studyPlan,wordStats:wordStats,
+    reFeeAmount:reFeeAmount,reCommission:reCommission,reTaxProration:reTaxProration,
+    reNetProceeds:reNetProceeds,reBrokerageYear:reBrokerageYear,reFeeGap:reFeeGap,
+    reSmsSegments:reSmsSegments};
+})();
+/* SX_MATH_END */
+
+
+/* ---------- pro suites: shared UI helpers ---------- */
+function sxN(root,id){var v=parseFloat(($("#"+id,root)||{}).value);return isFinite(v)?v:0}
+function sxV(root,id){var el=$("#"+id,root);return el?el.value:""}
+function sxFmt(n,d){
+  if(!isFinite(n))return "—";
+  return Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+}
+function sxMoney(n,sym){return isFinite(n)?moneyFmt(n,sym==null?"$":sym):"—"}
+function sxDur(sec){
+  sec=Math.max(0,Math.round(sec));
+  var m=Math.floor(sec/60),s=sec%60,h=Math.floor(m/60);
+  if(h)return h+"h "+(m%60)+"m";
+  return m+":"+("0"+s).slice(-2);
+}
+function sxSelect(id,label,options,selected){
+  return '<div><label class="flabel" for="'+id+'">'+esc(label)+'</label><select class="inp" id="'+id+'">'
+    +options.map(function(o){
+      var v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;
+      return '<option value="'+esc(v)+'"'+(String(v)===String(selected)?" selected":"")+">"+esc(t)+"</option>";
+    }).join("")+"</select></div>";
+}
+function sxText(id,label,val,attrs){
+  return '<div><label class="flabel" for="'+id+'">'+esc(label)+'</label>'
+    +'<input class="inp" id="'+id+'" type="text" value="'+esc(val==null?"":val)+'"'+(attrs||"")+"></div>";
+}
+function sxDate(id,label,val){
+  return '<div><label class="flabel" for="'+id+'">'+esc(label)+'</label>'
+    +'<input class="inp" id="'+id+'" type="date" value="'+esc(val||"")+'"></div>';
+}
+function sxCheck(id,label,on){
+  return '<label><input type="checkbox" id="'+id+'"'+(on?" checked":"")+"> "+esc(label)+"</label>";
+}
+function sxWire(root,ids,fn){
+  ids.forEach(function(id){
+    var el=$("#"+id,root);if(!el)return;
+    el.addEventListener("input",fn);el.addEventListener("change",fn);
+  });
+  fn();
+}
+function sxVerdict(kind,html){return '<div class="sx-verdict '+kind+'">'+html+"</div>"}
+function sxBar(pct,over){
+  return '<div class="sx-bar"><i class="'+(over?"over":"")+'" style="width:'
+    +Math.max(0,Math.min(100,pct)).toFixed(1)+'%"></i></div>';
+}
+function sxTable(head,rows){
+  return '<div class="tbl-wrap" style="margin-top:14px"><table class="tbl sx-tbl"><thead><tr>'
+    +head.map(function(h){return "<th>"+esc(h)+"</th>"}).join("")+"</tr></thead><tbody>"
+    +rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+c+"</td>"}).join("")+"</tr>"}).join("")
+    +"</tbody></table></div>";
+}
+function sxPrint(html){
+  /* Show a clean print preview first, so the button always does
+     something useful: inside a sandboxed preview frame the browser
+     can silently refuse window.print(), and a dead button is worse
+     than an honest preview with the PDF download one tap away. */
+  var area=document.getElementById("sxPrintArea");
+  if(!area){area=document.createElement("div");area.id="sxPrintArea";document.body.appendChild(area)}
+  area.innerHTML=html;
+  var old=document.querySelector(".sx-print-modal");if(old)old.remove();
+  var wrap=document.createElement("div");wrap.className="dl-fallback sx-print-modal";
+  wrap.innerHTML='<div class="dl-card" role="dialog" aria-label="Print preview"><h3>🖨 Print preview</h3>'
+    +'<p>This is exactly what prints — one clean page, no menus or ads. If your browser does not open a print dialog here, close this and use the PDF download instead; it contains the same document.</p>'
+    +'<div style="border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:52vh;background:#fff">'+html+"</div>"
+    +'<div class="row" style="margin-top:14px"><button class="btn primary" data-sx-print>🖨 Print now</button>'
+    +'<button class="btn" data-sx-close>Close</button></div></div>';
+  document.body.appendChild(wrap);
+  function close(){wrap.remove()}
+  wrap.querySelector("[data-sx-close]").addEventListener("click",close);
+  wrap.addEventListener("click",function(e){if(e.target===wrap)close()});
+  wrap.querySelector("[data-sx-print]").addEventListener("click",function(){
+    document.body.classList.add("sx-printing");
+    var done=false;
+    function cleanup(){
+      if(done)return;done=true;
+      document.body.classList.remove("sx-printing");
+      window.removeEventListener("afterprint",cleanup);
+    }
+    window.addEventListener("afterprint",cleanup);
+    setTimeout(function(){
+      try{window.print()}catch(e){}
+      setTimeout(cleanup,1200);
+    },40);
+  });
+}
+function sxSuiteNote(text){return '<p class="status">'+text+"</p>"}
+function sxCopyBtn(root,id,get,label){
+  var b=$("#"+id,root);
+  if(b)b.addEventListener("click",function(){
+    var v=get();
+    if(v)copyText(v,label||"Copied ✓");else toast("Nothing to copy yet");
+  });
+}
+
+
+/* ---------- pro suites: membership ----------
+   A suite is a curated category. Brand-new tools carry the suite as their
+   category, while upgraded tools keep their original category and home
+   (the invoice maker stays in Finance, the citation formatter stays in
+   Text) and simply appear here as well. Nothing is duplicated. */
+var SUITES=[
+ {cat:"Creator",name:"Short-Form Video & Faceless Creator Toolkit",short:"Creator Toolkit",
+  icon:"clapper",color:"#e11d48",emoji:"🎬",
+  blurb:"For Shorts, TikTok and Reels creators who publish every day: time the script, fit the caption, keep text out from under the buttons, and price the brand deal.",
+  tools:["script-pacing-calculator","caption-character-counter","safe-zone-overlay-tester","rpm-sponsorship-estimator"]},
+ {cat:"Freelancer",name:"Freelancer & Side-Hustle Pricing Suite",short:"Freelancer Pricing",
+  icon:"briefcase",color:"#2563eb",emoji:"💼",
+  blurb:"What to charge, what to invoice and what actually lands in your account — with taxes, unpaid hours, late fees and retainers counted honestly.",
+  tools:["freelance-rate-calculator","invoice-generator","late-fee-retainer-calculator","gateway-fee-reverse-calculator"]},
+ {cat:"E-Commerce",name:"E-Commerce & Print-on-Demand Seller Lab",short:"Seller Lab",
+  icon:"cart",color:"#ea580c",emoji:"🛒",
+  blurb:"For Etsy, KDP, Shopify and dropshipping sellers: real profit after fees, exact book covers, product images in bulk, and clean SKUs.",
+  tools:["profit-margin-roas-calculator","kdp-cover-calculator","batch-image","sku-title-formatter"]},
+ {cat:"Trade",name:"Local Service Trade Estimator Hub",short:"Trade Estimators",
+  icon:"roller",color:"#0d9488",emoji:"🧱",
+  blurb:"Material maths for painters, tilers, landscapers and careful homeowners — then a clean itemised quote you can send the same day.",
+  tools:["paint-coverage-calculator","tile-flooring-estimator","mulch-soil-gravel-calculator","job-quote-generator"]},
+ {cat:"Academic",name:"Academic & Exam Preparation Utilities",short:"Academic & Exams",
+  icon:"grad",color:"#7c3aed",emoji:"🎓",
+  blurb:"The grades you need, a study plan that fits the days you have, citations in three styles, and an essay tracker that finds the words to cut.",
+  tools:["gpa-calculator","study-planner","citation-generator","word-limit-tracker"]},
+ {cat:"Real Estate",name:"Real Estate Agent Commission & Net-Proceeds Suite",short:"Real Estate",
+  icon:"home",color:"#166534",emoji:"🏠",
+  blurb:"The deal maths big portals ignore: who pays which fee, what the seller walks away with, which brokerage split really pays, and the follow-up text afterwards.",
+  tools:["commission-split-calculator","seller-net-proceeds","brokerage-split-simulator","buyer-fee-gap-calculator","open-house-follow-up"]}
+];
+function suiteByCat(cat){
+  for(var i=0;i<SUITES.length;i++)if(SUITES[i].cat===cat)return SUITES[i];
+  return null;
+}
+function suiteOf(id){
+  for(var i=0;i<SUITES.length;i++)if(SUITES[i].tools.indexOf(id)>-1)return SUITES[i];
+  return null;
+}
+function catTools(cat){
+  var s=suiteByCat(cat);
+  if(s)return s.tools.map(toolById).filter(Boolean);
+  return TOOLS.filter(function(t){return t.cat===cat});
+}
+var SX_UPGRADED={"invoice-generator":1,"batch-image":1,"gpa-calculator":1,"citation-generator":1};
+function renderSuites(){
+  var el=document.getElementById("suiteGrid");
+  if(!el)return;
+  el.innerHTML=SUITES.map(function(s){
+    return '<div class="sx-suite">'
+      +'<span class="tile" style="background:'+s.color+'">'+ICONS[s.icon]+"</span>"
+      +"<h3>"+esc(s.short)+"</h3><p>"+esc(s.blurb)+"</p>"
+      +'<div class="sx-suite-tools">'+s.tools.map(function(id){
+          var t=toolById(id);
+          return '<a href="'+toolPath(t)+'" data-tool="'+t.id+'"><span>'+esc(t.name)+"</span>"
+            +(SX_UPGRADED[id]?'<span class="sx-up">UPGRADED</span>':'<span class="sx-up">NEW</span>')+"</a>";
+        }).join("")+"</div>"
+      +'<button class="btn" data-suite="'+s.cat+'">Open the '+esc(s.short)+" →</button></div>";
+  }).join("");
+  wireCards(el);
+  $$("[data-suite]",el).forEach(function(b){
+    b.addEventListener("click",function(){goHome(b.getAttribute("data-suite"))});
+  });
+  var foot=document.getElementById("footSuites");
+  if(foot){
+    foot.innerHTML=SUITES.map(function(s){
+      return '<a class="flink" href="'+catPath(s.cat)+'" data-suite-foot="'+s.cat+'">'
+        +s.emoji+" "+esc(s.short)+" ("+s.tools.length+")</a>";
+    }).join("");
+    $$("[data-suite-foot]",foot).forEach(function(a){
+      a.addEventListener("click",function(e){
+        e.preventDefault();goHome(a.getAttribute("data-suite-foot"));
+      });
+    });
+  }
+}
+
+
+/* ---------- pro suites: Creator Toolkit ---------- */
+BUILDERS["script-pacing-calculator"]=function(root){
+  var sample="This one setting is quietly killing your reach.\n\n"
+    +"Most creators post the video, then close the app and wait. That first hour is when the platform decides who else should see it. Reply to every comment with a real question, and pin the best one.\n\n"
+    +"Next, check your retention graph. The first big dip is the exact second people got bored. Cut that sentence from your next script, or move the payoff earlier.\n\n"
+    +"Do these two things for ten videos and watch the average view duration climb. Follow for one practical creator fix every day.";
+  root.innerHTML='<div class="panel"><h3>1 · Your script</h3>'
+    +'<label class="flabel" for="spScript">Paste the full voiceover script (the first sentence is your hook)</label>'
+    +'<textarea class="inp" id="spScript" style="min-height:190px">'+esc(sample)+"</textarea>"
+    +'<div class="sx-3cols" style="margin-top:16px">'
+    +sxSelect("spTarget","Target length",[[15,"15 seconds"],[30,"30 seconds"],[45,"45 seconds"],[60,"60 seconds"],[90,"90 seconds"],[180,"3 minutes"],[300,"5 minutes"],[600,"10 minutes"]],60)
+    +'<div><label class="flabel" for="spWpm">Speaking pace — <span id="spWpmOut">150</span> words/min</label>'
+    +'<input type="range" id="spWpm" min="130" max="160" step="1" value="150"></div>'
+    +b4Field("spPause","Pause per sentence (seconds)",0.3,' min="0" max="2" step="0.1"')
+    +"</div>"
+    +'<div class="toggles" style="margin-top:6px">'
+    +'<button class="tgl" data-wpm="130">Calm · 130</button>'
+    +'<button class="tgl" data-wpm="145">Natural · 145</button>'
+    +'<button class="tgl on" data-wpm="150">Creator · 150</button>'
+    +'<button class="tgl" data-wpm="160">Fast · 160</button></div>'
+    +'<div id="spVerdict"></div><div class="kv" id="spOut" style="margin-top:16px"></div></div>'
+    +'<div class="panel"><h3>2 · Hook check &amp; section timing</h3><div id="spHook"></div><div id="spSections"></div>'
+    +'<p class="status">Pauses matter: short sentences with real breaths run longer than the word count alone suggests. Set the pause to 0 for a pure words-per-minute estimate.</p></div>';
+  function calc(){
+    var text=sxV(root,"spScript"),wpm=sxN(root,"spWpm")||150,pause=sxN(root,"spPause");
+    var target=sxN(root,"spTarget")||60;
+    $("#spWpmOut",root).textContent=wpm;
+    $$("[data-wpm]",root).forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-wpm")===wpm)});
+    var w=SX_MATH.words(text),sents=SX_MATH.sentences(text);
+    if(!w){
+      $("#spVerdict",root).innerHTML=sxVerdict("warn","<b>Paste a script to time it.</b> Even a rough draft works — you will see the spoken length, the hook timing and exactly how many words to cut.");
+      $("#spOut",root).innerHTML="";$("#spHook",root).innerHTML="";$("#spSections",root).innerHTML="";
+      return;
+    }
+    var sec=SX_MATH.pacingSeconds(w,sents.length,wpm,pause);
+    var slow=SX_MATH.pacingSeconds(w,sents.length,130,pause);
+    var fast=SX_MATH.pacingSeconds(w,sents.length,160,pause);
+    var avgSent=sents.length?w/sents.length:12;
+    var budget=SX_MATH.wordsForSeconds(target,wpm,pause,avgSent);
+    var diff=w-budget,secDiff=sec-target;
+    var kind=Math.abs(secDiff)<=target*0.07?"good":(secDiff>0?"bad":"warn");
+    var head=Math.abs(secDiff)<=target*0.07
+      ?"<b>✓ On target — about "+sxDur(sec)+" at "+wpm+" words per minute.</b> "
+      :secDiff>0?"<b>"+sxDur(sec)+" — "+sxFmt(Math.round(secDiff))+" seconds too long for a "+sxDur(target)+" video.</b> "
+      :"<b>"+sxDur(sec)+" — "+sxFmt(Math.round(-secDiff))+" seconds short of "+sxDur(target)+".</b> ";
+    var advice=diff>0?"Cut about <b>"+sxFmt(diff)+" words</b> (your budget is "+sxFmt(budget)+" words). Start with the longest sentences below — they usually hide two ideas that can become one."
+      :diff<0?"You have room for about <b>"+sxFmt(-diff)+" more words</b> (budget "+sxFmt(budget)+"). Add one example or a stronger payoff rather than padding the intro."
+      :"You are exactly on the word budget.";
+    $("#spVerdict",root).innerHTML=sxVerdict(kind,head+advice);
+    $("#spOut",root).innerHTML=b4Kv([
+      ["Spoken length",sxDur(sec)],
+      ["Range 130–160 wpm",sxDur(fast)+" – "+sxDur(slow)],
+      ["Words",sxFmt(w)],
+      ["Sentences",sxFmt(sents.length)],
+      ["Word budget for "+sxDur(target),sxFmt(budget)],
+      ["Words to "+(diff>0?"cut":"add"),sxFmt(Math.abs(diff))],
+      ["Avg sentence",avgSent.toFixed(1)+" words"],
+      ["Pause time",(sents.length*pause).toFixed(1)+" sec"]
+    ]);
+    var hook=sents[0]||"",hookWords=SX_MATH.words(hook);
+    var hookSec=SX_MATH.pacingSeconds(hookWords,1,wpm,pause);
+    var hookKind=hookSec<=3.2?"good":hookSec<=5?"warn":"bad";
+    var hookMsg=hookSec<=3.2?"<b>✓ Sharp hook.</b> It lands in the first three seconds, before most people decide to swipe."
+      :hookSec<=5?"<b>Workable hook, but trim it.</b> Aim to finish the promise inside three seconds — about "+SX_MATH.wordsForSeconds(3,wpm,pause,hookWords)+" words at this pace."
+      :"<b>The hook takes too long to land.</b> Say the payoff first and explain afterwards. Around "+SX_MATH.wordsForSeconds(3,wpm,pause,hookWords)+" words fits in three seconds.";
+    $("#spHook",root).innerHTML=sxVerdict(hookKind,hookMsg
+      +'<br><span style="opacity:.85">“'+esc(hook)+'” — '+hookWords+" words · "+hookSec.toFixed(1)+" seconds.</span>")
+      +(avgSent>20?sxVerdict("warn","<b>Long sentences.</b> Your average is "+avgSent.toFixed(1)+" words. Spoken scripts breathe better at 10–16 words per sentence, and captions stay readable on a phone."):"");
+    var paras=text.split(/\n\s*\n|\n/).map(function(p){return p.trim()}).filter(function(p){return SX_MATH.words(p)>0});
+    var at=0,rows=[];
+    paras.forEach(function(p,i){
+      var pw=SX_MATH.words(p),ps=SX_MATH.pacingSeconds(pw,SX_MATH.sentences(p).length,wpm,pause);
+      rows.push([esc(i===0?"Hook":"Section "+(i+1)),"<b>"+sxDur(at)+"</b>",sxDur(ps),sxFmt(pw),
+        esc(p.length>86?p.slice(0,86)+"…":p)]);
+      at+=ps;
+    });
+    $("#spSections",root).innerHTML=sxTable(["Part","Starts at","Length","Words","Text"],rows)
+      +'<div class="sx-formula">seconds = words ÷ '+wpm+' × 60 + sentences × '+pause+'s pause<br>'
+      +sxFmt(w)+" ÷ "+wpm+" × 60 + "+sents.length+" × "+pause+" = "+sec.toFixed(1)+" seconds</div>";
+  }
+  $$("[data-wpm]",root).forEach(function(b){b.addEventListener("click",function(){
+    $("#spWpm",root).value=b.getAttribute("data-wpm");calc();
+  })});
+  sxWire(root,["spScript","spTarget","spWpm","spPause"],calc);
+};
+
+BUILDERS["caption-character-counter"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · Title &amp; caption</h3>'
+    +'<div class="cols">'+sxText("ccHandle","Your handle / channel","@yourchannel")
+    +'<div><label class="flabel" for="ccTitle">Video title</label>'
+    +'<input class="inp" id="ccTitle" type="text" value="This one setting is quietly killing your reach"></div></div>'
+    +'<label class="flabel" for="ccCaption" style="margin-top:16px">Caption / description</label>'
+    +'<textarea class="inp" id="ccCaption">Most creators post, then close the app and wait. That first hour decides who else sees your video — here is exactly what to do in it, step by step.\n\nSave this for your next upload and tell me which step you were skipping.\n\n#creatortips #shortform #videomarketing #contentcreator</textarea>'
+    +'<div class="kv" id="ccOut" style="margin-top:16px"></div>'
+    +'<div class="sx-cards" id="ccLimits"></div></div>'
+    +'<div class="panel"><h3>2 · What viewers actually see</h3>'
+    +'<p class="status" style="margin-top:0">Every app hides most of your caption behind “more”, and the buttons down the right side cover part of the frame. These previews use the same text you typed, clipped the way each app clips it.</p>'
+    +'<div class="sx-phones" id="ccPhones"></div>'
+    +'<p class="status">Layouts change as apps update, so treat the clipping as a close guide rather than a promise. The safe habit never changes: put the hook in the first line.</p></div>';
+  function limitCard(name,used,max,note,extra){
+    var over=used>max,pct=max?used/max*100:0;
+    var state=over?'<span class="bad">'+sxFmt(used-max)+" over the limit</span>"
+      :pct>88?'<span class="warn">'+sxFmt(max-used)+" left — nearly full</span>"
+      :'<span class="ok">✓ '+sxFmt(max-used)+" characters left</span>";
+    return '<div class="sx-limit"><h4>'+esc(name)+'<span class="sx-count">'+sxFmt(used)+" / "+sxFmt(max)+"</span></h4>"
+      +sxBar(pct,over)+"<p>"+state+" · "+note+"</p>"+(extra||"")+"</div>";
+  }
+  function phone(name,handle,main,lines,top,note,rail){
+    return '<div class="sx-phone-wrap"><h4>'+esc(name)+'</h4><div class="sx-phone">'
+      +'<div class="sx-play">▶</div>'
+      +'<div class="sx-top"><span>'+esc(top)+'</span><span>⌕</span></div>'
+      +'<div class="sx-rail">'+rail.map(function(r){return "<span><i>"+r[0]+"</i>"+r[1]+"</span>"}).join("")+"</div>"
+      +'<div class="sx-bottom"><div class="sx-handle">'+esc(handle)+'</div>'
+      +'<div class="sx-cap" style="-webkit-line-clamp:'+lines+'">'+esc(main)+"</div>"
+      +'<div class="sx-music">♪ original audio · '+esc(handle)+"</div></div></div>"
+      +"<p>"+note+"</p></div>";
+  }
+  function calc(){
+    var title=sxV(root,"ccTitle"),cap=sxV(root,"ccCaption"),handle=sxV(root,"ccHandle")||"@yourchannel";
+    var tags=SX_MATH.hashtags(cap),titleTags=SX_MATH.hashtags(title);
+    var firstLine=(cap.split(/\n/)[0]||"").trim();
+    $("#ccOut",root).innerHTML=b4Kv([
+      ["Title characters",sxFmt(title.length)],
+      ["Caption characters",sxFmt(cap.length)],
+      ["Caption words",sxFmt(SX_MATH.words(cap))],
+      ["Hashtags",sxFmt(tags.length)],
+      ["Mentions",sxFmt(SX_MATH.mentions(cap).length)],
+      ["Lines",sxFmt(cap?cap.split(/\n/).length:0)],
+      ["First line",sxFmt(firstLine.length)+" chars"],
+      ["Hook in first 40?",firstLine.length>=20?"Check below ↓":"Too short"]
+    ]);
+    var ytWarn=/[<>]/.test(title)?'<p><span class="bad">YouTube rejects &lt; and &gt; in titles.</span> Remove them before uploading.</p>':"";
+    var titleNote=title.length<=50?"Short enough to show in full almost everywhere."
+      :title.length<=70?"Search results often clip around 50–60 characters, so the key words should come first."
+      :"Long titles get clipped in search and suggested lists. Front-load the promise.";
+    var igTags=tags.length>5?'<p><span class="warn">'+tags.length+' hashtags.</span> Instagram now limits most accounts to 5 hashtags per post, so keep the five that describe the video best.</p>'
+      :'<p><span class="ok">✓ '+tags.length+' hashtags</span> — inside the current 5-hashtag limit.</p>';
+    var ttTags=tags.length>8?'<p><span class="warn">'+tags.length+' hashtags is a lot here.</span> Three to five specific tags usually read better than a wall of them.</p>':"";
+    $("#ccLimits",root).innerHTML=
+      limitCard("▶ YouTube Shorts title",title.length,100,titleNote,ytWarn)
+      +limitCard("▶ YouTube description",cap.length,5000,"Up to three hashtags from the description can appear above the title"+(tags.length?" — yours would be "+esc(tags.slice(0,3).join(" "))+".":"."))
+      +limitCard("♪ TikTok caption",cap.length,2200,"Search reads your caption, so write the topic in plain words, not only in hashtags.",ttTags)
+      +limitCard("◎ Instagram Reels caption",cap.length,2200,"Only the first line or so shows before “more”.",igTags);
+    var railYt=[["👍","12K"],["👎",""],["💬","348"],["↗","Share"]];
+    var railTt=[["♥","48.2K"],["💬","1,204"],["🔖","9,310"],["↗","2,118"]];
+    var railIg=[["♥","18.4K"],["💬","612"],["↗",""],["🔖",""]];
+    $("#ccPhones",root).innerHTML=
+      phone("YouTube Shorts",handle,title+(titleTags.length?"":" "+tags.slice(0,2).join(" ")),2,"Shorts",
+        "Shorts shows the <b>title</b>, not the description. About two lines fit before it clips, and the right rail covers the lower-right of your video.",railYt)
+      +phone("TikTok",handle,cap.replace(/\n+/g," "),2,"Following   For You",
+        "Two lines of caption, then “more”. The button rail is the tallest of the three, so keep faces and text left of centre.",railTt)
+      +phone("Instagram Reels",handle,cap.replace(/\n+/g," "),1,"Reels",
+        "Roughly one line shows. If the first line does not sell the video, the rest of the caption may never be opened.",railIg);
+  }
+  sxWire(root,["ccHandle","ccTitle","ccCaption"],calc);
+};
+
+var SX_ZONES={
+  tiktok:{name:"TikTok",zones:[
+    [0,0,1,0.085,"Top tabs + search"],
+    [0.845,0.42,0.155,0.47,"Buttons"],
+    [0,0.775,0.845,0.165,"Handle, caption, music"],
+    [0,0.94,1,0.06,"Bottom navigation"]],
+    rail:[["♥",0.55],["💬",0.65],["🔖",0.75],["↗",0.85]]},
+  shorts:{name:"YouTube Shorts",zones:[
+    [0,0,1,0.07,"Top bar"],
+    [0.865,0.48,0.135,0.40,"Buttons"],
+    [0,0.815,0.865,0.125,"Channel + title"],
+    [0,0.94,1,0.06,"Bottom navigation"]],
+    rail:[["👍",0.58],["👎",0.67],["💬",0.76],["↗",0.85]]},
+  reels:{name:"Instagram Reels",zones:[
+    [0,0,1,0.09,"Top bar + camera"],
+    [0.86,0.50,0.14,0.38,"Buttons"],
+    [0,0.795,0.86,0.145,"Handle, caption, audio"],
+    [0,0.94,1,0.06,"Bottom navigation"]],
+    rail:[["♥",0.60],["💬",0.69],["↗",0.78],["🔖",0.86]]}
+};
+BUILDERS["safe-zone-overlay-tester"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · Your frame or thumbnail</h3>'
+    +dropzoneHTML("szDrop","Choose a video frame or thumbnail")
+    +'<div class="row mt"><button class="btn sm" id="szSample">Use a sample frame</button>'
+    +'<span class="status" id="szStatus" style="margin:0">Showing a sample frame — add your own to test the real thing.</span></div>'
+    +'<div class="sx-3cols" style="margin-top:16px">'
+    +sxSelect("szFormat","Format",[["9:16","Vertical video · 9:16"],["16:9","YouTube thumbnail · 16:9"],["4:5","Feed portrait · 4:5"],["1:1","Square · 1:1"]],"9:16")
+    +sxSelect("szApp","App overlay",[["all","All three combined"],["tiktok","TikTok"],["shorts","YouTube Shorts"],["reels","Instagram Reels"]],"all")
+    +sxSelect("szFit","Image fit",[["cover","Crop to fill the frame"],["fit","Fit whole image (bars)"]],"cover")
+    +"</div>"
+    +'<div class="checkrow">'+sxCheck("szButtons","Show mock buttons",true)
+    +sxCheck("szLabels","Label the zones",true)+sxCheck("szGrid","Rule-of-thirds grid",false)+"</div>"
+    +'<div id="szVerdict"></div>'
+    +'<div class="sx-canvas-wrap"><canvas id="szCanvas" width="540" height="960" aria-label="Safe zone overlay preview"></canvas></div>'
+    +'<div class="kv" id="szOut" style="margin-top:16px"></div>'
+    +'<div class="row mt"><button class="btn primary" id="szDownload">⬇ Download overlay PNG</button></div>'
+    +'<p class="status">Your image is drawn on a canvas in this browser tab. It is never uploaded. App layouts shift with updates and phone sizes, so leave a little breathing room inside the green box.</p></div>';
+  var img=null,sample=null;
+  function makeSample(){
+    var c=document.createElement("canvas");c.width=1080;c.height=1920;
+    var x=c.getContext("2d");
+    var g=x.createLinearGradient(0,0,1080,1920);
+    g.addColorStop(0,"#1e3a5f");g.addColorStop(.55,"#0f766e");g.addColorStop(1,"#65a30d");
+    x.fillStyle=g;x.fillRect(0,0,1080,1920);
+    x.fillStyle="rgba(255,255,255,.16)";
+    for(var i=0;i<9;i++){x.beginPath();x.arc(120+i*130,300+((i*337)%1300),70+(i%3)*36,0,7);x.fill()}
+    x.fillStyle="#0c1a12";x.beginPath();x.arc(540,760,210,0,7);x.fill();
+    x.fillRect(360,950,360,520);
+    x.fillStyle="#fff";x.textAlign="center";
+    x.font="800 74px system-ui,sans-serif";
+    x.fillText("TITLE AT THE TOP",540,150);
+    x.font="800 92px system-ui,sans-serif";
+    x.fillText("MAIN TEXT",540,560);
+    x.font="700 58px system-ui,sans-serif";
+    x.fillText("subtitles usually sit here",540,1620);
+    x.font="800 66px system-ui,sans-serif";
+    x.fillText("FOLLOW FOR PART 2 →",540,1830);
+    return c;
+  }
+  sample=makeSample();
+  function dims(){
+    var f=sxV(root,"szFormat");
+    return f==="16:9"?[960,540,1920,1080]:f==="4:5"?[640,800,1080,1350]
+      :f==="1:1"?[720,720,1080,1080]:[540,960,1080,1920];
+  }
+  function activeZones(){
+    var f=sxV(root,"szFormat"),app=sxV(root,"szApp");
+    if(f==="16:9")return {name:"YouTube thumbnail",zones:[
+      [0.80,0.86,0.20,0.14,"Duration badge"],
+      [0,0.90,0.30,0.10,"Channel avatar in some lists"]],rail:[]};
+    if(f==="4:5"||f==="1:1")return {name:"Feed post",zones:[
+      [0,0,1,0.055,"Account row above the image"],
+      [0.88,0.86,0.12,0.14,"Carousel / sound icon"]],rail:[]};
+    if(app!=="all")return SX_ZONES[app];
+    /* The union of the three layouts: the tallest top bar, the widest
+       button rail and the highest caption block. One box that survives
+       every app beats three overlapping ones. */
+    return {name:"TikTok + Shorts + Reels",zones:[
+      [0,0,1,0.09,"Top bars"],
+      [0.845,0.42,0.155,0.47,"Buttons"],
+      [0,0.775,0.845,0.165,"Handle, caption, music"],
+      [0,0.94,1,0.06,"Bottom navigation"]],rail:SX_ZONES.tiktok.rail};
+  }
+  function safeRect(zones){
+    /* The largest plain rectangle most creators care about: below every
+       top bar, above every caption block, left of every button rail. */
+    var top=0,bottom=1,right=1;
+    zones.forEach(function(z){
+      if(z[1]===0)top=Math.max(top,z[3]);
+      else if(z[0]===0&&z[2]<1)bottom=Math.min(bottom,z[1]);
+      else if(z[0]>0.5&&z[1]<0.8)right=Math.min(right,z[0]);
+      else if(z[0]===0&&z[2]===1&&z[1]>0.5)bottom=Math.min(bottom,z[1]);
+    });
+    if(bottom<=top)bottom=1;
+    return [0.04,top+0.015,Math.max(0.2,right-0.08),Math.max(0.2,bottom-top-0.03)];
+  }
+  function draw(){
+    var c=$("#szCanvas",root),d=dims(),W=d[0],H=d[1];
+    c.width=W;c.height=H;
+    c.className=H>W?"sx-tall":"";
+    var x=c.getContext("2d");
+    x.fillStyle="#111";x.fillRect(0,0,W,H);
+    var src=img||sample;
+    var sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
+    var scale=sxV(root,"szFit")==="fit"?Math.min(W/sw,H/sh):Math.max(W/sw,H/sh);
+    var dw=sw*scale,dh=sh*scale;
+    x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
+    var data=activeZones();
+    data.zones.forEach(function(z){
+      x.fillStyle="rgba(220,38,38,.42)";
+      x.fillRect(z[0]*W,z[1]*H,z[2]*W,z[3]*H);
+      x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=1.5;
+      x.strokeRect(z[0]*W+1,z[1]*H+1,z[2]*W-2,z[3]*H-2);
+    });
+    if($("#szGrid",root).checked){
+      x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=1;
+      [1/3,2/3].forEach(function(f){
+        x.beginPath();x.moveTo(W*f,0);x.lineTo(W*f,H);x.stroke();
+        x.beginPath();x.moveTo(0,H*f);x.lineTo(W,H*f);x.stroke();
+      });
+    }
+    var safe=safeRect(data.zones);
+    x.strokeStyle="#a3e635";x.lineWidth=4;x.setLineDash([14,9]);
+    x.strokeRect(safe[0]*W,safe[1]*H,safe[2]*W,safe[3]*H);
+    x.setLineDash([]);
+    x.fillStyle="#a3e635";x.font="800 "+Math.max(15,W*0.032)+"px system-ui,sans-serif";x.textAlign="left";
+    x.fillText("SAFE",safe[0]*W+10,safe[1]*H+Math.max(22,W*0.045));
+    if($("#szLabels",root).checked){
+      var seen={};
+      x.font="700 "+Math.max(12,W*0.026)+"px system-ui,sans-serif";
+      data.zones.forEach(function(z){
+        if(seen[z[4]])return;seen[z[4]]=1;
+        var tx=z[0]*W+10,ty=z[1]*H+Math.max(20,z[3]*H*0.55);
+        x.fillStyle="rgba(0,0,0,.72)";
+        var label=z[4],tw=x.measureText(label).width;
+        if(tx+tw+16>W)tx=Math.max(6,W-tw-18);
+        x.fillRect(tx-6,ty-Math.max(16,W*0.034),tw+12,Math.max(22,W*0.044));
+        x.fillStyle="#fff";x.fillText(label,tx,ty);
+      });
+    }
+    if($("#szButtons",root).checked&&data.rail&&data.rail.length){
+      data.rail.forEach(function(r){
+        var cx=W*0.925,cy=H*r[1],rad=W*0.058;
+        x.fillStyle="rgba(0,0,0,.55)";x.beginPath();x.arc(cx,cy,rad,0,7);x.fill();
+        x.fillStyle="#fff";x.font=(rad*1.05)+"px system-ui,sans-serif";x.textAlign="center";
+        x.fillText(r[0],cx,cy+rad*0.36);x.textAlign="left";
+      });
+    }
+    var outW=d[2],outH=d[3];
+    var covered=0;
+    data.zones.forEach(function(z){covered+=z[2]*z[3]});
+    $("#szVerdict",root).innerHTML=sxVerdict("good",
+      "<b>Keep faces, text and subtitles inside the green dashed box.</b> On "+esc(data.name)
+      +" that box is about <b>"+sxFmt(Math.round(safe[2]*outW))+" × "+sxFmt(Math.round(safe[3]*outH))+" px</b> of a "
+      +sxFmt(outW)+" × "+sxFmt(outH)+" frame, starting "+sxFmt(Math.round(safe[1]*outH))+" px from the top.");
+    $("#szOut",root).innerHTML=b4Kv([
+      ["Frame",sxFmt(outW)+" × "+sxFmt(outH)+" px"],
+      ["Safe box",sxFmt(Math.round(safe[2]*outW))+" × "+sxFmt(Math.round(safe[3]*outH))+" px"],
+      ["Safe top edge",sxFmt(Math.round(safe[1]*outH))+" px"],
+      ["Safe bottom edge",sxFmt(Math.round((safe[1]+safe[3])*outH))+" px"],
+      ["Keep clear on right",sxFmt(Math.round(outW*(1-safe[0]-safe[2])))+" px"],
+      ["Image",img?((img.naturalWidth)+" × "+img.naturalHeight+" px"):"Sample frame"]
+    ]);
+  }
+  wireDropzone(root,"szDrop",function(file){
+    loadImage(file).then(function(r){
+      img=r.img;
+      $("#szStatus",root).textContent="✓ "+file.name+" ("+r.width+" × "+r.height+" px) — drawn locally, never uploaded.";
+      draw();
+    }).catch(function(e){$("#szStatus",root).textContent="✗ "+e.message});
+  });
+  $("#szSample",root).addEventListener("click",function(){
+    img=null;$("#szStatus",root).textContent="Showing the sample frame again.";draw();
+  });
+  $("#szDownload",root).addEventListener("click",function(){
+    $("#szCanvas",root).toBlob(function(b){
+      if(b)downloadBlob(b,"toolspy-safe-zones.png");
+    },"image/png");
+  });
+  sxWire(root,["szFormat","szApp","szFit","szButtons","szLabels","szGrid"],draw);
+};
+
+var SX_NICHES=[
+  ["finance","Finance & investing",15,40,35],
+  ["business","Business, SaaS & marketing",12,35,40],
+  ["tech","Tech & AI tools",8,22,30],
+  ["education","Education & how-to",6,18,22],
+  ["home","DIY, home & tools",5,15,20],
+  ["fitness","Health & fitness",5,14,20],
+  ["beauty","Beauty & fashion",4,12,18],
+  ["travel","Travel",4,12,18],
+  ["cooking","Cooking & food",4,11,16],
+  ["facts","Faceless facts & stories",2,7,12],
+  ["gaming","Gaming",2,7,12],
+  ["entertainment","Entertainment & comedy",2,6,10],
+  ["family","Family & lifestyle",2,7,12],
+  ["music","Music",1,4,8]
+];
+BUILDERS["rpm-sponsorship-estimator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · Channel and format</h3>'
+    +'<div class="sx-3cols">'
+    +sxSelect("rpmFormat","Format",[["long","Long-form video"],["shorts","YouTube Shorts"],["tiktok","TikTok (qualified views)"],["reels","Reels / sponsorship only"]],"long")
+    +sxSelect("rpmNiche","Niche",SX_NICHES.map(function(n){return [n[0],n[1]]}),"tech")
+    +'<div><label class="flabel" for="rpmSym">Currency</label>'+b4Sym("rpmSym")+"</div></div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("rpmViews","Views per month",250000,' min="0" step="1000"')
+    +b4Field("rpmVideos","Videos per month",8,' min="1" step="1"')
+    +sxSelect("rpmDeal","Sponsorship type",[["0.4","Shoutout / mention"],["1","60–90s integration"],["2.5","Dedicated video"]],"1")
+    +"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("rpmLow","RPM low (per 1,000 views)",8,' min="0" step="0.01"')
+    +b4Field("rpmHigh","RPM high (per 1,000 views)",22,' min="0" step="0.01"')
+    +b4Field("rpmCpm","Sponsor rate per 1,000 views",30,' min="0" step="1"')
+    +"</div>"
+    +'<p class="status">Changing the niche or format fills in typical ranges. They are starting points, not promises — replace them with your own dashboard numbers as soon as you have them.</p>'
+    +'<div id="rpmVerdict"></div><div class="kv" id="rpmOut" style="margin-top:16px"></div><div id="rpmTable"></div>'
+    +'<p class="status">RPM moves a lot with audience location, viewer age, video length, season and how many views are actually monetised. Short-form ad money is small by design; for most short-form creators the sponsorship, affiliate and product side is where the real income sits.</p></div>';
+  function applyPreset(){
+    var n=SX_NICHES.filter(function(x){return x[0]===sxV(root,"rpmNiche")})[0]||SX_NICHES[2];
+    var f=sxV(root,"rpmFormat"),low,high;
+    if(f==="shorts"){low=Math.max(0.02,n[2]*0.004);high=Math.max(0.05,n[3]*0.005)}
+    else if(f==="tiktok"){low=0.4;high=1.0}
+    else if(f==="reels"){low=0;high=0}
+    else{low=n[2];high=n[3]}
+    $("#rpmLow",root).value=Number(low.toFixed(3));
+    $("#rpmHigh",root).value=Number(high.toFixed(3));
+    $("#rpmCpm",root).value=f==="long"?n[4]:Math.round(n[4]*0.45);
+    calc();
+  }
+  function calc(){
+    var sym=sxV(root,"rpmSym"),f=sxV(root,"rpmFormat");
+    var r=SX_MATH.rpmEstimate({monthlyViews:sxN(root,"rpmViews"),videos:sxN(root,"rpmVideos"),
+      rpmLow:sxN(root,"rpmLow"),rpmHigh:sxN(root,"rpmHigh"),
+      sponsorCpm:sxN(root,"rpmCpm"),integrationMult:parseFloat(sxV(root,"rpmDeal"))||1});
+    var ads=f==="reels"
+      ?"<b>Plan on sponsorship, not ad revenue.</b> Reels bonus programmes come and go, so this estimate counts ad money as zero and prices the brand deal instead."
+      :"<b>About "+sxMoney(r.adLow,sym)+" – "+sxMoney(r.adHigh,sym)+" a month from ads</b> at "+sxFmt(sxN(root,"rpmViews"))+" views, before tax. ";
+    $("#rpmVerdict",root).innerHTML=sxVerdict("good",ads
+      +" A fair asking price for the sponsorship you picked is around <b>"+sxMoney(r.sponsorMid,sym)+"</b> per video ("
+      +sxMoney(r.sponsorLow,sym)+" – "+sxMoney(r.sponsorHigh,sym)+" depending on usage rights, revisions and how well the brand fits).");
+    $("#rpmOut",root).innerHTML=b4Kv([
+      ["Ad revenue / month",sxMoney(r.adLow,sym)+" – "+sxMoney(r.adHigh,sym)],
+      ["Ad revenue / year",sxMoney(r.adYearLow,sym)+" – "+sxMoney(r.adYearHigh,sym)],
+      ["Ads per video",sxMoney(r.perVideoLow,sym)+" – "+sxMoney(r.perVideoHigh,sym)],
+      ["Average views / video",sxFmt(Math.round(r.avgViews))],
+      ["Sponsorship ask",sxMoney(r.sponsorMid,sym)],
+      ["Dedicated video",sxMoney(r.sponsorDedicated,sym)],
+      ["4-video package (−15%)",sxMoney(r.sponsorPackage4,sym)],
+      ["Ads + 1 sponsor / month",sxMoney(r.adLow+r.sponsorLow,sym)+" – "+sxMoney(r.adHigh+r.sponsorHigh,sym)]
+    ]);
+    var rows=[10000,50000,100000,500000,1000000,5000000].map(function(v){
+      return [sxFmt(v),sxMoney(v/1000*sxN(root,"rpmLow"),sym)+" – "+sxMoney(v/1000*sxN(root,"rpmHigh"),sym),
+        sxMoney(v/1000*sxN(root,"rpmCpm"),sym)];
+    });
+    $("#rpmTable",root).innerHTML='<h4 style="margin:20px 0 0;font-size:15px">What views are worth at these rates</h4>'
+      +sxTable(["Views","Ad revenue","One integration at that view count"],rows)
+      +'<div class="sx-formula">ad revenue = views ÷ 1,000 × RPM<br>sponsorship = average views per video ÷ 1,000 × rate × deal type</div>';
+  }
+  ["rpmFormat","rpmNiche"].forEach(function(id){$("#"+id,root).addEventListener("change",applyPreset)});
+  sxWire(root,["rpmSym","rpmViews","rpmVideos","rpmDeal","rpmLow","rpmHigh","rpmCpm"],calc);
+};
+
+
+/* ---------- pro suites: Freelancer Pricing Suite ---------- */
+BUILDERS["freelance-rate-calculator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · What the work has to pay for</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("frTake","Take-home pay you want / month",3000,' min="0"')
+    +b4Field("frExpenses","Business expenses / month",300,' min="0"')
+    +'<div><label class="flabel" for="frSym">Currency</label>'+b4Sym("frSym")+"</div></div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("frTax","Tax reserve (% of revenue)",20,' min="0" max="80"')
+    +b4Field("frProfit","Profit margin (%)",10,' min="0" max="80"')
+    +b4Field("frWeeksOff","Weeks off per year",4,' min="0" max="40"')
+    +"</div>"
+    +'<h3 style="margin-top:24px">2 · How much of your week is actually billable</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("frBillable","Billable hours / week",25,' min="1" max="80"')
+    +b4Field("frUnpaid","Unpaid hours / week (admin, sales)",10,' min="0" max="60"')
+    +b4Field("frProjectHours","Example project (hours)",20,' min="0"')
+    +"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("frBuffer","Project buffer for revisions (%)",15,' min="0" max="100"')
+    +'<p class="status" style="margin:22px 0 0">Most solo freelancers bill 20–30 hours in a 40-hour week. Pricing as if every hour were billable is the usual reason a busy month still feels broke.</p></div>'
+    +'<div id="frVerdict"></div><div class="kv" id="frOut" style="margin-top:16px"></div><div id="frTable"></div></div>';
+  function calc(){
+    var sym=sxV(root,"frSym");
+    var tax=sxN(root,"frTax"),profit=sxN(root,"frProfit");
+    if(tax+profit>=90){
+      $("#frVerdict",root).innerHTML=sxVerdict("bad","<b>Tax plus profit cannot take 90% or more of revenue.</b> Lower one of them — together they are the share you set aside before paying yourself.");
+      $("#frOut",root).innerHTML="";$("#frTable",root).innerHTML="";return;
+    }
+    var r=SX_MATH.freelanceRate({takeHomeMonthly:sxN(root,"frTake"),expensesMonthly:sxN(root,"frExpenses"),
+      taxPct:tax,profitPct:profit,weeksOff:sxN(root,"frWeeksOff"),
+      billableWeek:sxN(root,"frBillable"),unpaidWeek:sxN(root,"frUnpaid"),
+      projectHours:sxN(root,"frProjectHours"),bufferPct:sxN(root,"frBuffer")});
+    var rounded=Math.ceil(r.hourly/5)*5;
+    $("#frVerdict",root).innerHTML=sxVerdict("good",
+      "<b>Charge at least "+sxMoney(r.hourly,sym)+" per billable hour — quote "+sxMoney(rounded,sym)+" and you have a little room to negotiate.</b> "
+      +"That means invoicing about "+sxMoney(r.revenueMonth,sym)+" a month across "+sxFmt(r.billableYear)+" billable hours a year, which covers your pay, expenses, a "
+      +tax+"% tax reserve and "+profit+"% profit.");
+    $("#frOut",root).innerHTML=b4Kv([
+      ["Minimum hourly rate",sxMoney(r.hourly,sym)],
+      ["Quote this (rounded)",sxMoney(rounded,sym)],
+      ["Day rate (8 billable hrs)",sxMoney(r.dayRate,sym)],
+      ["Revenue needed / month",sxMoney(r.revenueMonth,sym)],
+      ["Revenue needed / year",sxMoney(r.revenueYear,sym)],
+      ["Billable hours / year",sxFmt(r.billableYear)+" ("+r.weeks+" weeks)"],
+      ["Unpaid hours / year",sxFmt(r.unpaidYear)],
+      ["True rate incl. unpaid time",sxMoney(r.effective,sym)+"/hr"],
+      ["Tax reserve / year",sxMoney(r.taxReserve,sym)],
+      ["Profit / year",sxMoney(r.profit,sym)],
+      ["Example project ("+sxN(root,"frProjectHours")+"h + buffer)",sxMoney(r.project,sym)],
+      ["Rush project (+25%)",sxMoney(r.project*1.25,sym)]
+    ]);
+    var rows=[15,20,25,30,35,40].map(function(h){
+      var x=SX_MATH.freelanceRate({takeHomeMonthly:sxN(root,"frTake"),expensesMonthly:sxN(root,"frExpenses"),
+        taxPct:tax,profitPct:profit,weeksOff:sxN(root,"frWeeksOff"),billableWeek:h,
+        unpaidWeek:sxN(root,"frUnpaid"),projectHours:0,bufferPct:0});
+      return [h+" hrs/week"+(h===sxN(root,"frBillable")?" ← you":""),"<b>"+sxMoney(x.hourly,sym)+"</b>",sxMoney(x.dayRate,sym)];
+    });
+    $("#frTable",root).innerHTML='<h4 style="margin:20px 0 0;font-size:15px">Why billable hours change everything</h4>'
+      +sxTable(["Billable time","Hourly rate needed","Day rate"],rows)
+      +'<div class="sx-formula">revenue = (take-home + expenses) ÷ (1 − tax% − profit%)<br>'
+      +"hourly = revenue ÷ (billable hours per week × "+r.weeks+" working weeks)</div>"
+      +'<p class="status">This is a floor, not a market rate. If clients in your niche happily pay more, charge more — and if this number looks impossible, the honest levers are more billable hours, lower expenses, or a higher-value offer, not quietly skipping the tax reserve.</p>';
+  }
+  sxWire(root,["frTake","frExpenses","frSym","frTax","frProfit","frWeeksOff","frBillable","frUnpaid","frProjectHours","frBuffer"],calc);
+};
+
+BUILDERS["late-fee-retainer-calculator"]=function(root){
+  var today=new Date();
+  var due=new Date(today.getTime()-24*86400000);
+  root.innerHTML='<div class="panel"><h3>1 · Late fee on an overdue invoice</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("lfAmount","Invoice amount",2000,' min="0"')
+    +sxDate("lfDue","Due date",b4Iso(due))
+    +sxDate("lfAsOf","Paid on / today",b4Iso(today))+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("lfRate","Late fee (% per month)",1.5,' min="0" step="0.1"')
+    +b4Field("lfFlat","Flat late fee (optional)",25,' min="0"')
+    +b4Field("lfGrace","Grace period (days)",5,' min="0" step="1"')+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +sxSelect("lfMethod","How the fee builds up",[["prorated","Prorated by the day (fairest)"],["started","Full fee for each month started"]],"prorated")
+    +'<div><label class="flabel" for="lfSym">Currency</label>'+b4Sym("lfSym")+"</div></div>"
+    +'<div id="lfVerdict"></div><div class="kv" id="lfOut" style="margin-top:16px"></div>'
+    +'<h4 style="margin:20px 0 6px;font-size:15px">Clause to paste into your contract or invoice</h4>'
+    +'<div class="find"><span id="lfClause"></span></div>'
+    +'<div class="row mt"><button class="btn" id="lfCopy">📋 Copy clause</button></div>'
+    +'<p class="status">Only charge a late fee you agreed in writing before the work started, and check the maximum your local rules allow. This calculator does the maths; it is not legal advice.</p></div>'
+    +'<div class="panel"><h3>2 · Retainer discount</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("rtHours","Hours included / month",20,' min="1"')
+    +b4Field("rtRate","Your standard hourly rate",75,' min="0"')
+    +b4Field("rtDiscount","Retainer discount (%)",12,' min="0" max="60"')+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("rtMonths","Commitment (months)",6,' min="1" step="1"')
+    +b4Field("rtOverageHours","Typical extra hours / month",4,' min="0"')+"</div>"
+    +'<div id="rtVerdict"></div><div class="kv" id="rtOut" style="margin-top:16px"></div><div id="rtTable"></div></div>';
+  function calc(){
+    var sym=sxV(root,"lfSym");
+    var dueD=SX_MATH.parseISO(sxV(root,"lfDue")),asOf=SX_MATH.parseISO(sxV(root,"lfAsOf"));
+    var daysLate=dueD&&asOf?Math.round((asOf-dueD)/86400000):0;
+    var r=SX_MATH.lateFee({amount:sxN(root,"lfAmount"),daysLate:daysLate,
+      monthlyPct:sxN(root,"lfRate"),flatFee:sxN(root,"lfFlat"),
+      graceDays:sxN(root,"lfGrace"),method:sxV(root,"lfMethod")});
+    $("#lfVerdict",root).innerHTML=daysLate<=0
+      ?sxVerdict("good","<b>Not overdue.</b> The payment date is on or before the due date, so no fee applies.")
+      :r.chargeableDays<=0
+      ?sxVerdict("warn","<b>"+daysLate+" days late, but still inside the "+sxN(root,"lfGrace")+"-day grace period.</b> A friendly reminder now is worth more than a fee later.")
+      :sxVerdict("warn","<b>"+daysLate+" days late — the fee is "+sxMoney(r.fee,sym)+", so "+sxMoney(r.total,sym)+" is now due.</b> "
+        +"That is "+sxMoney(r.interest,sym)+" of interest on "+r.chargeableDays+" chargeable days"
+        +(r.flat?" plus a "+sxMoney(r.flat,sym)+" flat fee":"")+", growing by about "+sxMoney(r.perDay,sym)+" a day.");
+    $("#lfOut",root).innerHTML=b4Kv([
+      ["Days late",sxFmt(Math.max(0,daysLate))],
+      ["Chargeable days",sxFmt(r.chargeableDays)],
+      ["Interest",sxMoney(r.interest,sym)],
+      ["Flat fee",sxMoney(r.flat,sym)],
+      ["Total late fee",sxMoney(r.fee,sym)],
+      ["Now due",sxMoney(r.total,sym)],
+      ["Effective yearly rate",(sxN(root,"lfRate")*12).toFixed(1)+"%"],
+      ["Fee after 60 more days",sxMoney(SX_MATH.lateFee({amount:sxN(root,"lfAmount"),daysLate:daysLate+60,monthlyPct:sxN(root,"lfRate"),flatFee:sxN(root,"lfFlat"),graceDays:sxN(root,"lfGrace"),method:sxV(root,"lfMethod")}).total,sym)]
+    ]);
+    $("#lfClause",root).textContent="Invoices are due on the date shown. Amounts still unpaid "
+      +sxN(root,"lfGrace")+" days after the due date accrue a late fee of "+sxN(root,"lfRate")
+      +"% per month"+(sxV(root,"lfMethod")==="started"?" or part of a month":", calculated daily")
+      +(sxN(root,"lfFlat")?", plus a "+sxMoney(sxN(root,"lfFlat"),sym)+" administration fee":"")
+      +", until the balance is paid in full. Work may pause while an invoice is overdue.";
+    var t=SX_MATH.retainer({hours:sxN(root,"rtHours"),rate:sxN(root,"rtRate"),
+      discountPct:sxN(root,"rtDiscount"),months:sxN(root,"rtMonths")});
+    var over=sxN(root,"rtOverageHours")*sxN(root,"rtRate");
+    $("#rtVerdict",root).innerHTML=sxVerdict("good",
+      "<b>Quote "+sxMoney(t.price,sym)+" a month for "+sxN(root,"rtHours")+" hours.</b> The client saves "
+      +sxMoney(t.savingMonth,sym)+" a month ("+sxMoney(t.savingTotal,sym)+" over "+sxN(root,"rtMonths")
+      +" months) and you trade that discount for income you can plan around. Your effective rate inside the retainer is "
+      +sxMoney(t.effectiveHourly,sym)+" an hour — keep overage at the full "+sxMoney(sxN(root,"rtRate"),sym)+", or the discount quietly becomes your new rate.");
+    $("#rtOut",root).innerHTML=b4Kv([
+      ["Retainer / month",sxMoney(t.price,sym)],
+      ["Same hours at full rate",sxMoney(t.normal,sym)],
+      ["Client saves / month",sxMoney(t.savingMonth,sym)],
+      ["Contract value",sxMoney(t.total,sym)],
+      ["Effective hourly",sxMoney(t.effectiveHourly,sym)],
+      ["Overage hourly",sxMoney(t.overage,sym)],
+      ["Typical month with extras",sxMoney(t.price+over,sym)],
+      ["Hours reserved",sxFmt(sxN(root,"rtHours")*sxN(root,"rtMonths"))]
+    ]);
+    $("#rtTable",root).innerHTML=sxTable(["Discount","Monthly retainer","Effective hourly","You give up / year"],
+      [0,5,10,12,15,20,25].map(function(d){
+        var x=SX_MATH.retainer({hours:sxN(root,"rtHours"),rate:sxN(root,"rtRate"),discountPct:d,months:12});
+        return [d+"%"+(d===sxN(root,"rtDiscount")?" ← you":""),"<b>"+sxMoney(x.price,sym)+"</b>",
+          sxMoney(x.effectiveHourly,sym),sxMoney(x.savingTotal,sym)];
+      }))
+      +'<p class="status">Decide in writing what happens to unused hours — expiring at month end protects you, rolling one month forward feels fairer to good clients. Either way, say it before the first invoice.</p>';
+  }
+  sxCopyBtn(root,"lfCopy",function(){return $("#lfClause",root).textContent},"Clause copied ✓");
+  sxWire(root,["lfAmount","lfDue","lfAsOf","lfRate","lfFlat","lfGrace","lfMethod","lfSym","rtHours","rtRate","rtDiscount","rtMonths","rtOverageHours"],calc);
+};
+
+var SX_GATEWAYS=[
+  ["paypal","PayPal — goods & services",2.99,0.49,"The standard commercial rate. Personal payments between friends are different, and using them for client work can get an account limited."],
+  ["paypal-cross","PayPal — cross-border client",4.49,0.49,"Standard rate plus the cross-border fee. Currency conversion usually costs extra on top."],
+  ["payoneer-card","Payoneer — client pays by card",3.00,0,"Card payments into a Payoneer account. Withdrawing to a bank can add its own fee."],
+  ["payoneer-bank","Payoneer — client pays by bank debit",1.00,0,"Cheaper than card, but the client has to be willing to pay from their bank."],
+  ["wise","Wise — receive and convert",0.60,0,"A typical mid-market conversion cost. The real percentage depends on the currency pair, so check the quote."],
+  ["stripe","Stripe — card payment",2.90,0.30,"The common online card rate; international cards and conversion usually add more."],
+  ["custom","Custom — type your own fees",2.00,0,"Use the exact percentage and fixed fee from your own account."]
+];
+BUILDERS["gateway-fee-reverse-calculator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>What to charge so the exact amount lands in your account</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("gwNet","Amount you want to receive",1000,' min="0"')
+    +sxSelect("gwPreset","Payment service",SX_GATEWAYS.map(function(g){return [g[0],g[1]]}),"paypal")
+    +'<div><label class="flabel" for="gwSym">Currency</label>'+b4Sym("gwSym")+"</div></div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("gwPct","Percentage fee (%)",2.99,' min="0" step="0.01"')
+    +b4Field("gwFixed","Fixed fee per payment",0.49,' min="0" step="0.01"')
+    +b4Field("gwExtra","Conversion / withdrawal (%)",0,' min="0" step="0.1"')+"</div>"
+    +'<p class="status" id="gwNote"></p>'
+    +'<div id="gwVerdict"></div><div class="kv" id="gwOut" style="margin-top:16px"></div>'
+    +'<div class="row mt"><button class="btn" id="gwCopy">📋 Copy invoice line</button></div>'
+    +'<div id="gwTable"></div>'
+    +'<p class="status">Fees change and differ by account, currency and how the client pays, so treat the presets as typical starting points and edit the numbers to match your last real payment. Some services and marketplaces do not allow passing the fee to the client as a separate line — building it into your price is usually the safer route.</p></div>';
+  var last=null;
+  function calc(){
+    var sym=sxV(root,"gwSym"),net=sxN(root,"gwNet");
+    var g=SX_GATEWAYS.filter(function(x){return x[0]===sxV(root,"gwPreset")})[0];
+    $("#gwNote",root).textContent=g?g[4]:"";
+    var r=SX_MATH.gatewayReverse(net,sxN(root,"gwPct"),sxN(root,"gwFixed"),sxN(root,"gwExtra"));
+    last=r;
+    var naive=net*(1+r.totalPct/100)+sxN(root,"gwFixed");
+    var naiveNet=naive-naive*r.totalPct/100-sxN(root,"gwFixed");
+    $("#gwVerdict",root).innerHTML=sxVerdict("good",
+      "<b>Invoice "+sxMoney(r.charge,sym)+" and "+sxMoney(net,sym)+" lands in your account.</b> "
+      +"The fee takes "+sxMoney(r.fee,sym)+". Simply adding "+r.totalPct.toFixed(2)+"% on top would leave you "
+      +sxMoney(Math.max(0,net-naiveNet),sym)+" short, because the percentage is charged on the bigger amount too.");
+    $("#gwOut",root).innerHTML=b4Kv([
+      ["Charge the client",sxMoney(r.charge,sym)],
+      ["You receive",sxMoney(r.check,sym)],
+      ["Total fees",sxMoney(r.fee,sym)],
+      ["Fees as % of invoice",r.charge?(r.fee/r.charge*100).toFixed(2)+"%":"—"],
+      ["If you invoiced "+sxMoney(net,sym),sxMoney(net-net*r.totalPct/100-sxN(root,"gwFixed"),sym)+" received"],
+      ["You would lose",sxMoney(net-(net-net*r.totalPct/100-sxN(root,"gwFixed")),sym)]
+    ]);
+    $("#gwTable",root).innerHTML='<h4 style="margin:20px 0 0;font-size:15px">Same '+sxMoney(net,sym)+' through every service</h4>'
+      +sxTable(["Service","Typical fee","Invoice this","Fees taken"],
+        SX_GATEWAYS.filter(function(x){return x[0]!=="custom"}).map(function(x){
+          var y=SX_MATH.gatewayReverse(net,x[2],x[3],0);
+          return [esc(x[1])+(x[0]===sxV(root,"gwPreset")?" ← selected":""),
+            x[2].toFixed(2)+"%"+(x[3]?" + "+sxMoney(x[3],sym):""),
+            "<b>"+sxMoney(y.charge,sym)+"</b>",sxMoney(y.fee,sym)];
+        }))
+      +'<div class="sx-formula">charge = (amount you want + fixed fee) ÷ (1 − total percentage)<br>'
+      +"("+sxFmt(net,2)+" + "+sxFmt(sxN(root,"gwFixed"),2)+") ÷ (1 − "+(r.totalPct/100).toFixed(4)+") = "+sxFmt(r.charge,2)+"</div>";
+  }
+  $("#gwPreset",root).addEventListener("change",function(){
+    var g=SX_GATEWAYS.filter(function(x){return x[0]===sxV(root,"gwPreset")})[0];
+    if(g){$("#gwPct",root).value=g[2];$("#gwFixed",root).value=g[3]}
+    calc();
+  });
+  sxCopyBtn(root,"gwCopy",function(){
+    if(!last)return "";
+    var sym=sxV(root,"gwSym");
+    return "Total due: "+sxMoney(last.charge,sym)+" (includes "+sxMoney(last.fee,sym)+" payment processing, so "+sxMoney(sxN(root,"gwNet"),sym)+" is received in full).";
+  },"Invoice line copied ✓");
+  sxWire(root,["gwNet","gwSym","gwPct","gwFixed","gwExtra"],calc);
+};
+
+
+/* ---------- pro suites: E-Commerce & Print-on-Demand Lab ---------- */
+var SX_PLATFORMS=[
+  ["etsy","Etsy",9.5,0.45,"6.5% transaction + about 3% payment processing, plus the payment fixed fee and listing fee. Regulatory and currency fees can add more."],
+  ["shopify","Shopify / your own store",2.9,0.30,"Card processing only. Add your monthly plan and apps into “other cost per order” if you want the true picture."],
+  ["amazon","Amazon (typical referral fee)",15,0,"Referral fees vary by category, and fulfilment is separate — put fulfilment in shipping or other cost."],
+  ["ebay","eBay",13.25,0.40,"A typical final-value fee for many categories. Check your category, because the percentage moves."],
+  ["pod","Print-on-demand marketplace",0,0,"The platform usually keeps everything above your base price, so set the product cost to the base price and fees to zero."],
+  ["custom","Custom fees",5,0,"Type the exact percentage and fixed fee from a real payout statement."]
+];
+BUILDERS["profit-margin-roas-calculator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · One order, honestly</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("pmPrice","Selling price",29.99,' min="0" step="0.01"')
+    +b4Field("pmCogs","Product cost (COGS)",9.00,' min="0" step="0.01"')
+    +'<div><label class="flabel" for="pmSym">Currency</label>'+b4Sym("pmSym")+"</div></div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("pmShipCost","Shipping you pay",4.50,' min="0" step="0.01"')
+    +b4Field("pmShipCharged","Shipping buyer pays",0,' min="0" step="0.01"')
+    +b4Field("pmOther","Other cost / order (packaging, apps)",0.60,' min="0" step="0.01"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +sxSelect("pmPlatform","Where you sell",SX_PLATFORMS.map(function(p){return [p[0],p[1]]}),"etsy")
+    +b4Field("pmFeePct","Platform + payment fees (%)",9.5,' min="0" step="0.1"')
+    +b4Field("pmFeeFixed","Fixed fees / order",0.45,' min="0" step="0.01"')+"</div>"
+    +'<p class="status" id="pmNote"></p>'
+    +'<h3 style="margin-top:24px">2 · Discounts, returns and ads</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("pmDiscount","Typical discount (%)",10,' min="0" max="90"')
+    +b4Field("pmReturns","Return / refund rate (%)",4,' min="0" max="60"')
+    +b4Field("pmConversion","Ad conversion rate (%)",2.5,' min="0" step="0.1"')+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("pmDesired","Profit you want to keep / order",4,' min="0" step="0.50"')
+    +b4Field("pmGoal","Monthly profit goal",2000,' min="0"')+"</div>"
+    +'<div id="pmVerdict"></div><div class="kv" id="pmOut" style="margin-top:16px"></div><div id="pmTable"></div>'
+    +'<p class="status">A returned order is counted as refunded revenue with the product and outbound shipping lost, and platform fees assumed refunded. If you can resell returns, lower the return rate to match what really happens.</p></div>';
+  function calc(){
+    var sym=sxV(root,"pmSym");
+    var p=SX_PLATFORMS.filter(function(x){return x[0]===sxV(root,"pmPlatform")})[0];
+    $("#pmNote",root).textContent=p?p[4]:"";
+    var o={price:sxN(root,"pmPrice"),cogs:sxN(root,"pmCogs"),shipCost:sxN(root,"pmShipCost"),
+      shipCharged:sxN(root,"pmShipCharged"),otherCost:sxN(root,"pmOther"),
+      feePct:sxN(root,"pmFeePct"),feeFixed:sxN(root,"pmFeeFixed"),
+      discountPct:sxN(root,"pmDiscount"),returnPct:sxN(root,"pmReturns"),
+      conversionPct:sxN(root,"pmConversion"),desiredProfit:sxN(root,"pmDesired"),
+      monthlyGoal:sxN(root,"pmGoal")};
+    var r=SX_MATH.profitRoas(o);
+    if(r.expected<=0){
+      $("#pmVerdict",root).innerHTML=sxVerdict("bad",
+        "<b>This product loses "+sxMoney(-r.expected,sym)+" per order before you spend anything on ads.</b> "
+        +"No ROAS can save it at this price — raise the price, cut the product or shipping cost, or drop the discount first.");
+    }else{
+      $("#pmVerdict",root).innerHTML=sxVerdict(r.margin>=20?"good":"warn",
+        "<b>You keep "+sxMoney(r.expected,sym)+" per order ("+r.margin.toFixed(1)+"% margin), so ads break even at "
+        +r.breakEvenRoas.toFixed(2)+"× ROAS.</b> Spend more than "+sxMoney(r.maxCpa,sym)
+        +" to win one order and the sale costs you money. To still keep "+sxMoney(o.desiredProfit,sym)
+        +" per order, aim for "+(isFinite(r.targetRoas)?r.targetRoas.toFixed(2)+"× ROAS":"a ROAS this price cannot reach")+".");
+    }
+    $("#pmOut",root).innerHTML=b4Kv([
+      ["Revenue per order",sxMoney(r.revenue,sym)],
+      ["Platform fees",sxMoney(r.fees,sym)],
+      ["Product + shipping + other",sxMoney(r.costs,sym)],
+      ["Profit before returns",sxMoney(r.profit,sym)],
+      ["Real profit / order",sxMoney(r.expected,sym)],
+      ["Margin",r.margin.toFixed(1)+"%"],
+      ["Break-even ROAS",isFinite(r.breakEvenRoas)?r.breakEvenRoas.toFixed(2)+"×":"Never"],
+      ["Max ad spend / order",sxMoney(Math.max(0,r.maxCpa),sym)],
+      ["Max cost per click",sxMoney(r.maxCpc,sym)],
+      ["ROAS for your profit target",isFinite(r.targetRoas)?r.targetRoas.toFixed(2)+"×":"Not reachable"],
+      ["Orders for monthly goal",r.ordersForGoal?sxFmt(r.ordersForGoal)+" ("+sxFmt(Math.ceil(r.ordersForGoal/30))+"/day)":"—"],
+      ["Markup on costs",r.markup.toFixed(0)+"%"]
+    ]);
+    var rows=[-20,-10,0,10,20,30].map(function(d){
+      var x=SX_MATH.profitRoas(Object.assign({},o,{price:o.price*(1+d/100)}));
+      return [(d>0?"+":"")+d+"%"+(d===0?" ← now":""),sxMoney(o.price*(1+d/100),sym),
+        "<b>"+sxMoney(x.expected,sym)+"</b>",x.margin.toFixed(1)+"%",
+        isFinite(x.breakEvenRoas)?x.breakEvenRoas.toFixed(2)+"×":"—"];
+    });
+    $("#pmTable",root).innerHTML='<h4 style="margin:20px 0 0;font-size:15px">What a price change really does</h4>'
+      +sxTable(["Price change","List price","Profit / order","Margin","Break-even ROAS"],rows)
+      +'<div class="sx-formula">break-even ROAS = revenue per order ÷ profit per order<br>'
+      +"max cost per click = profit per order × conversion rate</div>";
+  }
+  $("#pmPlatform",root).addEventListener("change",function(){
+    var p=SX_PLATFORMS.filter(function(x){return x[0]===sxV(root,"pmPlatform")})[0];
+    if(p){$("#pmFeePct",root).value=p[2];$("#pmFeeFixed",root).value=p[3]}
+    calc();
+  });
+  sxWire(root,["pmPrice","pmCogs","pmSym","pmShipCost","pmShipCharged","pmOther","pmFeePct","pmFeeFixed","pmDiscount","pmReturns","pmConversion","pmDesired","pmGoal"],calc);
+};
+
+var SX_KDP_PAPER=[
+  ["0.002252","Black ink · white paper",0.002252],
+  ["0.0025","Black ink · cream paper",0.0025],
+  ["0.00235","Black ink · groundwood",0.00235],
+  ["std-color","Standard colour · white paper",0.002252],
+  ["0.002347","Premium colour · white paper",0.002347]
+];
+var SX_KDP_TRIMS=[[5,8],[5.06,7.81],[5.5,8.5],[6,9],[6.14,9.21],[6.69,9.61],[7,10],[7.44,9.69],[7.5,9.25],[8,10],[8.25,6],[8.25,8.25],[8.5,8.5],[8.5,11]];
+BUILDERS["kdp-cover-calculator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>Paperback cover size, bleed included</h3>'
+    +'<div class="sx-3cols">'
+    +sxSelect("kdpTrim","Trim size",SX_KDP_TRIMS.map(function(t){
+        return [t[0]+"x"+t[1],t[0]+' × '+t[1]+' in'];
+      }).concat([["custom","Custom size…"]]),"6x9")
+    +b4Field("kdpPages","Page count (final interior)",300,' min="24" max="900" step="1"')
+    +sxSelect("kdpPaper","Ink and paper",SX_KDP_PAPER.map(function(p){return [p[0],p[1]]}),"0.0025")
+    +"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px" id="kdpCustom">'
+    +b4Field("kdpW","Trim width (in)",6,' min="1" step="0.01"')
+    +b4Field("kdpH","Trim height (in)",9,' min="1" step="0.01"')
+    +sxSelect("kdpDpi","Artwork resolution",[["300","300 DPI (KDP minimum)"],["600","600 DPI"]],"300")
+    +"</div>"
+    +'<div id="kdpVerdict"></div><div class="kv" id="kdpOut" style="margin-top:16px"></div>'
+    +'<div class="sx-diagram" id="kdpDiagram"></div>'
+    +'<div class="row mt"><button class="btn" id="kdpCopy">📋 Copy dimensions</button></div>'
+    +'<div id="kdpTable"></div>'
+    +'<p class="status">This follows the formula KDP publishes for paperbacks: bleed + back cover + spine + front cover + bleed, with 0.125 in of bleed and the per-page spine thickness for your paper. Hardcovers use a different case-wrap rule, so build those from KDP\'s own template. Before you print, download KDP\'s template for your exact book as the final check.</p></div>';
+  var last=null,lastIn=null;
+  function calc(){
+    var trim=sxV(root,"kdpTrim"),tw,th;
+    if(trim==="custom"){tw=sxN(root,"kdpW");th=sxN(root,"kdpH")}
+    else{
+      var parts=trim.split("x").map(Number);tw=parts[0];th=parts[1];
+      $("#kdpW",root).value=tw;$("#kdpH",root).value=th;
+    }
+    var paper=SX_KDP_PAPER.filter(function(p){return p[0]===sxV(root,"kdpPaper")})[0]||SX_KDP_PAPER[1];
+    var pages=Math.round(sxN(root,"kdpPages")),dpi=sxN(root,"kdpDpi")||300;
+    var r=SX_MATH.kdpCover({trimW:tw,trimH:th,pages:pages,factor:paper[2],dpi:dpi});
+    last=r;lastIn={tw:tw,th:th,pages:pages,paper:paper,dpi:dpi};
+    var warn=pages<24?" <b>KDP paperbacks start at 24 pages</b>, so this count will be rejected as it stands."
+      :pages>828?" <b>That is above the usual KDP page limit</b> — check the limit for your trim and paper before designing."
+      :!r.spineText?" At "+pages+" pages the spine is too thin for text: KDP needs at least 79 pages, so leave the spine blank or use a plain colour."
+      :" Spine text is allowed; keep it inside "+r.spineTextMax.toFixed(3)+" in so nothing wraps onto the covers.";
+    $("#kdpVerdict",root).innerHTML=sxVerdict(pages<24||pages>828?"bad":"good",
+      "<b>Make your cover "+r.width.toFixed(3)+" × "+r.height.toFixed(3)+" in ("+sxFmt(r.widthPx)+" × "+sxFmt(r.heightPx)+" px at "+dpi+" DPI).</b> "
+      +"The spine is "+r.spine.toFixed(4)+" in ("+r.spineMm.toFixed(1)+" mm, "+r.spinePx+" px) for "+pages+" pages on "+esc(paper[1].toLowerCase())+"."+warn);
+    $("#kdpOut",root).innerHTML=b4Kv([
+      ["Full cover (in)",r.width.toFixed(3)+" × "+r.height.toFixed(3)],
+      ["Full cover (px)",sxFmt(r.widthPx)+" × "+sxFmt(r.heightPx)],
+      ["Full cover (mm)",r.widthMm.toFixed(1)+" × "+r.heightMm.toFixed(1)],
+      ["Spine width",r.spine.toFixed(4)+" in · "+r.spineMm.toFixed(1)+" mm"],
+      ["Spine (px)",sxFmt(r.spinePx)+" px"],
+      ["Front cover only",sxFmt(r.frontPxW)+" × "+sxFmt(r.frontPxH)+" px"],
+      ["Bleed","0.125 in on every outside edge"],
+      ["Keep text inside trim","0.125 in or more"],
+      ["Spine text",r.spineText?"Allowed · max "+r.spineTextMax.toFixed(3)+" in":"Not allowed under 79 pages"],
+      ["Barcode box","2 × 1.2 in, lower right of back cover"],
+      ["eBook cover (separate)","1,600 × 2,560 px recommended"],
+      ["Ten more pages","+"+(10*paper[2]).toFixed(4)+" in of spine"]
+    ]);
+    /* To-scale diagram: bleed, back, spine, front, barcode box. */
+    var VW=720,scale=VW/r.width,VH=Math.max(150,r.height*scale);
+    var b=0.125*scale,back=tw*scale,sp=r.spine*scale;
+    var bcW=2*scale,bcH=1.2*scale;
+    function rect(x,y,w,h,fill,stroke,dash){
+      return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)
+        +'" height="'+Math.max(0,h).toFixed(1)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.5"'
+        +(dash?' stroke-dasharray="6 5"':"")+"/>";
+    }
+    function label(x,y,t,size,fill,anchor){
+      return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="'+(size||15)
+        +'" font-weight="700" fill="'+(fill||"var(--ink)")+'" text-anchor="'+(anchor||"middle")+'" font-family="system-ui,sans-serif">'+esc(t)+"</text>";
+    }
+    $("#kdpDiagram",root).innerHTML='<svg viewBox="0 0 '+VW+' '+(VH+34)+'" role="img" aria-label="Cover layout: back cover, spine and front cover with bleed">'
+      +rect(0,0,VW,VH,"rgba(220,38,38,.20)","#dc2626")
+      +rect(b,b,back,VH-2*b,"var(--surface)","var(--accent2)")
+      +rect(b+back,b,sp,VH-2*b,"rgba(163,230,53,.45)","var(--accent2)")
+      +rect(b+back+sp,b,back,VH-2*b,"var(--surface)","var(--accent2)")
+      +rect(b+0.125*scale,b+0.125*scale,back-0.25*scale,VH-2*b-0.25*scale,"none","var(--muted)",1)
+      +rect(b+back+sp+0.125*scale,b+0.125*scale,back-0.25*scale,VH-2*b-0.25*scale,"none","var(--muted)",1)
+      +rect(b+back-bcW-0.25*scale,VH-b-bcH-0.25*scale,bcW,bcH,"#fff","#111")
+      +label(b+back-bcW/2-0.25*scale,VH-b-bcH/2-0.25*scale+5,"BARCODE",12,"#111")
+      +label(b+back/2,VH/2,"BACK",17)
+      +label(b+back+sp+back/2,VH/2,"FRONT",17)
+      +(sp>26?'<text x="'+(b+back+sp/2).toFixed(1)+'" y="'+(VH/2).toFixed(1)+'" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="middle" font-family="system-ui,sans-serif" transform="rotate(90 '+(b+back+sp/2).toFixed(1)+' '+(VH/2).toFixed(1)+')">SPINE '+r.spine.toFixed(3)+' in</text>':"")
+      +label(VW/2,VH+24,r.width.toFixed(3)+" × "+r.height.toFixed(3)+" in  ·  pink = bleed that gets trimmed off  ·  dashed = keep text inside",13,"var(--muted)")
+      +"</svg>";
+    $("#kdpTable",root).innerHTML='<h4 style="margin:20px 0 0;font-size:15px">The same book on every paper</h4>'
+      +sxTable(["Ink and paper","Per page (in)","Spine","Full cover","Pixels at "+dpi+" DPI"],
+        SX_KDP_PAPER.map(function(p){
+          var x=SX_MATH.kdpCover({trimW:tw,trimH:th,pages:pages,factor:p[2],dpi:dpi});
+          return [esc(p[1])+(p[0]===sxV(root,"kdpPaper")?" ← yours":""),String(p[2]),
+            x.spine.toFixed(3)+" in","<b>"+x.width.toFixed(3)+" × "+x.height.toFixed(3)+" in</b>",
+            sxFmt(x.widthPx)+" × "+sxFmt(x.heightPx)];
+        }))
+      +'<div class="sx-formula">spine = '+pages+' pages × '+paper[2]+' in = '+r.spine.toFixed(4)+' in<br>'
+      +"width = 0.125 + "+tw+" + "+r.spine.toFixed(4)+" + "+tw+" + 0.125 = "+r.width.toFixed(3)+" in<br>"
+      +"height = 0.125 + "+th+" + 0.125 = "+r.height.toFixed(3)+" in</div>";
+  }
+  sxCopyBtn(root,"kdpCopy",function(){
+    if(!last)return "";
+    return "KDP paperback cover — "+lastIn.tw+" x "+lastIn.th+" in trim, "+lastIn.pages+" pages, "+lastIn.paper[1]
+      +"\nFull cover: "+last.width.toFixed(3)+" x "+last.height.toFixed(3)+" in ("+last.widthPx+" x "+last.heightPx+" px at "+lastIn.dpi+" DPI)"
+      +"\nSpine: "+last.spine.toFixed(4)+" in ("+last.spinePx+" px) · Bleed: 0.125 in · Front cover: "+last.frontPxW+" x "+last.frontPxH+" px"
+      +"\nSpine text: "+(last.spineText?"allowed, max "+last.spineTextMax.toFixed(3)+" in":"not allowed under 79 pages");
+  },"Dimensions copied ✓");
+  sxWire(root,["kdpTrim","kdpPages","kdpPaper","kdpW","kdpH","kdpDpi"],calc);
+};
+
+BUILDERS["sku-title-formatter"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · Clean SKUs for every variant</h3>'
+    +'<div class="sx-3cols">'+sxText("skuBrand","Brand","Nova")
+    +sxText("skuType","Product type","Mug")
+    +sxText("skuPrefix","Prefix override (optional)","")+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +sxText("skuColors","Colours / variants (comma separated)","Black, White, Sage")
+    +sxText("skuSizes","Sizes (comma separated)","11oz, 15oz")
+    +b4Field("skuStart","Start numbering at",1,' min="1" step="1"')+"</div>"
+    +'<div id="skuVerdict"></div><div id="skuTable"></div>'
+    +'<div class="row mt"><button class="btn" id="skuCopy">📋 Copy SKUs</button>'
+    +'<button class="btn primary" id="skuCsv">⬇ Download variant CSV</button></div></div>'
+    +'<div class="panel"><h3>2 · Product title that fits the marketplace</h3>'
+    +'<label class="flabel" for="skuTitle">Product title</label>'
+    +'<textarea class="inp" id="skuTitle" style="min-height:96px">Personalised Ceramic Coffee Mug 11oz — Custom Name Mug, Funny Gift for Dad, Birthday Gift, Dishwasher Safe Coffee Cup</textarea>'
+    +'<div class="row mt"><button class="btn sm" id="skuClean">Clean up title</button>'
+    +'<button class="btn sm" id="skuTitleCase">Title Case</button>'
+    +'<button class="btn sm" id="skuCopyTitle">📋 Copy title</button></div>'
+    +'<div class="kv" id="skuTitleOut" style="margin-top:16px"></div>'
+    +'<div class="sx-cards" id="skuLimits"></div>'
+    +'<p class="status">Title limits vary by category as well as by marketplace, and they do change — treat these as the common ceilings and check your category if a listing is rejected. Keyword stuffing reads badly to buyers and to search: say what it is, who it is for, and the one detail that matters.</p></div>';
+  var rows=[];
+  function list(id){
+    return sxV(root,id).split(",").map(function(s){return s.trim()}).filter(Boolean);
+  }
+  function calc(){
+    var colors=list("skuColors"),sizes=list("skuSizes");
+    if(!colors.length)colors=[""];
+    if(!sizes.length)sizes=[""];
+    var n=Math.max(1,Math.round(sxN(root,"skuStart")));
+    rows=[];
+    colors.forEach(function(c){
+      sizes.forEach(function(s){
+        rows.push({color:c,size:s,sku:SX_MATH.sku({brand:sxV(root,"skuBrand"),type:sxV(root,"skuType"),
+          prefix:sxV(root,"skuPrefix").trim(),color:c,size:s,sequence:n++})});
+      });
+    });
+    var dupes=rows.length-new Set(rows.map(function(r){return r.sku})).size;
+    $("#skuVerdict",root).innerHTML=sxVerdict(dupes?"bad":"good",
+      dupes?"<b>"+dupes+" duplicate SKU"+(dupes>1?"s":"")+".</b> Two variants shortened to the same code — give them more distinct names or set a prefix."
+      :"<b>"+rows.length+" variants, "+rows.length+" unique SKUs.</b> Brand, product, variant, size and a sequence number, in that order every time — so a warehouse, a spreadsheet and you at 2am all read them the same way.");
+    $("#skuTable",root).innerHTML=sxTable(["SKU","Variant","Size","Characters"],
+      rows.map(function(r){
+        return ['<span class="mono"><b>'+esc(r.sku)+"</b></span>",esc(r.color||"—"),esc(r.size||"—"),r.sku.length];
+      }));
+    var title=sxV(root,"skuTitle");
+    var words=title.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(w){return w.length>2});
+    var counts={};
+    words.forEach(function(w){counts[w]=(counts[w]||0)+1});
+    var repeated=Object.keys(counts).filter(function(w){return counts[w]>1})
+      .sort(function(a,b){return counts[b]-counts[a]});
+    var caps=(title.match(/\b[A-Z]{3,}\b/g)||[]).length;
+    $("#skuTitleOut",root).innerHTML=b4Kv([
+      ["Characters",sxFmt(title.length)],
+      ["Words",sxFmt(SX_MATH.words(title))],
+      ["Repeated words",repeated.length?repeated.map(function(w){return w+" ×"+counts[w]}).join(", "):"None ✓"],
+      ["SHOUTING words",caps?caps+" — most marketplaces dislike this":"None ✓"],
+      ["First 60 characters",title.slice(0,60)+(title.length>60?"…":"")]
+    ]);
+    var limits=[["Etsy",140,"Search weighs the opening words most, so lead with what the item is."],
+      ["eBay",140,"Item specifics carry the rest — do not cram everything into the title."],
+      ["Amazon",200,"Many categories cap lower than this, and brand-first order is expected."],
+      ["Shopify / your store",255,"Your store, your rules — but search engines clip around 60 characters."],
+      ["Pinterest pin title",100,"Write the benefit, not the catalogue entry."],
+      ["Google search result",60,"About what shows before the ellipsis."]];
+    $("#skuLimits",root).innerHTML=limits.map(function(l){
+      var over=title.length>l[1];
+      return '<div class="sx-limit"><h4>'+esc(l[0])+'<span class="sx-count">'+title.length+" / "+l[1]+"</span></h4>"
+        +sxBar(title.length/l[1]*100,over)
+        +"<p>"+(over?'<span class="bad">'+(title.length-l[1])+" characters over.</span> "
+          :'<span class="ok">✓ Fits, '+(l[1]-title.length)+" to spare.</span> ")+esc(l[2])+"</p></div>";
+    }).join("");
+  }
+  $("#skuClean",root).addEventListener("click",function(){
+    var t=sxV(root,"skuTitle")
+      .replace(/\s+/g," ").replace(/\s+([,.;:])/g,"$1").replace(/([,;])\1+/g,"$1")
+      .replace(/\s*[-|]\s*/g," — ").replace(/(—\s*){2,}/g,"— ")
+      .replace(/\b[A-Z]{3,}\b/g,function(w){return w.charAt(0)+w.slice(1).toLowerCase()})
+      .trim();
+    $("#skuTitle",root).value=t;calc();toast("Title cleaned ✓");
+  });
+  $("#skuTitleCase",root).addEventListener("click",function(){
+    var small={a:1,an:1,the:1,and:1,or:1,of:1,to:1,in:1,on:1,for:1,with:1,at:1,by:1};
+    $("#skuTitle",root).value=sxV(root,"skuTitle").split(/(\s+)/).map(function(w,i){
+      if(!/[A-Za-z]/.test(w))return w;
+      var lw=w.toLowerCase();
+      if(i>0&&small[lw.replace(/[^a-z]/g,"")])return lw;
+      return lw.replace(/[a-z]/,function(c){return c.toUpperCase()});
+    }).join("");
+    calc();
+  });
+  sxCopyBtn(root,"skuCopy",function(){return rows.map(function(r){return r.sku}).join("\n")},"SKUs copied ✓");
+  sxCopyBtn(root,"skuCopyTitle",function(){return sxV(root,"skuTitle")},"Title copied ✓");
+  $("#skuCsv",root).addEventListener("click",function(){
+    var csv="SKU,Brand,Product,Variant,Size\n"+rows.map(function(r){
+      return [r.sku,sxV(root,"skuBrand"),sxV(root,"skuType"),r.color,r.size]
+        .map(function(v){return '"'+String(v||"").replace(/"/g,'""')+'"'}).join(",");
+    }).join("\n")+"\n";
+    downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"toolspy-variants.csv");
+  });
+  sxWire(root,["skuBrand","skuType","skuPrefix","skuColors","skuSizes","skuStart","skuTitle"],calc);
+};
+
+
+/* ---------- pro suites: Local Service Trade Estimators ---------- */
+BUILDERS["paint-coverage-calculator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · The room</h3>'
+    +'<div class="toggles"><button class="tgl on" data-pu="ft">Feet &amp; gallons</button>'
+    +'<button class="tgl" data-pu="m">Metres &amp; litres</button></div>'
+    +'<div class="sx-3cols" style="margin-top:16px">'
+    +b4Field("ptL","Room length",12,' min="0" step="0.1"')
+    +b4Field("ptW","Room width",10,' min="0" step="0.1"')
+    +b4Field("ptH","Wall height",8,' min="0" step="0.1"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("ptDoors","Doors",1,' min="0" step="1"')
+    +b4Field("ptWindows","Windows",2,' min="0" step="1"')
+    +b4Field("ptRooms","Identical rooms",1,' min="1" step="1"')+"</div>"
+    +'<div class="checkrow">'+sxCheck("ptCeiling","Include the ceiling",false)+"</div>"
+    +'<h3 style="margin-top:24px">2 · The paint</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("ptCoats","Coats of paint",2,' min="1" max="5" step="1"')
+    +b4Field("ptPrimer","Coats of primer",1,' min="0" max="3" step="1"')
+    +b4Field("ptCoverage","Coverage per gallon (sq ft)",350,' min="1"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("ptPrice","Price per gallon",45,' min="0" step="0.01"')
+    +b4Field("ptPrimerPrice","Primer price per gallon",28,' min="0" step="0.01"')
+    +b4Field("ptWaste","Extra for touch-ups (%)",10,' min="0" max="40"')+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +'<div><label class="flabel" for="ptSym">Currency</label>'+b4Sym("ptSym")+"</div>"
+    +'<p class="status" style="margin:22px 0 0">A door is counted as 21 sq ft and a window as 15 sq ft. Rough, dark or unpainted walls drink more paint than the tin promises.</p></div>'
+    +'<div id="ptVerdict"></div><div class="kv" id="ptOut" style="margin-top:16px"></div>'
+    +'<p class="status">Buy the paint for a room in one batch if you can. Tints mixed on different days can differ just enough to show on a big wall, and the leftover is your touch-up tin.</p></div>';
+  var unit="ft";
+  function calc(){
+    var sym=sxV(root,"ptSym"),metric=unit==="m";
+    var rooms=Math.max(1,Math.round(sxN(root,"ptRooms")));
+    var r=SX_MATH.paint({length:sxN(root,"ptL"),width:sxN(root,"ptW"),height:sxN(root,"ptH"),
+      doors:sxN(root,"ptDoors"),windows:sxN(root,"ptWindows"),
+      doorArea:metric?1.95:21,windowArea:metric?1.4:15,
+      includeCeiling:$("#ptCeiling",root).checked,
+      coats:sxN(root,"ptCoats"),primerCoats:sxN(root,"ptPrimer"),
+      coverage:sxN(root,"ptCoverage"),wastePct:sxN(root,"ptWaste"),
+      pricePerUnit:sxN(root,"ptPrice"),primerPrice:sxN(root,"ptPrimerPrice"),metric:metric});
+    var amount=r.amount*rooms,primer=r.primer*rooms;
+    var step=metric?0.5:0.25;
+    var buy=Math.ceil(amount/step)*step,buyPrimer=primer>0?Math.ceil(primer/step)*step:0;
+    var u=metric?"litres":"gallons",a=metric?"m²":"sq ft";
+    var cost=buy*sxN(root,"ptPrice")+buyPrimer*sxN(root,"ptPrimerPrice");
+    function buyText(v){
+      if(metric)return v.toFixed(1)+" litres";
+      var g=Math.floor(v),q=Math.round((v-g)*4);
+      return (g?g+" gallon"+(g>1?"s":""):"")+(g&&q?" + ":"")+(q?q+" quart"+(q>1?"s":""):"")||"none";
+    }
+    $("#ptVerdict",root).innerHTML=sxVerdict("good",
+      "<b>Buy "+buyText(buy)+" of paint"+(buyPrimer?" and "+buyText(buyPrimer)+" of primer":"")
+      +" — about "+sxMoney(cost,sym)+" of material.</b> The paintable area is "+sxFmt(Math.round(r.area*rooms))+" "+a
+      +" once doors and windows come out, and "+sxN(root,"ptCoats")+" coats with "+sxN(root,"ptWaste")
+      +"% spare needs "+amount.toFixed(2)+" "+u+" before rounding up to real tin sizes.");
+    $("#ptOut",root).innerHTML=b4Kv([
+      ["Wall area (gross)",sxFmt(Math.round(r.gross*rooms))+" "+a],
+      ["Doors & windows","− "+sxFmt(Math.round(r.openings*rooms))+" "+a],
+      ["Ceiling",r.ceiling?sxFmt(Math.round(r.ceiling*rooms))+" "+a:"Not included"],
+      ["Paintable area",sxFmt(Math.round(r.area*rooms))+" "+a],
+      ["Area across all coats",sxFmt(Math.round(r.totalArea*rooms))+" "+a],
+      ["Paint needed",amount.toFixed(2)+" "+u],
+      ["Paint to buy",buyText(buy)],
+      ["Primer to buy",buyPrimer?buyText(buyPrimer):"None"],
+      ["Paint cost",sxMoney(buy*sxN(root,"ptPrice"),sym)],
+      ["Primer cost",sxMoney(buyPrimer*sxN(root,"ptPrimerPrice"),sym)],
+      ["Material total",sxMoney(cost,sym)],
+      ["Leftover for touch-ups",(buy-amount).toFixed(2)+" "+u]
+    ]);
+  }
+  $$("[data-pu]",root).forEach(function(b){b.addEventListener("click",function(){
+    var next=b.getAttribute("data-pu");
+    if(next===unit)return;
+    var f=next==="m"?0.3048:1/0.3048;
+    ["ptL","ptW","ptH"].forEach(function(id){
+      $("#"+id,root).value=Number((sxN(root,id)*f).toFixed(2));
+    });
+    unit=next;
+    $$("[data-pu]",root).forEach(function(x){x.classList.toggle("on",x===b)});
+    var metric=unit==="m";
+    $("#ptCoverage",root).value=metric?9:350;
+    $('label[for="ptCoverage"]',root).textContent=metric?"Coverage per litre (m²)":"Coverage per gallon (sq ft)";
+    $('label[for="ptPrice"]',root).textContent=metric?"Price per litre":"Price per gallon";
+    $('label[for="ptPrimerPrice"]',root).textContent=metric?"Primer price per litre":"Primer price per gallon";
+    calc();
+  })});
+  sxWire(root,["ptL","ptW","ptH","ptDoors","ptWindows","ptRooms","ptCeiling","ptCoats","ptPrimer","ptCoverage","ptPrice","ptPrimerPrice","ptWaste","ptSym"],calc);
+};
+
+BUILDERS["tile-flooring-estimator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · Floor and layout</h3>'
+    +'<div class="toggles"><button class="tgl on" data-tm="tile">Tiles</button>'
+    +'<button class="tgl" data-tm="flooring">Plank / laminate flooring</button></div>'
+    +'<div class="sx-3cols" style="margin-top:16px">'
+    +b4Field("tlL","Room length (ft)",12,' min="0" step="0.1"')
+    +b4Field("tlW","Room width (ft)",10,' min="0" step="0.1"')
+    +b4Field("tlRooms","Identical rooms",1,' min="1" step="1"')+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +sxSelect("tlPattern","Layout (sets the waste buffer)",[["10","Straight lay · 10% waste"],["12","Large tiles / offset · 12% waste"],["15","Diagonal or herringbone · 15% waste"],["20","Complex pattern, many cuts · 20% waste"]],"10")
+    +b4Field("tlWaste","Waste buffer (%)",10,' min="0" max="40"')+"</div>"
+    +'<div id="tlTileFields"><div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("tlTileL","Tile length (in)",12,' min="1" step="0.5"')
+    +b4Field("tlTileW","Tile width (in)",12,' min="1" step="0.5"')
+    +b4Field("tlPerBox","Tiles per box",12,' min="1" step="1"')+"</div></div>"
+    +'<div id="tlFloorFields" style="display:none"><div class="cols" style="margin-top:14px">'
+    +b4Field("tlBoxCoverage","Coverage per box (sq ft)",20,' min="1" step="0.1"')
+    +b4Field("tlUnderlay","Underlay roll coverage (sq ft)",100,' min="1"')+"</div></div>"
+    +'<h3 style="margin-top:24px">2 · Materials and prices</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("tlPriceBox","Price per box",38,' min="0" step="0.01"')
+    +b4Field("tlGroutCoverage","Grout bag covers (sq ft)",60,' min="1"')
+    +b4Field("tlGroutPrice","Price per grout bag",18,' min="0" step="0.01"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("tlAdhesiveCoverage","Adhesive bag covers (sq ft)",60,' min="1"')
+    +b4Field("tlAdhesivePrice","Price per adhesive bag",24,' min="0" step="0.01"')
+    +'<div><label class="flabel" for="tlSym">Currency</label>'+b4Sym("tlSym")+"</div></div>"
+    +'<div id="tlVerdict"></div><div class="kv" id="tlOut" style="margin-top:16px"></div>'
+    +'<p class="status">The waste buffer is not pessimism — it is cuts at the edges, the tile that cracks, and the spare box you will be grateful for in five years when that tile is discontinued. Grout and adhesive coverage depend on joint width and trowel size, so use the figure printed on the bag.</p></div>';
+  var mode="tile";
+  function calc(){
+    var sym=sxV(root,"tlSym");
+    var tileArea=sxN(root,"tlTileL")*sxN(root,"tlTileW")/144;
+    var r=SX_MATH.tile({length:sxN(root,"tlL"),width:sxN(root,"tlW"),rooms:sxN(root,"tlRooms"),
+      wastePct:sxN(root,"tlWaste"),mode:mode,tileArea:tileArea,perBox:sxN(root,"tlPerBox"),
+      boxCoverage:sxN(root,"tlBoxCoverage"),
+      groutCoverage:mode==="tile"?sxN(root,"tlGroutCoverage"):0,
+      adhesiveCoverage:mode==="tile"?sxN(root,"tlAdhesiveCoverage"):0,
+      pricePerBox:sxN(root,"tlPriceBox"),groutPrice:sxN(root,"tlGroutPrice"),
+      adhesivePrice:sxN(root,"tlAdhesivePrice")});
+    var underlay=mode==="flooring"&&sxN(root,"tlUnderlay")>0?Math.ceil(r.area/sxN(root,"tlUnderlay")):0;
+    $("#tlVerdict",root).innerHTML=sxVerdict("good",mode==="tile"
+      ?"<b>Order "+r.boxes+" boxes ("+sxFmt(r.boxes*sxN(root,"tlPerBox"))+" tiles), "+r.groutBags+" bag"+(r.groutBags===1?"":"s")
+        +" of grout and "+r.adhesiveBags+" of adhesive — "+sxMoney(r.totalCost,sym)+" of material.</b> "
+        +"The floor itself is "+sxFmt(Math.round(r.area))+" sq ft and needs "+sxFmt(Math.ceil(r.tilesExact))+" tiles with no cuts at all; the "
+        +sxN(root,"tlWaste")+"% buffer takes that to "+sxFmt(r.pieces)+", and whole boxes leave "+r.leftover+" spares."
+      :"<b>Order "+r.boxes+" boxes of flooring and "+underlay+" roll"+(underlay===1?"":"s")+" of underlay — "
+        +sxMoney(r.boxCost,sym)+" for the flooring.</b> That covers "+sxFmt(Math.round(r.area))+" sq ft plus a "
+        +sxN(root,"tlWaste")+"% cutting buffer, with about "+r.leftoverArea.toFixed(1)+" sq ft left over for future repairs.");
+    $("#tlOut",root).innerHTML=b4Kv(mode==="tile"?[
+      ["Floor area",sxFmt(Math.round(r.area))+" sq ft ("+(r.area*0.0929).toFixed(1)+" m²)"],
+      ["Area with waste",sxFmt(Math.round(r.withWaste))+" sq ft"],
+      ["Tiles, no waste",sxFmt(Math.ceil(r.tilesExact))],
+      ["Tiles with buffer",sxFmt(r.pieces)],
+      ["Boxes to order",sxFmt(r.boxes)],
+      ["Spare tiles",sxFmt(r.leftover)],
+      ["Grout bags",sxFmt(r.groutBags)],
+      ["Adhesive bags",sxFmt(r.adhesiveBags)],
+      ["Tiles cost",sxMoney(r.boxCost,sym)],
+      ["Grout + adhesive",sxMoney(r.groutCost+r.adhesiveCost,sym)],
+      ["Material total",sxMoney(r.totalCost,sym)],
+      ["Material per sq ft",r.area?sxMoney(r.totalCost/r.area,sym):"—"]
+    ]:[
+      ["Floor area",sxFmt(Math.round(r.area))+" sq ft ("+(r.area*0.0929).toFixed(1)+" m²)"],
+      ["Area with waste",sxFmt(Math.round(r.withWaste))+" sq ft"],
+      ["Boxes to order",sxFmt(r.boxes)],
+      ["Coverage ordered",sxFmt(Math.round(r.boxes*sxN(root,"tlBoxCoverage")))+" sq ft"],
+      ["Leftover",r.leftoverArea.toFixed(1)+" sq ft"],
+      ["Underlay rolls",sxFmt(underlay)],
+      ["Flooring cost",sxMoney(r.boxCost,sym)],
+      ["Material per sq ft",r.area?sxMoney(r.boxCost/r.area,sym):"—"]
+    ]);
+  }
+  $$("[data-tm]",root).forEach(function(b){b.addEventListener("click",function(){
+    mode=b.getAttribute("data-tm");
+    $$("[data-tm]",root).forEach(function(x){x.classList.toggle("on",x===b)});
+    $("#tlTileFields",root).style.display=mode==="tile"?"block":"none";
+    $("#tlFloorFields",root).style.display=mode==="tile"?"none":"block";
+    calc();
+  })});
+  $("#tlPattern",root).addEventListener("change",function(){
+    $("#tlWaste",root).value=sxV(root,"tlPattern");calc();
+  });
+  sxWire(root,["tlL","tlW","tlRooms","tlWaste","tlTileL","tlTileW","tlPerBox","tlBoxCoverage","tlUnderlay","tlPriceBox","tlGroutCoverage","tlGroutPrice","tlAdhesiveCoverage","tlAdhesivePrice","tlSym"],calc);
+};
+
+var SX_MATERIALS=[
+  ["mulch","Bark mulch",500,2,4.50,45,"2–3 inches settles to about 2. Keep mulch a few inches away from trunks and siding."],
+  ["soil","Topsoil",2200,1.5,4.00,40,"Soil compacts, so order 10–15% more than the finished depth suggests."],
+  ["compost","Compost",1000,1.5,6.00,55,"A 1–2 inch layer is plenty as a top dressing for most beds."],
+  ["gravel","Gravel / crushed stone",2800,0.5,5.50,60,"Paths usually want 3–4 inches over a compacted base. Bags get expensive fast — bulk wins beyond a small patch."],
+  ["sand","Sand",2700,0.5,5.00,45,"Play sand and paver bedding sand are different products. Check which one the job needs."],
+  ["rubber","Rubber mulch",750,0.8,9.00,220,"It does not rot down, so the depth you lay is the depth you keep."]
+];
+BUILDERS["mulch-soil-gravel-calculator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>How much to order, in bags or in bulk</h3>'
+    +'<div class="sx-3cols">'
+    +sxSelect("muMaterial","Material",SX_MATERIALS.map(function(m){return [m[0],m[1]]}),"mulch")
+    +sxSelect("muShape","Area shape",[["rect","Rectangle bed"],["circle","Circle (tree ring, fire pit)"]],"rect")
+    +'<div><label class="flabel" for="muSym">Currency</label>'+b4Sym("muSym")+"</div></div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("muL","Length (ft)",20,' min="0" step="0.1"')
+    +b4Field("muW","Width (ft)",6,' min="0" step="0.1"')
+    +b4Field("muBeds","Number of beds",1,' min="1" step="1"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("muDepth","Depth (inches)",3,' min="0.5" step="0.5"')
+    +b4Field("muBagSize","Bag size (cu ft)",2,' min="0.1" step="0.1"')
+    +b4Field("muBagPrice","Price per bag",4.50,' min="0" step="0.01"')+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("muYardPrice","Bulk price per cubic yard",45,' min="0" step="0.01"')
+    +b4Field("muDelivery","Delivery fee (bulk)",60,' min="0" step="0.01"')+"</div>"
+    +'<p class="status" id="muNote"></p>'
+    +'<div id="muVerdict"></div><div class="kv" id="muOut" style="margin-top:16px"></div>'
+    +'<p class="status">Weight matters more than volume for a pickup or trailer. Wet soil and gravel can weigh far more than the dry figures here, so check the payload limit before loading up.</p></div>';
+  function calc(){
+    var sym=sxV(root,"muSym");
+    var m=SX_MATERIALS.filter(function(x){return x[0]===sxV(root,"muMaterial")})[0]||SX_MATERIALS[0];
+    $("#muNote",root).textContent=m[6];
+    $('label[for="muL"]',root).textContent=sxV(root,"muShape")==="circle"?"Diameter (ft)":"Length (ft)";
+    var r=SX_MATH.volume({shape:sxV(root,"muShape"),length:sxN(root,"muL"),width:sxN(root,"muW"),
+      beds:sxN(root,"muBeds"),depthInches:sxN(root,"muDepth"),
+      bagCubicFeet:sxN(root,"muBagSize"),densityLbPerYard:m[2],
+      pricePerBag:sxN(root,"muBagPrice"),pricePerYard:sxN(root,"muYardPrice")});
+    var bulkTotal=r.bulkCost+sxN(root,"muDelivery");
+    var cheaper=r.bagCost<=bulkTotal
+      ?"Bags are cheaper here by "+sxMoney(bulkTotal-r.bagCost,sym)+", and they are far easier to move around a garden."
+      :"Bulk saves "+sxMoney(r.bagCost-bulkTotal,sym)+" even after delivery, if you have somewhere for a truck to tip it.";
+    $("#muVerdict",root).innerHTML=sxVerdict("good",
+      "<b>You need "+r.cubicYards.toFixed(2)+" cubic yards ("+sxFmt(Math.round(r.cubicFeet))+" cu ft) of "
+      +esc(m[1].toLowerCase())+" — that is "+r.bags+" bags, or "+r.bulkYards+" yards in bulk.</b> "+cheaper);
+    $("#muOut",root).innerHTML=b4Kv([
+      ["Area covered",sxFmt(Math.round(r.area*sxN(root,"muBeds")))+" sq ft"],
+      ["Volume",sxFmt(Math.round(r.cubicFeet))+" cu ft · "+r.cubicYards.toFixed(2)+" cu yd"],
+      ["Volume (metric)",r.cubicMetres.toFixed(2)+" m³ · "+sxFmt(Math.round(r.litres))+" litres"],
+      ["Bags needed",sxFmt(r.bags)+" × "+sxN(root,"muBagSize")+" cu ft"],
+      ["Bag cost",sxMoney(r.bagCost,sym)],
+      ["Bulk to order",r.bulkYards+" cu yd"],
+      ["Bulk cost + delivery",sxMoney(bulkTotal,sym)],
+      ["Approximate weight",sxFmt(Math.round(r.weightLb))+" lb ("+sxFmt(Math.round(r.weightKg))+" kg)"],
+      ["Wheelbarrow loads",sxFmt(Math.ceil(r.cubicFeet/3))+" or so"],
+      ["Coverage per bag",sxN(root,"muDepth")?sxFmt(Math.round(sxN(root,"muBagSize")/(sxN(root,"muDepth")/12)))+" sq ft":"—"]
+    ]);
+  }
+  $("#muMaterial",root).addEventListener("change",function(){
+    var m=SX_MATERIALS.filter(function(x){return x[0]===sxV(root,"muMaterial")})[0];
+    if(m){$("#muBagSize",root).value=m[3];$("#muBagPrice",root).value=m[4];$("#muYardPrice",root).value=m[5]}
+    calc();
+  });
+  sxWire(root,["muShape","muSym","muL","muW","muBeds","muDepth","muBagSize","muBagPrice","muYardPrice","muDelivery"],calc);
+};
+
+BUILDERS["job-quote-generator"]=function(root){
+  var today=b4Iso(new Date());
+  root.innerHTML='<div class="panel"><h3>1 · Job and client</h3><div class="cols">'
+    +sxText("jqBiz","Your business","Riverside Painting & Decorating")
+    +sxText("jqClient","Client name","Jordan Ellis")+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +sxText("jqJob","Job","Repaint living room and hallway")
+    +sxText("jqAddress","Job address / contact","14 Maple Street · 555-0134")+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +sxText("jqNo","Quote number","Q-2041")
+    +sxDate("jqDate","Quote date",today)
+    +b4Field("jqValid","Valid for (days)",30,' min="1" step="1"')+"</div></div>"
+    +'<div class="panel"><h3>2 · Labour and materials</h3><div id="jqItems"></div>'
+    +'<div class="row mt"><button class="btn sm" id="jqAddLabour">+ Add labour</button>'
+    +'<button class="btn sm" id="jqAddMaterial">+ Add material</button></div>'
+    +'<div class="sx-3cols" style="margin-top:16px">'
+    +b4Field("jqTax","Tax (%)",0,' min="0" step="0.1"')
+    +b4Field("jqDeposit","Deposit to book (%)",25,' min="0" max="100"')
+    +'<div><label class="flabel" for="jqSym">Currency</label>'+b4Sym("jqSym")+"</div></div>"
+    +'<label class="flabel" for="jqNotes" style="margin-top:16px">What is included / not included</label>'
+    +'<textarea class="inp" id="jqNotes" style="min-height:88px">Includes preparation, filling and sanding, two coats on walls and one on trim, and leaving the rooms clean. Wallpaper removal and repairs found after stripping are quoted separately.</textarea>'
+    +'<div class="kv" id="jqOut" style="margin-top:16px"></div></div>'
+    +'<div class="panel"><h3>3 · Quote preview</h3><div class="inv-preview" id="jqPreview"></div>'
+    +'<div class="row mt"><button class="btn primary" id="jqPdf">⬇ Download PDF quote</button>'
+    +'<button class="btn" id="jqPrint">🖨 Print / save as PDF</button>'
+    +'<button class="btn" id="jqCopy">📋 Copy as text</button></div>'
+    +'<p class="status">Nothing is uploaded or stored. The PDF is built in your browser, so client details stay on your device.</p></div>';
+  var items=[
+    {kind:"labour",desc:"Preparation and painting (2 days)",qty:16,price:45},
+    {kind:"labour",desc:"Trim and doors",qty:4,price:45},
+    {kind:"materials",desc:"Wall paint, 2 gallons",qty:2,price:45},
+    {kind:"materials",desc:"Primer, filler, tape and sheets",qty:1,price:58}
+  ];
+  function read(){
+    $$(".jq-row",root).forEach(function(row,i){
+      items[i]={kind:$(".jq-kind",row).value,desc:$(".jq-desc",row).value,
+        qty:parseFloat($(".jq-qty",row).value)||0,
+        price:parseFloat($(".jq-price",row).value)||0};
+    });
+  }
+  function render(){
+    $("#jqItems",root).innerHTML=items.map(function(it,i){
+      return '<div class="sx-row3 jq-row">'
+        +'<div><label class="flabel">Description</label><input class="inp jq-desc" type="text" value="'+esc(it.desc)+'"></div>'
+        +'<div><label class="flabel">Type</label><select class="inp jq-kind">'
+        +'<option value="labour"'+(it.kind==="labour"?" selected":"")+">Labour</option>"
+        +'<option value="materials"'+(it.kind==="materials"?" selected":"")+">Material</option></select></div>"
+        +'<div><label class="flabel">Qty / hrs</label><input class="inp jq-qty" type="number" step="any" min="0" value="'+it.qty+'"></div>'
+        +'<div><label class="flabel">Rate</label><input class="inp jq-price" type="number" step="any" min="0" value="'+it.price+'"></div>'
+        +'<button class="btn sm" data-jqdel="'+i+'" aria-label="Remove line '+(i+1)+'">✕</button></div>';
+    }).join("");
+    $$("#jqItems input, #jqItems select",root).forEach(function(el){
+      el.addEventListener("input",calc);el.addEventListener("change",calc);
+    });
+    $$("[data-jqdel]",root).forEach(function(b){b.addEventListener("click",function(){
+      read();
+      if(items.length<=1){toast("A quote needs at least one line");return}
+      items.splice(+b.getAttribute("data-jqdel"),1);render();calc();
+    })});
+  }
+  function totals(){
+    read();
+    return SX_MATH.docTotals(items,sxN(root,"jqTax"),sxN(root,"jqDeposit"));
+  }
+  function validUntil(){
+    var d=SX_MATH.parseISO(sxV(root,"jqDate"))||new Date();
+    return b4Iso(new Date(d.getTime()+sxN(root,"jqValid")*86400000));
+  }
+  function calc(){
+    var sym=sxV(root,"jqSym"),t=totals();
+    $("#jqOut",root).innerHTML=b4Kv([
+      ["Labour",sxMoney(t.labour,sym)],
+      ["Materials",sxMoney(t.materials,sym)],
+      ["Subtotal",sxMoney(t.subtotal,sym)],
+      ["Tax ("+sxN(root,"jqTax")+"%)",sxMoney(t.tax,sym)],
+      ["Quote total",sxMoney(t.total,sym)],
+      ["Deposit to book",sxMoney(t.deposit,sym)],
+      ["Balance on completion",sxMoney(t.balance,sym)],
+      ["Materials share",t.subtotal?Math.round(t.materials/t.subtotal*100)+"%":"—"]
+    ]);
+    function section(kind,title){
+      var list=items.filter(function(it){return it.kind===kind});
+      if(!list.length)return "";
+      return '<tr><th colspan="4" style="background:#eef2e6">'+title+"</th></tr>"
+        +list.map(function(it){
+          return "<tr><td>"+esc(it.desc)+"</td><td>"+it.qty+"</td><td>"+sxMoney(it.price,sym)
+            +'</td><td style="text-align:right">'+sxMoney(it.qty*it.price,sym)+"</td></tr>";
+        }).join("");
+    }
+    $("#jqPreview",root).innerHTML=
+      '<div class="inv-head"><div><div class="inv-title">QUOTE</div><div>'+esc(sxV(root,"jqNo"))+"</div></div>"
+      +'<div style="text-align:right"><b>'+esc(sxV(root,"jqBiz"))+"</b><br>"+esc(sxV(root,"jqAddress"))+"</div></div>"
+      +'<p style="margin:14px 0 4px"><b>Prepared for:</b> '+esc(sxV(root,"jqClient"))+"<br><b>Job:</b> "+esc(sxV(root,"jqJob"))+"</p>"
+      +'<p style="margin:0 0 12px">Date: '+esc(sxV(root,"jqDate"))+" · Valid until: "+validUntil()+"</p>"
+      +'<table class="tbl"><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th style="text-align:right">Amount</th></tr></thead><tbody>'
+      +section("labour","Labour")+section("materials","Materials")+"</tbody></table>"
+      +'<div class="inv-totals">'
+      +"<div><span>Labour</span><b>"+sxMoney(t.labour,sym)+"</b></div>"
+      +"<div><span>Materials</span><b>"+sxMoney(t.materials,sym)+"</b></div>"
+      +(t.tax?"<div><span>Tax ("+sxN(root,"jqTax")+"%)</span><b>"+sxMoney(t.tax,sym)+"</b></div>":"")
+      +'<div class="inv-grand"><span>Total</span><b>'+sxMoney(t.total,sym)+"</b></div>"
+      +"<div><span>Deposit to book ("+sxN(root,"jqDeposit")+"%)</span><b>"+sxMoney(t.deposit,sym)+"</b></div>"
+      +"<div><span>Balance on completion</span><b>"+sxMoney(t.balance,sym)+"</b></div></div>"
+      +(sxV(root,"jqNotes").trim()?'<p style="margin:18px 0 0;font-size:13.5px;line-height:1.65;clear:both"><b>Notes:</b> '+esc(sxV(root,"jqNotes"))+"</p>":"");
+  }
+  $("#jqAddLabour",root).addEventListener("click",function(){
+    read();items.push({kind:"labour",desc:"Labour",qty:1,price:45});render();calc();
+  });
+  $("#jqAddMaterial",root).addEventListener("click",function(){
+    read();items.push({kind:"materials",desc:"Material",qty:1,price:0});render();calc();
+  });
+  $("#jqPrint",root).addEventListener("click",function(){
+    sxPrint('<div class="inv-preview">'+$("#jqPreview",root).innerHTML+"</div>");
+  });
+  sxCopyBtn(root,"jqCopy",function(){
+    var sym=sxV(root,"jqSym"),t=totals();
+    return "QUOTE "+sxV(root,"jqNo")+" — "+sxV(root,"jqBiz")+"\nFor: "+sxV(root,"jqClient")
+      +"\nJob: "+sxV(root,"jqJob")+"\nDate: "+sxV(root,"jqDate")+" · Valid until: "+validUntil()+"\n\n"
+      +items.map(function(it){
+        return (it.kind==="labour"?"Labour    ":"Materials ")+"· "+it.desc+" — "+it.qty+" x "+sxMoney(it.price,sym)+" = "+sxMoney(it.qty*it.price,sym);
+      }).join("\n")
+      +"\n\nLabour "+sxMoney(t.labour,sym)+" · Materials "+sxMoney(t.materials,sym)
+      +(t.tax?" · Tax "+sxMoney(t.tax,sym):"")+"\nTotal: "+sxMoney(t.total,sym)
+      +"\nDeposit to book: "+sxMoney(t.deposit,sym)+" · Balance on completion: "+sxMoney(t.balance,sym)
+      +(sxV(root,"jqNotes").trim()?"\n\nNotes: "+sxV(root,"jqNotes"):"");
+  },"Quote copied ✓");
+  $("#jqPdf",root).addEventListener("click",function(){
+    var sym=sxV(root,"jqSym"),t=totals();
+    var lines=[
+      {t:"QUOTE",x:48,y:64,s:26,b:1},
+      {t:sxV(root,"jqNo"),x:547,y:64,s:12,align:"right"},
+      {t:sxV(root,"jqBiz"),x:547,y:88,s:12,b:1,align:"right"},
+      {t:sxV(root,"jqAddress"),x:547,y:106,s:11,align:"right"},
+      {t:"Prepared for: "+sxV(root,"jqClient"),x:48,y:120,s:12,b:1},
+      {t:"Job: "+sxV(root,"jqJob").slice(0,74),x:48,y:140,s:11},
+      {t:"Date: "+sxV(root,"jqDate")+"    Valid until: "+validUntil(),x:48,y:162,s:11},
+      {t:"Description",x:48,y:198,s:11,b:1},
+      {t:"Qty",x:380,y:198,s:11,b:1,align:"right"},
+      {t:"Rate",x:460,y:198,s:11,b:1,align:"right"},
+      {t:"Amount",x:547,y:198,s:11,b:1,align:"right"}
+    ];
+    var y=224;
+    [["labour","Labour"],["materials","Materials"]].forEach(function(sec){
+      var list=items.filter(function(it){return it.kind===sec[0]});
+      if(!list.length)return;
+      lines.push({t:sec[1],x:48,y:y,s:12,b:1});y+=22;
+      list.forEach(function(it){
+        lines.push({t:String(it.desc).slice(0,54),x:48,y:y,s:11});
+        lines.push({t:String(it.qty),x:380,y:y,s:11,align:"right"});
+        lines.push({t:sxMoney(it.price,sym),x:460,y:y,s:11,align:"right"});
+        lines.push({t:sxMoney(it.qty*it.price,sym),x:547,y:y,s:11,align:"right"});
+        y+=21;
+      });
+      y+=8;
+    });
+    [["Labour",sxMoney(t.labour,sym),0],["Materials",sxMoney(t.materials,sym),0]]
+      .concat(t.tax?[["Tax ("+sxN(root,"jqTax")+"%)",sxMoney(t.tax,sym),0]]:[])
+      .concat([["Total",sxMoney(t.total,sym),1],
+        ["Deposit to book",sxMoney(t.deposit,sym),0],
+        ["Balance on completion",sxMoney(t.balance,sym),0]])
+      .forEach(function(row){
+        lines.push({t:row[0],x:460,y:y,s:row[2]?13:11,b:row[2],align:"right"});
+        lines.push({t:row[1],x:547,y:y,s:row[2]?13:11,b:row[2],align:"right"});
+        y+=23;
+      });
+    var notes=sxV(root,"jqNotes").trim();
+    if(notes){
+      y+=10;lines.push({t:"Notes",x:48,y:y,s:12,b:1});y+=19;
+      var wordsLeft=notes.split(/\s+/),line="";
+      wordsLeft.forEach(function(w){
+        if((line+" "+w).length>92){lines.push({t:line,x:48,y:y,s:10});y+=15;line=w}
+        else line=line?line+" "+w:w;
+      });
+      if(line)lines.push({t:line,x:48,y:y,s:10});
+    }
+    var blob=b4BuildPdf([lines]);
+    downloadBlob(blob,(sxV(root,"jqNo")||"quote").replace(/[^\w\-]+/g,"-")+".pdf");
+    toast("PDF quote downloaded ("+fmtBytes(blob.size)+") ✓");
+  });
+  render();
+  sxWire(root,["jqBiz","jqClient","jqJob","jqAddress","jqNo","jqDate","jqValid","jqTax","jqDeposit","jqSym","jqNotes"],calc);
+};
+
+
+/* ---------- pro suites: Academic & Exam Preparation ---------- */
+BUILDERS["study-planner"]=function(root){
+  var KEY="toolspy-study-plan";
+  function load(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return null}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  var saved=load()||{};
+  var examDefault=b4Iso(new Date(Date.now()+21*86400000));
+  var sampleTopics="Chapter 1 — foundations | 2\nChapter 2 — core theory | 3\nChapter 3 — worked examples | 2.5\nChapter 4 — the hard one | 4\nChapter 5 — applications | 2\nPast paper 1 (timed) | 3\nPast paper 2 (timed) | 3\nFormula sheet and definitions | 1.5\nWeak spots from past papers | 2";
+  root.innerHTML='<div class="panel"><h3>1 · Exam and topics</h3>'
+    +'<div class="sx-3cols">'+sxText("stName","Exam / subject",saved.name||"Final exam")
+    +sxDate("stExam","Exam date",saved.exam||examDefault)
+    +sxDate("stStart","Start studying",saved.start||b4Iso(new Date()))+"</div>"
+    +'<label class="flabel" for="stTopics" style="margin-top:16px">Chapters or topics — one per line, add “| hours” if you know them</label>'
+    +'<textarea class="inp" id="stTopics" style="min-height:170px">'+esc(saved.topics||sampleTopics)+"</textarea>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("stHours","Study hours you can do / day",saved.hours||3,' min="0.5" max="14" step="0.5"')
+    +b4Field("stRevision","Revision days before the exam",saved.revision==null?2:saved.revision,' min="0" max="14" step="1"')
+    +'<div><label class="flabel">Rest days</label><div class="checkrow" style="margin:0">'
+    +sxCheck("stWeekends","Keep weekends free",!!saved.weekendsOff)+"</div></div></div>"
+    +'<div id="stVerdict"></div><div class="kv" id="stOut" style="margin-top:16px"></div>'
+    +'<div id="stProgress"></div></div>'
+    +'<div class="panel"><h3>2 · Your day-by-day plan</h3><div id="stPlan"></div>'
+    +'<div class="row mt"><button class="btn" id="stCopy">📋 Copy plan</button>'
+    +'<button class="btn" id="stDownload">⬇ Download plan (.txt)</button>'
+    +'<button class="btn" id="stClear">Clear saved plan</button></div>'
+    +'<p class="status">Your plan and ticks save in this browser on this device, so the plan is still here tomorrow. Nothing is uploaded — clearing browser data clears the plan, so download a copy if it matters.</p></div>';
+  var done=saved.done||{},current=null,topics=[];
+  function parseTopics(){
+    return sxV(root,"stTopics").split(/\n/).map(function(line){
+      var m=line.split("|");
+      var name=(m[0]||"").trim();
+      var hours=parseFloat(m[1]);
+      return name?{name:name,hours:isFinite(hours)&&hours>0?hours:1.5}:null;
+    }).filter(Boolean);
+  }
+  function pretty(iso){
+    var d=SX_MATH.parseISO(iso);
+    return d?d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}):iso;
+  }
+  function persist(){
+    save({name:sxV(root,"stName"),exam:sxV(root,"stExam"),start:sxV(root,"stStart"),
+      topics:sxV(root,"stTopics"),hours:sxN(root,"stHours"),revision:sxN(root,"stRevision"),
+      weekendsOff:$("#stWeekends",root).checked,done:done});
+  }
+  function calc(){
+    topics=parseTopics();
+    var plan=SX_MATH.studyPlan({start:sxV(root,"stStart"),exam:sxV(root,"stExam"),
+      topics:topics,hoursPerDay:sxN(root,"stHours"),revisionDays:sxN(root,"stRevision"),
+      weekendsOff:$("#stWeekends",root).checked});
+    current=plan;
+    persist();
+    if(!plan||plan.daysLeft<=0){
+      $("#stVerdict",root).innerHTML=sxVerdict("bad","<b>The exam date needs to be after your start date.</b> If the exam is today, the plan is simple: sleep, eat, and skim your formula sheet.");
+      $("#stOut",root).innerHTML="";$("#stPlan",root).innerHTML="";$("#stProgress",root).innerHTML="";
+      return;
+    }
+    if(!topics.length){
+      $("#stVerdict",root).innerHTML=sxVerdict("warn","<b>"+plan.daysLeft+" days to go.</b> Add your chapters, one per line, and the planner will spread them across the days you have.");
+      $("#stOut",root).innerHTML="";$("#stPlan",root).innerHTML="";$("#stProgress",root).innerHTML="";
+      return;
+    }
+    var doneCount=topics.filter(function(t){return done[t.name]}).length;
+    var doneHours=topics.filter(function(t){return done[t.name]}).reduce(function(s,t){return s+t.hours},0);
+    var fits=!plan.unscheduled.length;
+    $("#stVerdict",root).innerHTML=sxVerdict(fits?"good":"warn",
+      "<b>"+plan.daysLeft+" days until "+esc(sxV(root,"stName")||"the exam")+" — "
+      +plan.studyDates.length+" study days, "+plan.revisionDates.length+" for revision.</b> "
+      +(fits?"Your "+topics.length+" topics ("+plan.totalHours+" hours) fit at "+plan.neededPerDay.toFixed(1)
+          +" hours a day, and you said you can do "+sxN(root,"stHours")+"."
+          +(plan.freeDays?" That even leaves "+plan.freeDays+" free day"+(plan.freeDays===1?"":"s")+" for life getting in the way.":"")
+        :"At "+sxN(root,"stHours")+" hours a day, "+plan.unscheduled.length+" topic"
+          +(plan.unscheduled.length===1?" does":"s do")+" not fit. You would need about "
+          +plan.neededPerDay.toFixed(1)+" hours on every study day — or cut the lowest-value topics, shrink the hours honestly, and protect the revision days."));
+    $("#stOut",root).innerHTML=b4Kv([
+      ["Days to the exam",sxFmt(plan.daysLeft)],
+      ["Study days",sxFmt(plan.studyDates.length)],
+      ["Revision days",sxFmt(plan.revisionDates.length)],
+      ["Topics",sxFmt(topics.length)],
+      ["Total study hours",plan.totalHours+" h"],
+      ["Needed per study day",isFinite(plan.neededPerDay)?plan.neededPerDay.toFixed(1)+" h":"—"],
+      ["Hours you have",sxFmt(Math.round(plan.availableHours))+" h"],
+      ["Done so far",doneCount+" / "+topics.length+" topics"]
+    ]);
+    var pct=plan.totalHours?doneHours/plan.totalHours*100:0;
+    $("#stProgress",root).innerHTML='<h4 style="margin:18px 0 0;font-size:15px">Progress — '+Math.round(pct)+'% of study hours ticked off</h4>'
+      +sxBar(pct,false);
+    var todayIso=b4Iso(new Date());
+    var html=plan.days.map(function(d){
+      return '<div class="sx-day"><h4>'+pretty(d.date)
+        +(d.date===todayIso?' <span class="tag">Today</span>':"")
+        +"<small>"+d.hours+" hours</small></h4>"
+        +d.topics.map(function(i){
+          var t=topics[i];
+          return '<label class="sx-check'+(done[t.name]?" done":"")+'"><input type="checkbox" data-topic="'+esc(t.name)+'"'
+            +(done[t.name]?" checked":"")+'><span>'+esc(t.name)+"<small>"+t.hours+" hours</small></span></label>";
+        }).join("")+"</div>";
+    }).join("");
+    if(plan.unscheduled.length){
+      html+='<div class="sx-day"><h4>Does not fit yet <small>cut, shrink or find more hours</small></h4>'
+        +plan.unscheduled.map(function(i){
+          return '<div class="find"><span>'+esc(topics[i].name)+" · "+topics[i].hours+" hours</span></div>";
+        }).join("")+"</div>";
+    }
+    if(plan.revisionDates.length){
+      html+='<div class="sx-day"><h4>Revision — '+plan.revisionDates.map(pretty).join(", ")+"</h4>"
+        +'<p class="status">No new topics here. Past papers under timed conditions, your mistake list, and the formula sheet. Stop early enough the night before to actually sleep.</p></div>';
+    }
+    $("#stPlan",root).innerHTML=html||'<p class="status">No study days between those dates.</p>';
+    $$("[data-topic]",root).forEach(function(box){
+      box.addEventListener("change",function(){
+        done[box.getAttribute("data-topic")]=box.checked;
+        calc();
+      });
+    });
+  }
+  function planText(){
+    if(!current)return "";
+    return (sxV(root,"stName")||"Exam")+" — study plan\nExam: "+sxV(root,"stExam")
+      +" ("+current.daysLeft+" days away) · "+current.totalHours+" study hours\n\n"
+      +current.days.map(function(d){
+        return pretty(d.date)+" ("+d.hours+"h)\n"+d.topics.map(function(i){
+          return "  "+(done[topics[i].name]?"[x]":"[ ]")+" "+topics[i].name+" — "+topics[i].hours+"h";
+        }).join("\n");
+      }).join("\n\n")
+      +(current.revisionDates.length?"\n\nRevision: "+current.revisionDates.map(pretty).join(", "):"");
+  }
+  sxCopyBtn(root,"stCopy",planText,"Plan copied ✓");
+  $("#stDownload",root).addEventListener("click",function(){
+    downloadText(planText(),"toolspy-study-plan.txt");
+  });
+  $("#stClear",root).addEventListener("click",function(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    done={};toast("Saved plan cleared from this device");calc();
+  });
+  sxWire(root,["stName","stExam","stStart","stTopics","stHours","stRevision","stWeekends"],calc);
+};
+
+BUILDERS["word-limit-tracker"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · The limit</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("wlLimit","Word limit",500,' min="10" step="10"')
+    +b4Field("wlTolerance","Allowed over / under (%)",10,' min="0" max="50"')
+    +sxSelect("wlType","Type of limit",[["target","Target length (± tolerance)"],["max","Strict maximum"],["min","Strict minimum"]],"target")
+    +"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("wlReading","Reading speed (words/min)",200,' min="50" max="600"')
+    +b4Field("wlSpeaking","Speaking speed (words/min)",140,' min="80" max="220"')+"</div>"
+    +'<label class="flabel" for="wlText" style="margin-top:16px">Your essay, abstract or answer</label>'
+    +'<textarea class="inp" id="wlText" style="min-height:220px">Social media has very clearly changed the way that students actually study, and it is really important to understand both sides of this change in order to use these tools well.\n\nOn one hand, study groups share notes, past papers and quick explanations at any hour. A student who is stuck at midnight can usually find a worked example within minutes, which was simply impossible for earlier generations.\n\nOn the other hand, the same apps are designed to keep people scrolling. Short videos reward speed rather than depth, so a study session can quietly become an hour of entertainment.\n\nThe answer is not to ban these tools. Students who set a clear purpose before opening an app, and who study in timed blocks with the phone in another room, get the help without losing the evening.</textarea>'
+    +'<div id="wlVerdict"></div><div id="wlBar"></div>'
+    +'<div class="kv" id="wlOut" style="margin-top:16px"></div></div>'
+    +'<div class="panel"><h3>2 · Where the words can come from</h3><div id="wlCut"></div>'
+    +'<p class="status">Cutting works best from the top down: remove a whole weak point before you shave adjectives, then tighten the longest sentences. A shorter essay that still answers the question beats a padded one every time.</p></div>';
+  function calc(){
+    var text=sxV(root,"wlText"),limit=sxN(root,"wlLimit")||500;
+    var tol=sxN(root,"wlTolerance"),type=sxV(root,"wlType");
+    var s=SX_MATH.wordStats(text);
+    var low=type==="max"?0:Math.floor(limit*(1-tol/100));
+    var high=type==="min"?Infinity:Math.ceil(limit*(1+tol/100));
+    var diff=s.words-limit;
+    var inside=s.words>=low&&s.words<=high;
+    var over=isFinite(high)&&s.words>high;
+    $("#wlVerdict",root).innerHTML=!s.words
+      ?sxVerdict("warn","<b>Paste your writing and the tracker does the rest.</b> You will see how far you are from the limit and exactly which sentences are worth cutting.")
+      :sxVerdict(inside?"good":over?"bad":"warn",
+        inside?"<b>✓ "+sxFmt(s.words)+" words — inside the allowed range"
+          +(type==="target"?" of "+sxFmt(low)+"–"+sxFmt(high):"")+".</b> "
+          +(diff===0?"Exactly on the limit, which is suspiciously perfect.":diff>0?diff+" words over the target, but the tolerance covers you.":-diff+" words under the target, comfortably inside the tolerance.")
+        :over?"<b>"+sxFmt(s.words)+" words — cut at least "+sxFmt(s.words-high)+" to be safe, "+sxFmt(diff)+" to hit "+sxFmt(limit)+" exactly.</b> "
+          +"That is "+(diff/s.words*100).toFixed(0)+"% of the piece. The filler and longest sentences below are the cheapest words to lose."
+        :"<b>"+sxFmt(s.words)+" words — you need "+sxFmt(low-s.words)+" more to reach the allowed range, "+sxFmt(-diff)+" for the full "+sxFmt(limit)+".</b> "
+          +"Add evidence, a counter-argument or a worked example rather than stretching the introduction.");
+    $("#wlBar",root).innerHTML='<h4 style="margin:18px 0 0;font-size:15px">'+sxFmt(s.words)+" / "+sxFmt(limit)
+      +" words · "+(limit?Math.round(s.words/limit*100):0)+"%</h4>"+sxBar(limit?s.words/limit*100:0,over);
+    $("#wlOut",root).innerHTML=b4Kv([
+      ["Words",sxFmt(s.words)],
+      ["Allowed range",(type==="max"?"Up to ":type==="min"?"At least ":"")
+        +(type==="max"?sxFmt(high):type==="min"?sxFmt(low):sxFmt(low)+" – "+sxFmt(high))],
+      ["Characters",sxFmt(s.chars)+" ("+sxFmt(s.charsNoSpaces)+" without spaces)"],
+      ["Sentences",sxFmt(s.sentences)],
+      ["Paragraphs",sxFmt(s.paragraphs)],
+      ["Avg sentence",s.avgSentence.toFixed(1)+" words"],
+      ["Reading time",sxDur(s.words/(sxN(root,"wlReading")||200)*60)],
+      ["Speaking time",sxDur(s.words/(sxN(root,"wlSpeaking")||140)*60)],
+      ["Filler phrases",sxFmt(s.filler)],
+      ["Pages (double spaced)",(s.words/250).toFixed(1)]
+    ]);
+    if(!s.words){$("#wlCut",root).innerHTML="";return}
+    var need=Math.max(0,diff);
+    var paraRows=s.paragraphWords.map(function(w,i){
+      var share=s.words?w/s.words:0;
+      return ["Paragraph "+(i+1),sxFmt(w),Math.round(share*100)+"%",
+        need?"Cut about "+Math.round(need*share)+" words":"—"];
+    });
+    $("#wlCut",root).innerHTML=
+      (s.fillerFound.length?'<h4 style="margin:0 0 6px;font-size:15px">Filler you can usually delete ('+s.filler+')</h4>'
+        +'<div class="row" style="gap:8px">'+s.fillerFound.map(function(f){
+          return '<span class="tag" style="text-transform:none;letter-spacing:0;font-size:12.5px">“'+esc(f[0])+'” ×'+f[1]+"</span>";
+        }).join("")+"</div>"
+        :'<p class="status" style="margin-top:0">No common filler phrases found — this draft is already fairly tight.</p>')
+      +'<h4 style="margin:20px 0 0;font-size:15px">Longest sentences</h4>'
+      +sxTable(["Words","Sentence"],s.longest.map(function(x){
+        return ["<b>"+x.words+"</b>",esc(x.text.length>190?x.text.slice(0,190)+"…":x.text)];
+      }))
+      +'<h4 style="margin:20px 0 0;font-size:15px">Words by paragraph</h4>'
+      +sxTable(["Paragraph","Words","Share","Fair share of the cut"],paraRows)
+      +(s.avgSentence>24?sxVerdict("warn","<b>Your average sentence is "+s.avgSentence.toFixed(0)+" words.</b> Examiners read quickly. Splitting the longest sentences usually improves the mark and finds words to cut at the same time."):"");
+  }
+  sxWire(root,["wlLimit","wlTolerance","wlType","wlReading","wlSpeaking","wlText"],calc);
+};
+
+/* ---------- pro suites: Real Estate Agent Commission & Net-Proceeds ----------
+   Generic deal maths on purpose: no country's rules, forms or customary
+   rates, because those differ by place and brokerage. Every rate starts
+   as an editable example, and each tool repeats that broker fees and
+   commissions are negotiable and not set by law. */
+var RE_DISCLAIMER="Educational estimate only — not legal, tax or financial advice, and not a settlement statement. "
+  +"Broker fees and commissions are always negotiable and are not set by law; the rates pre-filled here are editable examples, not standard or recommended rates. "
+  +"Rules, forms and closing conventions vary by place and by brokerage, so check your signed agreement and your local requirements before anyone relies on a number.";
+function reNote(extra){
+  return '<p class="status re-disclaimer">⚖️ '+esc(RE_DISCLAIMER)+(extra?" "+esc(extra):"")+"</p>";
+}
+function reM(n,sym){
+  if(!isFinite(n))return "—";
+  var r=Math.round(n*100)/100;
+  var neg=r<0;r=Math.abs(r);
+  var s=(r%1===0)?sxFmt(r):r.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  return (neg?"−":"")+(sym||"")+s;
+}
+function reSigned(n,sym){return (n>0?"+":"")+reM(n,sym)}
+function rePct(n,d){
+  if(!isFinite(n))return "—";
+  var t=Number(n).toFixed(d==null?2:d);
+  if(t.indexOf(".")>-1)t=t.replace(/0+$/,"").replace(/\.$/,"");
+  return t+"%";
+}
+
+BUILDERS["commission-split-calculator"]=function(root){
+  var scenario="A";
+  root.innerHTML='<div class="panel"><h3>1 · The deal and the agreed fees</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("csPrice","Sale price",400000,' min="0" step="1000"')
+    +sxSelect("csFeeType","Fees entered as",[["pct","% of the sale price"],["flat","Flat amounts"]],"pct")
+    +'<div><label class="flabel" for="csSym">Currency</label>'+b4Sym("csSym")+"</div></div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("csList","Listing agent fee (example — edit it)",2.5,' min="0" step="0.1"')
+    +b4Field("csBuy","Buyer-agent fee (example — edit it)",2.5,' min="0" step="0.1"')+"</div>"
+    +'<p class="status">There is no standard rate to copy here. Type the fees from your actual signed agreements — a percentage, a flat amount, or whatever you negotiated.</p>'
+    +'<h3 style="margin-top:24px">2 · Who pays the buyer-agent fee?</h3>'
+    +'<div class="toggles" id="csScenBtns" role="group" aria-label="Payment scenario">'
+    +'<button class="tgl on" data-scen="A">A · Seller pays both</button>'
+    +'<button class="tgl" data-scen="B">B · Buyer pays their agent</button>'
+    +'<button class="tgl" data-scen="C">C · Split the buyer fee</button></div>'
+    +'<div class="cols" style="margin-top:14px">'
+    +b4Field("csShare","Scenario C: seller covers this share of the buyer fee (%)",50,' min="0" max="100" step="5"')
+    +'<p class="status" style="margin:22px 0 0">In a split, the seller offers a concession toward the buyer-agent fee and the buyer covers whatever is left. All three scenarios stay side by side below, because that comparison is usually the whole conversation.</p></div>'
+    +'<div id="csScenCards"></div></div>'
+    +'<div class="panel"><h3>3 · What you actually keep</h3>'
+    +'<div class="sx-3cols">'
+    +sxSelect("csRole","Your role on this deal",[["listing","Listing agent"],["buyer","Buyer\u2019s agent"],["both","Both sides"]],"listing")
+    +sxSelect("csModel","Brokerage model",[["70","70/30 split"],["80","80/20 split"],["90","90/10 split"],["flat","100% + flat fee per deal"],["custom","Custom split"]],"80")
+    +b4Field("csSplit","Custom split — your share (%)",85,' min="0" max="100" step="1"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("csFlat","Flat transaction fee (100% model)",500,' min="0" step="50"')
+    +b4Field("csCap","Split cap still remaining this year (0 = no cap)",0,' min="0" step="500"')
+    +b4Field("csPerDeal","Other per-deal fees (admin, insurance…)",0,' min="0" step="10"')+"</div>"
+    +'<div id="csVerdict"></div><div class="kv" id="csOut" style="margin-top:16px"></div>'
+    +'<div id="csCompare"></div>'
+    +'<div class="row mt"><button class="btn" id="csCopy">📋 Copy the plain-English summary</button></div>'
+    +reNote()+"</div>";
+  function read(){
+    var model=sxV(root,"csModel");
+    return {price:sxN(root,"csPrice"),feeType:sxV(root,"csFeeType"),
+      listValue:sxN(root,"csList"),buyValue:sxN(root,"csBuy"),
+      scenario:scenario,concessionSharePct:sxN(root,"csShare"),
+      role:sxV(root,"csRole"),
+      model:model==="flat"?"flat":"split",
+      splitPct:model==="custom"?sxN(root,"csSplit"):(model==="flat"?100:+model),
+      flatFee:sxN(root,"csFlat"),capRemaining:sxN(root,"csCap"),
+      perDealFees:sxN(root,"csPerDeal")};
+  }
+  var SCEN={A:["A · Seller pays both","The seller covers the listing fee and offers a concession that covers the whole buyer-agent fee."],
+    B:["B · Buyer pays their agent","The seller pays only the listing fee. The buyer pays their own agent directly, on top of the price."],
+    C:["C · Split the buyer fee","The seller concedes part of the buyer-agent fee and the buyer covers the rest out of pocket."]};
+  function calc(){
+    var sym=sxV(root,"csSym"),o=read(),r=SX_MATH.reCommission(o);
+    $$("#csScenBtns .tgl",root).forEach(function(b){
+      b.classList.toggle("on",b.getAttribute("data-scen")===scenario)});
+    if(!(o.price>0)){
+      $("#csScenCards",root).innerHTML=sxVerdict("warn","<b>Enter a sale price to run the deal.</b> The example fees are only a starting point — replace them with the numbers in your agreements.");
+      $("#csVerdict",root).innerHTML="";$("#csOut",root).innerHTML="";$("#csCompare",root).innerHTML="";
+      return;
+    }
+    $("#csScenCards",root).innerHTML='<div class="sx-cards">'
+      +["A","B","C"].map(function(k){
+        var s=r.scenarios[k];
+        return '<div class="sx-limit re-scen'+(k===scenario?" on":"")+'">'
+          +"<h4>"+esc(SCEN[k][0])+(k===scenario?' <span class="ok">● shown below</span>':"")+"</h4>"
+          +'<div class="re-scen-rows">'
+          +"<div><span>Seller pays in fees</span><b>"+reM(s.sellerPays,sym)+"</b></div>"
+          +"<div><span>Buyer pays out of pocket</span><b>"+reM(s.buyerPays,sym)+"</b></div>"
+          +"<div><span>Seller concession</span><b>"+reM(s.concession,sym)+"</b></div></div>"
+          +"<p>"+esc(SCEN[k][1])+"</p></div>";
+      }).join("")+"</div>"
+      +'<p class="status">Notice what does not change: the agents earn '+reM(r.totalFees,sym)
+      +" in total ("+rePct(r.totalPct)+" of the price) in every scenario. The scenario only decides who writes which cheque — which is exactly why it is worth negotiating openly instead of assuming.</p>";
+    var roleName=o.role==="buyer"?"the buyer\u2019s side":o.role==="both"?"both sides":"the listing side";
+    var modelName=o.model==="flat"?"100% minus a "+reM(o.flatFee,sym)+" flat fee":o.splitPct+"/"+(100-o.splitPct)+" split";
+    $("#csVerdict",root).innerHTML=sxVerdict(r.takeHome>0?"good":"bad",
+      "<b>You keep "+reM(r.takeHome,sym)+" on this deal.</b> "
+      +"Your gross on "+roleName+" is "+reM(r.gross,sym)+"; the brokerage takes "+reM(r.brokerageShare,sym)
+      +" under "+modelName+(r.capApplied?" — and your remaining cap cuts that share down, so the rest of this deal is effectively yours":"")
+      +(r.perDealFees?", plus "+reM(r.perDealFees,sym)+" of per-deal fees":"")
+      +". That is "+rePct(r.keptPct,1)+" of your gross, or "+rePct(r.effectivePct)+" of the sale price. "
+      +"Under scenario "+scenario+" the seller pays "+reM(r.chosen.sellerPays,sym)+" in fees and the buyer "
+      +(r.chosen.buyerPays>0?"adds "+reM(r.chosen.buyerPays,sym)+" out of pocket.":"adds nothing out of pocket."));
+    $("#csOut",root).innerHTML=b4Kv([
+      ["Listing fee",reM(r.listFee,sym)],
+      ["Buyer-agent fee",reM(r.buyFee,sym)],
+      ["Total fees",reM(r.totalFees,sym)+" ("+rePct(r.totalPct)+")"],
+      ["Seller concession ("+scenario+")",reM(r.chosen.concession,sym)],
+      ["Seller pays",reM(r.chosen.sellerPays,sym)+" ("+rePct(r.chosen.sellerPct)+")"],
+      ["Buyer out of pocket",reM(r.chosen.buyerPays,sym)+" ("+rePct(r.chosen.buyerPct)+")"],
+      ["Your gross",reM(r.gross,sym)],
+      ["Brokerage share",reM(r.brokerageShare,sym)],
+      ["Per-deal fees",reM(r.perDealFees,sym)],
+      ["You keep",reM(r.takeHome,sym)],
+      ["Share of gross kept",rePct(r.keptPct,1)],
+      ["Effective rate on price",rePct(r.effectivePct)]
+    ]);
+    var models=[["70/30",{model:"split",splitPct:70}],["80/20",{model:"split",splitPct:80}],
+      ["90/10",{model:"split",splitPct:90}],
+      ["100% + "+reM(o.flatFee,sym),{model:"flat",splitPct:100}]];
+    $("#csCompare",root).innerHTML='<h4 style="margin:20px 0 0;font-size:15px">The same deal under each brokerage model</h4>'
+      +sxTable(["Model","Brokerage takes","You keep","Per 12 deals like this"],
+        models.map(function(m){
+          var x=SX_MATH.reCommission(Object.assign({},o,m[1]));
+          var mine=(m[1].model===o.model&&(m[1].model==="flat"||m[1].splitPct===o.splitPct));
+          return [esc(m[0])+(mine?" ← yours":""),reM(x.brokerageShare,sym),
+            "<b>"+reM(x.takeHome,sym)+"</b>",reM(x.takeHome*12,sym)];
+        }))
+      +'<div class="sx-formula">fee = sale price × agreed % (or the flat amount you negotiated)<br>'
+      +"you keep = your gross − brokerage share − per-deal fees</div>"
+      +'<p class="status">A better split is not automatically a better brokerage — training, leads, desk and technology fees and caps all belong in the comparison. The annual simulator in this suite runs that fuller version.</p>';
+  }
+  $$("#csScenBtns .tgl",root).forEach(function(b){
+    b.addEventListener("click",function(){scenario=b.getAttribute("data-scen");calc()});
+  });
+  sxCopyBtn(root,"csCopy",function(){
+    var sym=sxV(root,"csSym"),o=read(),r=SX_MATH.reCommission(o);
+    if(!(o.price>0))return "";
+    return "Commission breakdown — "+reM(o.price,sym)+" sale (estimate)\n\n"
+      +"Listing agent fee: "+reM(r.listFee,sym)+"\n"
+      +"Buyer-agent fee: "+reM(r.buyFee,sym)+"\n"
+      +"Total fees: "+reM(r.totalFees,sym)+" ("+rePct(r.totalPct)+" of the price)\n\n"
+      +["A","B","C"].map(function(k){
+        var s=r.scenarios[k];
+        return SCEN[k][0]+": seller pays "+reM(s.sellerPays,sym)
+          +", buyer pays "+reM(s.buyerPays,sym)+" out of pocket.";
+      }).join("\n")
+      +"\n\nBroker fees and commissions are negotiable and are not set by law. "
+      +"This is an educational estimate based on the rates entered, not a settlement statement.";
+  },"Summary copied ✓");
+  sxWire(root,["csPrice","csFeeType","csSym","csList","csBuy","csShare","csRole","csModel","csSplit","csFlat","csCap","csPerDeal"],calc);
+};
+
+BUILDERS["seller-net-proceeds"]=function(root){
+  var closing=b4Iso(new Date(Date.now()+35*86400000));
+  root.innerHTML='<div class="panel"><h3>1 · The sale</h3><div class="cols">'
+    +sxText("npProperty","Property","14 Maple Street")
+    +sxText("npSeller","Prepared for","Jordan Ellis")+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +sxText("npAgent","Prepared by (agent · brokerage)","Alex Rivers · Riverside Homes")
+    +sxDate("npDate","Estimated closing date",closing)+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("npPrice","Expected sale price",400000,' min="0" step="1000"')
+    +b4Field("npPayoff","Mortgage payoff",240000,' min="0" step="1000"')
+    +'<div><label class="flabel" for="npSym">Currency</label>'+b4Sym("npSym")+"</div></div>"
+    +'<p class="status">Ask the lender for a real payoff figure before a listing presentation — it includes interest up to the closing date, so it is usually a little higher than the balance on the last statement.</p></div>'
+    +'<div class="panel"><h3>2 · Fees and costs</h3>'
+    +'<div class="sx-3cols">'
+    +sxSelect("npFeeType","Agent fees entered as",[["pct","% of the sale price"],["flat","Flat amounts"]],"pct")
+    +b4Field("npList","Listing fee (example — edit it)",2.5,' min="0" step="0.1"')
+    +b4Field("npConcession","Concession toward buyer-agent fee (0 if none)",2.5,' min="0" step="0.1"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("npBuyerCredit","Other credit to the buyer (closing help…)",0,' min="0" step="100"')
+    +b4Field("npClosing","Closing costs (title, escrow, legal…)",3200,' min="0" step="100"')
+    +b4Field("npTransfer","Transfer & recording charges",1600,' min="0" step="100"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("npLiens","Other loans or liens to clear",0,' min="0" step="100"')
+    +b4Field("npAssoc","Association fees & documents",350,' min="0" step="50"')
+    +b4Field("npRepairs","Agreed repairs or repair credit",0,' min="0" step="100"')+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("npTax","Property tax for the full year",4800,' min="0" step="100"')
+    +sxSelect("npTaxPaid","This year\u2019s property tax",[["no","Not paid yet — seller owes their share"],["yes","Paid in full — buyer reimburses the rest"]],"no")
+    +b4Field("npOther","Anything else (moving, staging…)",0,' min="0" step="100"')+"</div>"
+    +'<div id="npVerdict"></div><div class="kv" id="npOut" style="margin-top:16px"></div></div>'
+    +'<div class="panel"><h3>3 · Statement you can hand over</h3>'
+    +'<div class="inv-preview" id="npPreview"></div>'
+    +'<div class="row mt"><button class="btn primary" id="npPdf">⬇ Download PDF estimate</button>'
+    +'<button class="btn" id="npPrint">🖨 Print / save as PDF</button>'
+    +'<button class="btn" id="npCopy">📋 Copy as text</button></div>'
+    +'<div id="npSensitivity"></div>'
+    +reNote("Tax proration here runs from 1 January up to the closing date; your area may count the closing day or the tax year differently.")
+    +"</div>";
+  function read(){
+    var tax=SX_MATH.reTaxProration(sxN(root,"npTax"),sxV(root,"npDate"),sxV(root,"npTaxPaid")==="yes");
+    return {tax:tax,o:{price:sxN(root,"npPrice"),payoff:sxN(root,"npPayoff"),
+      feeType:sxV(root,"npFeeType"),listValue:sxN(root,"npList"),
+      concessionValue:sxN(root,"npConcession"),buyerCredit:sxN(root,"npBuyerCredit"),
+      closingCosts:sxN(root,"npClosing"),transferCosts:sxN(root,"npTransfer"),
+      otherLiens:sxN(root,"npLiens"),association:sxN(root,"npAssoc"),
+      repairs:sxN(root,"npRepairs"),otherCosts:sxN(root,"npOther"),
+      taxAdjustment:tax.adjustment}};
+  }
+  function lines(sym,o,r,tax){
+    var pct=function(v){return o.feeType==="pct"?" ("+rePct(v)+")":""};
+    var out=[["Sale price",o.price],["Mortgage payoff",-o.payoff]];
+    if(o.otherLiens)out.push(["Other loans or liens cleared",-o.otherLiens]);
+    out.push(["Listing fee"+pct(o.listValue),-r.listFee]);
+    if(r.concession)out.push(["Concession toward buyer-agent fee"+pct(o.concessionValue),-r.concession]);
+    if(o.buyerCredit)out.push(["Other credit to the buyer",-o.buyerCredit]);
+    if(o.closingCosts)out.push(["Closing costs (title, escrow, legal)",-o.closingCosts]);
+    if(o.transferCosts)out.push(["Transfer & recording charges",-o.transferCosts]);
+    if(tax.adjustment)out.push([tax.adjustment<0
+      ?"Property tax, seller\u2019s share ("+tax.elapsed+" of "+tax.daysInYear+" days)"
+      :"Property tax reimbursed by buyer ("+tax.remaining+" of "+tax.daysInYear+" days)",tax.adjustment]);
+    if(o.association)out.push(["Association fees & documents",-o.association]);
+    if(o.repairs)out.push(["Agreed repairs or repair credit",-o.repairs]);
+    if(o.otherCosts)out.push(["Other costs",-o.otherCosts]);
+    return out;
+  }
+  function calc(){
+    var sym=sxV(root,"npSym"),d=read(),o=d.o,r=SX_MATH.reNetProceeds(o),tax=d.tax;
+    if(!(o.price>0)){
+      $("#npVerdict",root).innerHTML=sxVerdict("warn","<b>Enter an expected sale price.</b> Everything else can stay at zero while you sketch the deal.");
+      $("#npOut",root).innerHTML="";$("#npPreview",root).innerHTML="";$("#npSensitivity",root).innerHTML="";
+      return;
+    }
+    $("#npVerdict",root).innerHTML=r.net>=0
+      ?sxVerdict("good","<b>The seller walks away with about "+reM(r.net,sym)+".</b> "
+        +"That is "+rePct(r.netPct,1)+" of the "+reM(o.price,sym)+" price, after the "
+        +reM(o.payoff,sym)+" payoff and "+reM(r.costs,sym)+" of fees and costs ("
+        +rePct(r.costsPct,1)+" of the price). The sale still breaks even down at "
+        +reM(r.breakEvenPrice,sym)+", which is the number worth knowing before negotiating.")
+      :sxVerdict("bad","<b>This sale does not cover itself — the seller would need to bring about "
+        +reM(-r.net,sym)+" to closing.</b> The price would have to reach "+reM(r.breakEvenPrice,sym)
+        +" just to break even. That is a conversation to have early and gently, with the lender\u2019s options on the table.");
+    $("#npOut",root).innerHTML=b4Kv([
+      ["Estimated net proceeds",reM(r.net,sym)],
+      ["Share of price kept",rePct(r.netPct,1)],
+      ["Equity before costs",reM(r.equity,sym)],
+      ["Agent fees & concession",reM(r.feesTotal,sym)],
+      ["All fees and costs",reM(r.costs,sym)+" ("+rePct(r.costsPct,1)+")"],
+      ["Property tax adjustment",reSigned(tax.adjustment,sym)],
+      ["Break-even price",reM(r.breakEvenPrice,sym)],
+      ["Net if price drops 5%",reM(SX_MATH.reNetProceeds(Object.assign({},o,{price:o.price*0.95})).net,sym)]
+    ]);
+    $("#npPreview",root).innerHTML=
+      '<div class="inv-head"><div><div class="inv-title">ESTIMATED NET PROCEEDS</div>'
+      +"<div>"+esc(sxV(root,"npProperty"))+"</div></div>"
+      +'<div style="text-align:right"><b>'+esc(sxV(root,"npAgent"))+"</b><br>"
+      +"Closing "+esc(sxV(root,"npDate"))+"</div></div>"
+      +'<p style="margin:14px 0 12px"><b>Prepared for:</b> '+esc(sxV(root,"npSeller"))+"</p>"
+      +'<table class="tbl"><tbody>'
+      +lines(sym,o,r,tax).map(function(l){
+        return "<tr><td>"+esc(l[0])+'</td><td style="text-align:right;white-space:nowrap">'
+          +(l[1]<0?"−"+reM(-l[1],sym):reM(l[1],sym))+"</td></tr>";
+      }).join("")
+      +'<tr><td><b>Estimated net to seller</b></td><td style="text-align:right;white-space:nowrap"><b>'
+      +reM(r.net,sym)+"</b></td></tr></tbody></table>"
+      +'<p style="margin:16px 0 0;font-size:12.5px;line-height:1.65;color:#5b6b60">'
+      +"Estimate only, based on the figures entered. It is not a settlement statement, a lender payoff quote or tax advice, and it does not include income tax on any gain. "
+      +"Broker fees and commissions are negotiable and are not set by law. Final figures come from the closing agent.</p>";
+    var rows=[-10,-5,-2.5,0,2.5,5].map(function(p){
+      var price=o.price*(1+p/100);
+      var x=SX_MATH.reNetProceeds(Object.assign({},o,{price:price}));
+      return [(p===0?"Expected price":(p>0?"+":"")+p+"%")+(p===0?" ←":""),
+        reM(price,sym),reM(x.feesTotal,sym),"<b>"+reM(x.net,sym)+"</b>"];
+    });
+    $("#npSensitivity",root).innerHTML='<h4 style="margin:22px 0 0;font-size:15px">What a different price really changes</h4>'
+      +sxTable(["Price move","Sale price","Agent fees","Net to seller"],rows)
+      +'<p class="status">Percentage fees move with the price; the payoff and most closing costs do not. That is why a 5% price cut takes more than 5% out of the seller\u2019s pocket — worth showing rather than just saying.</p>';
+  }
+  $("#npPrint",root).addEventListener("click",function(){
+    if(!$("#npPreview",root).innerHTML){toast("Enter a sale price first");return}
+    sxPrint('<div class="inv-preview">'+$("#npPreview",root).innerHTML+"</div>");
+  });
+  sxCopyBtn(root,"npCopy",function(){
+    var sym=sxV(root,"npSym"),d=read(),o=d.o,r=SX_MATH.reNetProceeds(o);
+    if(!(o.price>0))return "";
+    return "ESTIMATED NET PROCEEDS — "+sxV(root,"npProperty")
+      +"\nPrepared for: "+sxV(root,"npSeller")+" · "+sxV(root,"npAgent")
+      +"\nEstimated closing: "+sxV(root,"npDate")+"\n\n"
+      +lines(sym,o,r,d.tax).map(function(l){
+        return l[0]+": "+(l[1]<0?"-"+reM(-l[1],sym):reM(l[1],sym));
+      }).join("\n")
+      +"\n\nEstimated net to seller: "+reM(r.net,sym)
+      +"\n\nEstimate only, based on the figures entered — not a settlement statement or tax advice. "
+      +"Broker fees and commissions are negotiable and are not set by law.";
+  },"Estimate copied ✓");
+  $("#npPdf",root).addEventListener("click",function(){
+    var sym=sxV(root,"npSym"),d=read(),o=d.o,r=SX_MATH.reNetProceeds(o);
+    if(!(o.price>0)){toast("Enter a sale price first");return}
+    var L=[
+      {t:"ESTIMATED NET PROCEEDS",x:48,y:64,s:19,b:1},
+      {t:sxV(root,"npProperty").slice(0,60),x:48,y:90,s:12},
+      {t:"Prepared for: "+sxV(root,"npSeller").slice(0,52),x:48,y:118,s:12,b:1},
+      {t:"Prepared by: "+sxV(root,"npAgent").slice(0,58),x:48,y:138,s:11},
+      {t:"Estimated closing: "+sxV(root,"npDate"),x:48,y:158,s:11}
+    ];
+    var y=200;
+    lines(sym,o,r,d.tax).forEach(function(l){
+      L.push({t:String(l[0]).slice(0,66),x:48,y:y,s:11});
+      L.push({t:(l[1]<0?"-"+reM(-l[1],sym):reM(l[1],sym)),x:547,y:y,s:11,align:"right"});
+      y+=23;
+    });
+    y+=8;
+    L.push({t:"Estimated net to seller",x:48,y:y,s:13,b:1});
+    L.push({t:reM(r.net,sym),x:547,y:y,s:13,b:1,align:"right"});
+    y+=40;
+    var note="Estimate only, based on the figures entered. It is not a settlement statement, a lender payoff quote or tax advice, and it does not include income tax on any gain. Broker fees and commissions are negotiable and are not set by law. Final figures come from the closing agent.";
+    var wordsLeft=note.split(/\s+/),line="";
+    wordsLeft.forEach(function(w){
+      if((line+" "+w).length>92){L.push({t:line,x:48,y:y,s:9.5});y+=15;line=w}
+      else line=line?line+" "+w:w;
+    });
+    if(line)L.push({t:line,x:48,y:y,s:9.5});
+    L.forEach(function(x){x.t=String(x.t).replace(/[\u2019\u2018]/g,"'").replace(/[\u2212\u2013\u2014]/g,"-").replace(/\u00B7/g,"-")});
+    var blob=b4BuildPdf([L]);
+    downloadBlob(blob,"net-proceeds-estimate.pdf");
+    toast("PDF estimate downloaded ("+fmtBytes(blob.size)+") ✓");
+  });
+  sxWire(root,["npProperty","npSeller","npAgent","npDate","npPrice","npPayoff","npSym","npFeeType","npList","npConcession","npBuyerCredit","npClosing","npTransfer","npLiens","npAssoc","npRepairs","npTax","npTaxPaid","npOther"],calc);
+};
+
+BUILDERS["brokerage-split-simulator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · Your year</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("bsDeals","Deals closed per year",12,' min="0" max="300" step="1"')
+    +b4Field("bsPrice","Average sale price",400000,' min="0" step="1000"')
+    +'<div><label class="flabel" for="bsSym">Currency</label>'+b4Sym("bsSym")+"</div></div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("bsRate","Your average fee per deal (% of price, example)",2.5,' min="0" step="0.1"')
+    +b4Field("bsExpenses","Business expenses per year (marketing, fuel…)",12000,' min="0" step="500"')
+    +b4Field("bsTax","Tax reserve (% of what you keep)",20,' min="0" max="80" step="1"')+"</div>"
+    +'<p class="status">Use your own last twelve months if you have them. A split only looks generous or stingy against a real number of deals — that is the point of running the year instead of one closing.</p></div>'
+    +'<div class="panel"><h3>2 · The three offers on the table</h3>'
+    +'<h4 style="margin:4px 0 8px;font-size:15px">Offer A · Traditional split</h4><div class="sx-3cols">'
+    +b4Field("bsSplitA","Your share (%)",70,' min="0" max="100" step="1"')
+    +b4Field("bsCapA","Yearly cap on the brokerage share (0 = none)",0,' min="0" step="1000"')
+    +b4Field("bsMonthlyA","Monthly desk / tech fee",0,' min="0" step="10"')+"</div>"
+    +'<h4 style="margin:20px 0 8px;font-size:15px">Offer B · Higher split, with a cap</h4><div class="sx-3cols">'
+    +b4Field("bsSplitB","Your share (%)",80,' min="0" max="100" step="1"')
+    +b4Field("bsCapB","Yearly cap on the brokerage share (0 = none)",16000,' min="0" step="1000"')
+    +b4Field("bsMonthlyB","Monthly desk / tech fee",85,' min="0" step="10"')+"</div>"
+    +'<h4 style="margin:20px 0 8px;font-size:15px">Offer C · 100% commission + flat fee</h4><div class="sx-3cols">'
+    +b4Field("bsFlatC","Flat fee per deal",500,' min="0" step="50"')
+    +b4Field("bsMonthlyC","Monthly desk / tech fee",125,' min="0" step="10"')
+    +b4Field("bsPerDeal","Per-deal admin / insurance (all offers)",0,' min="0" step="10"')+"</div>"
+    +'<div id="bsVerdict"></div><div id="bsCards"></div><div id="bsTable"></div>'
+    +reNote("A split is only one line of an offer — leads, training, support, contract terms and how a cap resets matter as much as this maths.")
+    +"</div>";
+  function offers(deals){
+    var grossPerDeal=sxN(root,"bsPrice")*sxN(root,"bsRate")/100;
+    var base={deals:deals,grossPerDeal:grossPerDeal,
+      perDealFees:sxN(root,"bsPerDeal"),expenses:sxN(root,"bsExpenses"),
+      taxPct:sxN(root,"bsTax")};
+    return [
+      {name:"A · "+sxN(root,"bsSplitA")+"/"+(100-sxN(root,"bsSplitA"))+" split",
+       r:SX_MATH.reBrokerageYear(Object.assign({},base,{model:"split",
+         splitPct:sxN(root,"bsSplitA"),cap:sxN(root,"bsCapA"),monthlyFee:sxN(root,"bsMonthlyA")}))},
+      {name:"B · "+sxN(root,"bsSplitB")+"/"+(100-sxN(root,"bsSplitB"))+(sxN(root,"bsCapB")?" with cap":" split"),
+       r:SX_MATH.reBrokerageYear(Object.assign({},base,{model:"split",
+         splitPct:sxN(root,"bsSplitB"),cap:sxN(root,"bsCapB"),monthlyFee:sxN(root,"bsMonthlyB")}))},
+      {name:"C · 100% + flat fee",
+       r:SX_MATH.reBrokerageYear(Object.assign({},base,{model:"flat",
+         flatFee:sxN(root,"bsFlatC"),monthlyFee:sxN(root,"bsMonthlyC")}))}
+    ];
+  }
+  function calc(){
+    var sym=sxV(root,"bsSym"),deals=sxN(root,"bsDeals");
+    var list=offers(deals);
+    if(!(deals>0)||!(sxN(root,"bsPrice")>0)){
+      $("#bsVerdict",root).innerHTML=sxVerdict("warn","<b>Enter your deals per year and an average price.</b> Even a rough year shows where the models cross over.");
+      $("#bsCards",root).innerHTML="";$("#bsTable",root).innerHTML="";return;
+    }
+    var best=list.slice().sort(function(a,b){return b.r.takeHome-a.r.takeHome})[0];
+    var worst=list.slice().sort(function(a,b){return a.r.takeHome-b.r.takeHome})[0];
+    /* Where the capped split and the flat-fee offer actually cross.
+       It is rarely one clean point: a cap stops costing money once
+       you pass it, so the split can lose early and win late. */
+    var runs=[];
+    for(var d=1;d<=300;d++){
+      var x=offers(d);
+      var w=x[2].r.takeHome>x[1].r.takeHome?"C":x[1].r.takeHome>x[2].r.takeHome?"B":"=";
+      if(runs.length&&runs[runs.length-1].w===w)runs[runs.length-1].to=d;
+      else runs.push({w:w,from:d,to:d});
+    }
+    var crossNote;
+    if(runs.length===1){
+      crossNote=runs[0].w==="="
+        ?"The capped split and the flat-fee offer come out the same at every deal count we checked, so decide on support and terms."
+        :"Between the capped split and the flat-fee offer there is no crossover with these numbers — "
+          +(runs[0].w==="C"?"the flat fee wins":"the capped split wins")+" at every count from 1 to 300 deals.";
+    }else{
+      crossNote="The capped split and the flat fee cross over: "
+        +runs.filter(function(r){return r.w!=="="}).map(function(r,i,arr){
+            var who=r.w==="C"?"the flat fee wins":"the capped split wins";
+            return who+(r.from===r.to?" at "+r.from+" deal"+(r.from===1?"":"s")
+              :" from "+r.from+" to "+r.to+" deals");
+          }).join(", then ")+". A cap stops costing you money once you pass it, which is why the answer can flip — we checked every count from 1 to 300 deals rather than assuming one crossover.";
+    }
+    $("#bsVerdict",root).innerHTML=sxVerdict("good",
+      "<b>At "+deals+" deals, "+esc(best.name)+" leaves you "+reM(best.r.takeHome,sym)+" a year</b> — "
+      +reM(best.r.takeHome-worst.r.takeHome,sym)+" more than "+esc(worst.name)
+      +", on "+reM(list[0].r.gross,sym)+" of gross commission and after "
+      +reM(sxN(root,"bsExpenses"),sym)+" of business expenses. "
+      +crossNote);
+    $("#bsCards",root).innerHTML='<div class="sx-cards">'
+      +list.map(function(o){
+        return '<div class="sx-limit re-scen'+(o===best?" on":"")+'">'
+          +"<h4>"+esc(o.name)+(o===best?' <span class="ok">● best at '+deals+" deals</span>":"")+"</h4>"
+          +'<div class="re-scen-rows">'
+          +"<div><span>Gross commission</span><b>"+reM(o.r.gross,sym)+"</b></div>"
+          +"<div><span>Brokerage share</span><b>−"+reM(o.r.brokerageShare,sym)+"</b></div>"
+          +"<div><span>Desk, tech &amp; per-deal fees</span><b>−"+reM(o.r.fees,sym)+"</b></div>"
+          +"<div><span>Business expenses</span><b>−"+reM(sxN(root,"bsExpenses"),sym)+"</b></div>"
+          +'<div class="re-total"><span>You keep, before tax</span><b>'+reM(o.r.takeHome,sym)+"</b></div>"
+          +"<div><span>After a "+sxN(root,"bsTax")+"% tax reserve</span><b>"+reM(o.r.afterTaxReserve,sym)+"</b></div>"
+          +"<div><span>Per deal</span><b>"+reM(o.r.perDeal,sym)+"</b></div></div>"
+          +"<p>"+(o.r.dealsToCap
+              ?(o.r.capApplied?"You hit the cap at deal "+o.r.dealsToCap+", so every deal after that is effectively 100% yours."
+                :"The cap arrives at deal "+o.r.dealsToCap+" — you are not reaching it at "+deals+" deals, so it is not worth anything to you yet.")
+              :"You keep "+rePct(o.r.keptPct,1)+" of gross before expenses.")
+          +"</p></div>";
+      }).join("")+"</div>";
+    var counts=[4,8,12,16,24,36,50];
+    if(counts.indexOf(deals)<0)counts.push(deals);
+    counts.sort(function(a,b){return a-b});
+    $("#bsTable",root).innerHTML='<h4 style="margin:22px 0 0;font-size:15px">What you keep as the year gets busier</h4>'
+      +sxTable(["Deals / year","A · split","B · split + cap","C · 100% + flat"],
+        counts.map(function(d){
+          var x=offers(d);
+          var top=Math.max(x[0].r.takeHome,x[1].r.takeHome,x[2].r.takeHome);
+          return [d+(d===deals?" ← you":"")].concat(x.map(function(o){
+            return o.r.takeHome===top?"<b>"+reM(o.r.takeHome,sym)+"</b>":reM(o.r.takeHome,sym);
+          }));
+        }))
+      +'<div class="sx-formula">you keep = gross − brokerage share (stopped by the cap, if there is one) − monthly fees × 12 − per-deal fees − expenses</div>'
+      +'<p class="status">Fixed monthly fees punish a quiet year and barely matter in a busy one, while a cap does the opposite. Read the row you honestly expect next year, not the row you hope for.</p>';
+  }
+  sxWire(root,["bsDeals","bsPrice","bsSym","bsRate","bsExpenses","bsTax","bsSplitA","bsCapA","bsMonthlyA","bsSplitB","bsCapB","bsMonthlyB","bsFlatC","bsMonthlyC","bsPerDeal"],calc);
+};
+
+BUILDERS["buyer-fee-gap-calculator"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · The agreement and the offer</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("fgPrice","Sale price",400000,' min="0" step="1000"')
+    +b4Field("fgAgreed","Fee in the buyer\u2019s signed agreement (example)",2.5,' min="0" step="0.1"')
+    +sxSelect("fgAgreedType","Agreement fee is",[["pct","% of the price"],["flat","A flat amount"]],"pct")+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +b4Field("fgConcession","Seller concession toward that fee",2,' min="0" step="0.1"')
+    +sxSelect("fgConcessionType","Concession is",[["pct","% of the price"],["flat","A flat amount"]],"pct")
+    +'<div><label class="flabel" for="fgSym">Currency</label>'+b4Sym("fgSym")+"</div></div>"
+    +'<p class="status">The signed agreement is the ceiling: an agent generally cannot collect more than the buyer agreed to, however generous the seller is feeling. Enter the real figures from the agreement and the offer.</p>'
+    +'<h3 style="margin-top:24px">2 · The buyer\u2019s cash</h3>'
+    +'<div class="sx-3cols">'
+    +b4Field("fgDown","Down payment (% of price)",10,' min="0" max="100" step="1"')
+    +b4Field("fgClosing","Other closing costs",8000,' min="0" step="250"')
+    +b4Field("fgCash","Cash set aside in total (0 = skip)",0,' min="0" step="1000"')+"</div>"
+    +'<div id="fgVerdict"></div><div class="kv" id="fgOut" style="margin-top:16px"></div>'
+    +'<div id="fgTable"></div>'
+    +'<div class="row mt"><button class="btn" id="fgCopy">📋 Copy the explanation for your buyer</button></div>'
+    +reNote("Whether a fee or a concession can be financed, credited or written into the price depends on the lender and the rules where you are — ask before promising anything.")
+    +"</div>";
+  function read(){
+    return {price:sxN(root,"fgPrice"),agreedValue:sxN(root,"fgAgreed"),
+      agreedType:sxV(root,"fgAgreedType"),concessionValue:sxN(root,"fgConcession"),
+      concessionType:sxV(root,"fgConcessionType"),downPct:sxN(root,"fgDown"),
+      closingCosts:sxN(root,"fgClosing"),cashSetAside:sxN(root,"fgCash")};
+  }
+  function calc(){
+    var sym=sxV(root,"fgSym"),o=read(),r=SX_MATH.reFeeGap(o);
+    if(!(o.price>0)){
+      $("#fgVerdict",root).innerHTML=sxVerdict("warn","<b>Enter a sale price.</b> Then the agreement fee and the seller\u2019s concession tell you whether anything is left over.");
+      $("#fgOut",root).innerHTML="";$("#fgTable",root).innerHTML="";return;
+    }
+    $("#fgVerdict",root).innerHTML=r.gap>0
+      ?sxVerdict("warn","<b>There is a "+reM(r.gap,sym)+" gap, and the buyer owes it at closing.</b> "
+        +"The agreement says "+reM(r.agreed,sym)+"; the seller is conceding "+reM(r.concession,sym)
+        +" ("+rePct(r.coveredPct,0)+" of it). Cash needed rises from "+reM(r.cashWithoutGap,sym)
+        +" to "+reM(r.cashWithGap,sym)+". Options worth discussing before the offer goes in: ask for a larger concession, "
+        +"adjust the price, renegotiate the fee in writing, or plan for the buyer to bring the cash. "
+        +(r.shortfall?"Against the cash set aside, that leaves a "+reM(r.shortfall,sym)+" shortfall — better to know now than at the closing table.":""))
+      :sxVerdict("good","<b>No gap — the concession covers the whole agreed fee.</b> "
+        +"The agreement says "+reM(r.agreed,sym)+" and the seller is conceding "+reM(r.concession,sym)
+        +", so the buyer brings nothing extra for the fee. "
+        +(r.excess>0?"That leaves "+reM(r.excess,sym)+" of concession above the agreement. The agent generally cannot keep the excess, so agree in writing where it goes instead — a lower price or help with closing costs are the usual conversations."
+          :"Cash to close stays at "+reM(r.cashWithGap,sym)+"."));
+    $("#fgOut",root).innerHTML=b4Kv([
+      ["Agreed buyer-agent fee",reM(r.agreed,sym)],
+      ["Seller concession",reM(r.concession,sym)],
+      ["Gap the buyer owes",reM(r.gap,sym)+(r.gap?" ("+rePct(r.gapPct)+" of price)":"")],
+      ["Concession above agreement",reM(r.excess,sym)],
+      ["Fee covered",rePct(r.coveredPct,0)],
+      ["Down payment",reM(r.down,sym)],
+      ["Loan amount",reM(r.loan,sym)],
+      ["Other closing costs",reM(r.closing,sym)],
+      ["Cash to close, no gap",reM(r.cashWithoutGap,sym)],
+      ["Cash to close, with gap",reM(r.cashWithGap,sym)],
+      ["Shortfall vs cash set aside",o.cashSetAside?reM(r.shortfall,sym):"—"],
+      ["Gap per "+reM(10000,sym)+" of price",o.price?reM(r.gap/o.price*10000,sym):"—"]
+    ]);
+    var pcts=[0,0.5,1,1.5,2,2.5,3];
+    $("#fgTable",root).innerHTML='<h4 style="margin:20px 0 0;font-size:15px">If the seller\u2019s concession moves</h4>'
+      +sxTable(["Concession","Seller concedes","Buyer still owes","Cash to close"],
+        pcts.map(function(p){
+          var x=SX_MATH.reFeeGap(Object.assign({},o,{concessionValue:p,concessionType:"pct"}));
+          var mine=o.concessionType==="pct"&&p===o.concessionValue;
+          return [rePct(p)+(mine?" ← this offer":""),reM(x.concession,sym),
+            x.gap?"<b>"+reM(x.gap,sym)+"</b>":"Nothing",reM(x.cashWithGap,sym)];
+        }))
+      +'<div class="sx-formula">gap = fee in the signed agreement − seller concession (never below zero)<br>'
+      +"cash to close = down payment + closing costs + gap</div>"
+      +'<p class="status">Show this before touring, not after falling in love with a kitchen. A buyer who knows the gap on each listing can compare homes on the true cash they need, which is often not the home with the lowest price.</p>';
+  }
+  sxCopyBtn(root,"fgCopy",function(){
+    var sym=sxV(root,"fgSym"),o=read(),r=SX_MATH.reFeeGap(o);
+    if(!(o.price>0))return "";
+    return "Your agent fee on this home ("+reM(o.price,sym)+")\n\n"
+      +"The fee in our signed agreement is "+reM(r.agreed,sym)+". "
+      +"On this home the seller is offering a concession of "+reM(r.concession,sym)+" toward it. "
+      +(r.gap>0
+        ?"That leaves "+reM(r.gap,sym)+" for you to cover at closing, on top of your "
+          +reM(r.down,sym)+" down payment and about "+reM(r.closing,sym)+" of closing costs — "
+          +reM(r.cashWithGap,sym)+" in total. We can ask for a larger concession in the offer, adjust the price, or plan for the cash; I will not spring it on you later."
+        :"That covers the fee in full, so you bring nothing extra for it. Your cash to close is about "
+          +reM(r.cashWithGap,sym)+", made up of the down payment and closing costs.")
+      +"\n\nBroker fees and commissions are negotiable and are not set by law. "
+      +"This is an estimate based on the figures we entered; the closing agent confirms the final numbers.";
+  },"Explanation copied ✓");
+  sxWire(root,["fgPrice","fgAgreed","fgAgreedType","fgConcession","fgConcessionType","fgSym","fgDown","fgClosing","fgCash"],calc);
+};
+
+BUILDERS["open-house-follow-up"]=function(root){
+  root.innerHTML='<div class="panel"><h3>1 · Who, where, what happened</h3>'
+    +'<div class="cols">'
+    +sxText("ohVisitor","Visitor\u2019s first name","Sam")
+    +sxText("ohProperty","Property","14 Maple Street")+"</div>"
+    +'<div class="cols" style="margin-top:14px">'
+    +sxText("ohAgent","Your name","Alex Rivers")
+    +sxText("ohBrokerage","Brokerage","Riverside Homes")+"</div>"
+    +'<div class="sx-3cols" style="margin-top:14px">'
+    +sxText("ohPhone","Your phone","555-0134")
+    +sxText("ohPrice","Asking price (as you would write it)","$400,000")
+    +sxText("ohWhen","Open house / deadline","Saturday, 11am–2pm")+"</div>"
+    +'<label class="flabel" for="ohHighlights" style="margin-top:16px">Highlights, one per line (the first two go in the text message)</label>'
+    +'<textarea class="inp" id="ohHighlights" style="min-height:88px">sunny kitchen with a real breakfast nook\nquiet street, five minutes from the park\nnew roof in 2024</textarea>'
+    +'<div class="cols" style="margin-top:14px">'
+    +sxSelect("ohType","Message",[["thanks","Thanks for visiting the open house"],["invite","Open house invitation"],["price","Price improvement"],["deadline","Offers reviewed soon"],["similar","Not quite right? Keep in touch"]],"thanks")
+    +sxSelect("ohTone","Tone",[["friendly","Friendly"],["professional","Professional"],["short","Short and direct"]],"friendly")+"</div>"
+    +'<h3 style="margin-top:24px">2 · Disclosures to include</h3>'
+    +'<div class="checkrow">'
+    +sxCheck("ohNegotiable","Commissions are negotiable, not set by law",true)
+    +sxCheck("ohRepresented","“Already working with an agent?” line",true)
+    +sxCheck("ohEstimate","Figures are estimates",false)
+    +sxCheck("ohOptOut","Opt-out line",true)+"</div>"
+    +'<p class="status">The email carries the full disclosure block. The text message keeps the short version, because a disclosure nobody reads protects nobody — send the long form by email or hand it over in person.</p></div>'
+    +'<div class="panel"><h3>3 · Ready to send</h3>'
+    +'<h4 style="margin:4px 0 6px;font-size:15px">Text message <span class="sx-count" id="ohSmsCount"></span></h4>'
+    +'<div class="re-msg" id="ohSms"></div>'
+    +'<div class="row mt"><button class="btn primary" id="ohCopySms">📋 Copy text message</button></div>'
+    +'<h4 style="margin:22px 0 6px;font-size:15px">Email</h4>'
+    +'<div class="re-msg" id="ohEmail"></div>'
+    +'<div class="row mt"><button class="btn primary" id="ohCopyEmail">📋 Copy email</button>'
+    +'<button class="btn" id="ohCopyDisclosure">📋 Copy disclosure block only</button></div>'
+    +'<div id="ohAdvice"></div>'
+    +reNote("Follow your brokerage\u2019s required wording and the messaging-consent rules where you are; this formatter writes clean copy, it does not replace either.")
+    +"</div>";
+  function on(id){var el=$("#"+id,root);return !!(el&&el.checked)}
+  function build(){
+    var v=sxV(root,"ohVisitor").trim(),prop=sxV(root,"ohProperty").trim()||"the home",
+      agent=sxV(root,"ohAgent").trim(),brokerage=sxV(root,"ohBrokerage").trim(),
+      phone=sxV(root,"ohPhone").trim(),price=sxV(root,"ohPrice").trim(),
+      when=sxV(root,"ohWhen").trim(),type=sxV(root,"ohType"),tone=sxV(root,"ohTone");
+    var hi=sxV(root,"ohHighlights").split(/\n/).map(function(s){return s.trim().replace(/\.$/,"")}).filter(Boolean);
+    var hiSms=hi.slice(0,2).join(", ");
+    var hello=v?("Hi "+v):"Hello";
+    var sign=agent+(brokerage?", "+brokerage:"")+(phone?" · "+phone:"");
+    var core={
+      thanks:{
+        sms:hello+", thanks for stopping by "+prop+" today"+(hiSms?" — "+hiSms+"":"")+". Happy to send the details or book a quieter second look. What did you think?",
+        subject:"Thanks for visiting "+prop,
+        open:"Thank you for coming to the open house at "+prop+(price?" ("+price+")":"")+". It was good to meet you, and I hope the home was easy to look around.",
+        ask:"If it is on your shortlist, I can send the full details, answer anything the listing does not cover, or arrange a private showing at a calmer hour. And if it was not quite right, tell me what missed — that helps me spot the right one faster."},
+      invite:{
+        sms:hello+", "+prop+" is open "+(when||"this weekend")+(price?" at "+price:"")+(hiSms?" — "+hiSms+"":"")+". Come by if you are nearby; no appointment needed.",
+        subject:"Open house at "+prop+(when?" — "+when:""),
+        open:"You are invited to see "+prop+(price?", listed at "+price:"")+". The doors are open "+(when||"this weekend")+", and you do not need an appointment.",
+        ask:"If that time does not work, reply here and I will find you a private slot instead. Feel free to bring anyone whose opinion you trust."},
+      price:{
+        sms:hello+", quick update on "+prop+": the price is now "+(price||"lower")+(hiSms?". Still the same "+hiSms+"":"")+". Worth another look?",
+        subject:prop+" is now "+(price||"priced lower"),
+        open:"A short update, since you looked at "+prop+" before: the asking price is now "+(price||"lower")+". Nothing else about the home has changed.",
+        ask:"If the old price was the obstacle, this may be the moment to look again — homes tend to get busier right after a price improvement. I can show you what the monthly and cash-to-close figures look like at the new price."},
+      deadline:{
+        sms:hello+", the seller at "+prop+" is reviewing offers "+(when||"soon")+". If you are thinking about it, tell me today and I will talk you through the steps.",
+        subject:"Offers on "+prop+" are being reviewed "+(when||"soon"),
+        open:"The seller at "+prop+(price?" ("+price+")":"")+" will review offers "+(when||"soon")+", so I wanted you to hear it from me rather than see a pending sign.",
+        ask:"If you are interested, we still have time to talk through price, terms and what a clean offer looks like — including exactly what the fees and closing costs come to, in writing, before you sign anything. If you have decided against it, that is fine too; just let me know."},
+      similar:{
+        sms:hello+", thanks again for seeing "+prop+". If it was not the one, tell me the two things you would change and I will watch for homes that fit better.",
+        subject:"After "+prop+" — what should I watch for?",
+        open:"Thank you again for looking at "+prop+". Most buyers need to see a few homes before the right one is obvious, and the ones that miss are usually the most useful.",
+        ask:"If you can tell me the two or three things you would change — light, layout, street, budget — I will watch for homes that fix them and only send you the ones worth your time."}
+    }[type];
+    var sms=core.sms;
+    if(tone==="professional")sms=sms.replace("Hi ","Hello ").replace("thanks","thank you").replace("Thanks","Thank you");
+    if(tone==="short"){
+      sms=(v?v+" — ":"")+prop+(price?", "+price:"")+". "
+        +({thanks:"Thanks for visiting today. Want the details or a private showing?",
+           invite:"Open "+(when||"this weekend")+". No appointment needed.",
+           price:"New price. Worth another look?",
+           deadline:"Offers reviewed "+(when||"soon")+". Interested?",
+           similar:"Not the one? Tell me what to change and I will watch for better fits."}[type]);
+    }
+    if(on("ohRepresented"))sms+=" If you already have an agent, please pass this to them.";
+    sms+=" — "+sign;
+    if(on("ohOptOut"))sms+=" Reply STOP to opt out.";
+    /* Keep the formatter's own punctuation plain ASCII, so the segment
+       count only jumps when the agent's own words need Unicode. */
+    sms=sms.replace(/\u2014/g,"-").replace(/\u00B7/g,"-").replace(/\u2019/g,"'");
+    var disclosures=[];
+    if(on("ohNegotiable"))disclosures.push("BROKER FEES AND COMMISSIONS ARE NEGOTIABLE AND ARE NOT SET BY LAW. "
+      +"Any fee is the amount agreed in writing between you and your brokerage. You are free to negotiate it, to ask what services it covers, and to compare brokerages before you sign.");
+    if(on("ohRepresented"))disclosures.push("If you are already working with another agent under a signed agreement, this is not an attempt to solicit your business — please pass it along to them and they can arrange everything for you.");
+    if(on("ohEstimate"))disclosures.push("Any prices, payments, fees or closing figures mentioned are estimates based on the numbers available today. The closing agent and your lender confirm the final figures.");
+    if(on("ohOptOut"))disclosures.push("You are receiving this because we spoke about a home. Reply STOP, or just tell me, and I will not contact you again.");
+    var email="Subject: "+core.subject+"\n\n"
+      +(tone==="professional"?"Hello":"Hi")+(v?" "+v:"")+",\n\n"+core.open+"\n"
+      +(hi.length?"\nWhat people notice first:\n"+hi.map(function(h){return "• "+h.charAt(0).toUpperCase()+h.slice(1)}).join("\n")+"\n":"")
+      +"\n"+core.ask+"\n\n"
+      +(tone==="friendly"?"Warmly,\n":tone==="short"?"":"Kind regards,\n")
+      +agent+(brokerage?"\n"+brokerage:"")+(phone?"\n"+phone:"")
+      +(disclosures.length?"\n\n—\n"+disclosures.join("\n\n"):"");
+    return {sms:sms,email:email,disclosure:disclosures.join("\n\n"),hi:hi};
+  }
+  function calc(){
+    var m=build(),seg=SX_MATH.reSmsSegments(m.sms);
+    $("#ohSms",root).textContent=m.sms;
+    $("#ohEmail",root).textContent=m.email;
+    $("#ohSmsCount",root).textContent="· "+seg.chars+" characters · "+seg.segments
+      +" segment"+(seg.segments===1?"":"s")+(seg.unicode?" (Unicode)":"");
+    var tips=[];
+    if(seg.unicode)tips.push("An emoji, curly quote or accented letter switched the text to Unicode, which fits 70 characters per segment instead of 160. Plain punctuation sends cheaper and looks the same.");
+    if(seg.segments>3)tips.push("That is "+seg.segments+" segments — long for a text. The Short tone, or moving the detail into the email, usually gets more replies.");
+    if(!m.hi.length)tips.push("Add one specific highlight. “Great home” is forgotten by the car park; “sunny kitchen with a breakfast nook” is the thing they repeat at dinner.");
+    if(!on("ohNegotiable"))tips.push("You switched off the negotiability disclosure. Many brokerages and places require that language in writing, conspicuously — check yours before sending without it.");
+    $("#ohAdvice",root).innerHTML=tips.length
+      ?sxVerdict("warn","<b>Worth a second look.</b> "+esc(tips.join(" ")))
+      :sxVerdict("good","<b>Clean and sendable.</b> It says who you are, which home, one specific reason to care, and one easy next step — then it stops. Send the text within a couple of hours of the visit, while they still remember the kitchen.");
+  }
+  sxCopyBtn(root,"ohCopySms",function(){return build().sms},"Text message copied ✓");
+  sxCopyBtn(root,"ohCopyEmail",function(){return build().email},"Email copied ✓");
+  sxCopyBtn(root,"ohCopyDisclosure",function(){return build().disclosure},"Disclosure block copied ✓");
+  sxWire(root,["ohVisitor","ohProperty","ohAgent","ohBrokerage","ohPhone","ohPrice","ohWhen","ohHighlights","ohType","ohTone","ohNegotiable","ohRepresented","ohEstimate","ohOptOut"],calc);
+};
+
 var SEO_KW={
  "image-to-text":"image to text converter","spy-mode":"extract hidden text from image",
  "image-compressor":"image compressor","image-resizer":"image resizer","image-converter":"image converter",
@@ -8757,6 +11950,17 @@ var SEO_KW={
  "cron-helper":"cron expression helper","sql-formatter":"sql formatter","yaml-to-json":"yaml to json converter",
  "markdown-preview":"markdown preview","image-to-base64":"image to base64","contrast-checker":"contrast checker",
  "wifi-qr-generator":"wifi qr generator","loan-calculator":"loan calculator","og-image-maker":"og image maker",
+ "script-pacing-calculator":"script pacing calculator","caption-character-counter":"caption character counter",
+ "safe-zone-overlay-tester":"safe zone overlay tester","rpm-sponsorship-estimator":"rpm calculator",
+ "freelance-rate-calculator":"freelance hourly rate calculator","late-fee-retainer-calculator":"late fee calculator",
+ "gateway-fee-reverse-calculator":"paypal fee calculator reverse","profit-margin-roas-calculator":"break even roas calculator",
+ "kdp-cover-calculator":"kdp cover calculator","sku-title-formatter":"sku generator",
+ "paint-coverage-calculator":"paint coverage calculator","tile-flooring-estimator":"tile calculator",
+ "mulch-soil-gravel-calculator":"mulch calculator","job-quote-generator":"job quote generator",
+ "study-planner":"study planner","word-limit-tracker":"word limit tracker",
+ "commission-split-calculator":"real estate commission calculator","seller-net-proceeds":"seller net proceeds calculator",
+ "brokerage-split-simulator":"brokerage split calculator","buyer-fee-gap-calculator":"buyer agent fee gap calculator",
+ "open-house-follow-up":"open house follow up text template",
  "emoji-picker":"emoji picker","typing-speed-test":"typing speed test","color-palette-extractor":"color palette from image","image-color-picker":"color picker from image","photo-collage-maker":"photo collage maker","random-number-generator":"random number generator","tip-calculator":"tip calculator","fuel-cost-calculator":"fuel cost calculator"
 };
 var SEO_TITLE={
@@ -8797,16 +12001,35 @@ var CAT_SEO={
   sub:"Regex, JWT, hashes, data converters and design helpers — privately, with no upload."},
  Finance:{slug:"finance-tools",title:"Free Finance Calculators — Mortgage, Compound Interest & More | ToolSpy",
   desc:"9 free finance tools: mortgage, loan, compound interest, ROI, salary and VAT calculators, plus an invoice generator. Estimates only, no sign-up.",
-  sub:"Money estimates and an invoice maker — free, private, no sign-up."}
+  sub:"Money estimates and an invoice maker — free, private, no sign-up."},
+ Creator:{slug:"creator-tools",title:"Short-Form Video Creator Tools — Script Timing, Safe Zones & RPM | ToolSpy",
+  desc:"4 free tools for Shorts, TikTok and Reels creators: script pacing calculator, caption character counter with phone previews, safe-zone overlay tester and an RPM and sponsorship rate estimator. No upload, no sign-up.",
+  sub:"Time the script, fit the caption, keep text out from under the buttons, and price the brand deal."},
+ Freelancer:{slug:"freelancer-tools",title:"Freelancer Pricing Tools — Hourly Rate, Quotes, Late Fees & Payment Fees | ToolSpy",
+  desc:"4 free freelancer tools: an hourly rate calculator with taxes and unpaid hours, a quote and invoice generator, late fee and retainer maths, and a reverse payment fee calculator for PayPal, Payoneer and Wise.",
+  sub:"What to charge, what to invoice, and what actually lands in your account."},
+ "E-Commerce":{slug:"ecommerce-tools",title:"E-Commerce & Print-on-Demand Tools — ROAS, KDP Covers, SKUs | ToolSpy",
+  desc:"4 free seller tools: profit margin and break-even ROAS after platform fees, an exact KDP spine and cover calculator, bulk product image resizing with watermarks, and a SKU and title formatter.",
+  sub:"Real profit after fees, exact book covers, product images in bulk, and clean SKUs."},
+ Trade:{slug:"trade-estimators",title:"Trade Estimators — Paint, Tile, Mulch & Job Quotes | ToolSpy",
+  desc:"4 free estimators for painters, tilers and landscapers: paint coverage and cost, tile and grout with a cutting buffer, mulch, soil and gravel volume, and an itemised job quote generator.",
+  sub:"Material maths for the job, then a clean quote you can send the same day."},
+ Academic:{slug:"academic-tools",title:"Academic & Exam Tools — CGPA Target, Study Planner, Citations | ToolSpy",
+  desc:"4 free student tools: a GPA and CGPA target calculator showing the grades you need, an exam countdown study planner that saves your progress, APA, MLA and Chicago citations, and a word-limit tracker.",
+  sub:"The grades you need, a plan that fits the days you have, and essays that fit the limit."},
+ "Real Estate":{slug:"real-estate-tools",title:"Real Estate Agent Tools — Commission Splits, Net Proceeds & Fee Gaps | ToolSpy",
+  desc:"5 free tools for real estate agents: a commission and split calculator with seller-pays, buyer-pays and split scenarios, a printable seller net-proceeds estimator, an annual brokerage split simulator, a buyer fee gap calculator and an open-house follow-up formatter. Educational estimates; commissions are negotiable and not set by law.",
+  sub:"Who pays which fee, what the seller walks away with, and which split really pays — commissions are negotiable, never set by law."}
 };
-var HOME_SEO={title:"ToolSpy — 101 Free Online Tools: Image to Text, PDF Tools & Spy Mode",
- desc:"101 free online tools that run in your browser: image to text OCR, Spy Mode, split, compress and sign PDFs, QR code generator, random name picker and more. No upload, no sign-up."};
+var HOME_SEO={title:"ToolSpy — 122 Free Online Tools: Image to Text, PDF Tools & Spy Mode",
+ desc:"122 free online tools that run in your browser: image to text OCR, Spy Mode, split, compress and sign PDFs, QR code generator, random name picker and more. No upload, no sign-up."};
 var HOME_FAQ=[
- ["Are ToolSpy tools really free?","Yes. All 101 tools are free with no sign-up, no account and no watermark. Copy your result or download it straight to your device."],
+ ["Are ToolSpy tools really free?","Yes. All 122 tools are free with no sign-up, no account and no watermark. Copy your result or download it straight to your device."],
  ["Do my files get uploaded?","No. Images, PDFs and text are processed inside your browser, so your files never leave your device. Heavy libraries load only when you open the tool that needs them."],
  ["What is Spy Mode?","Spy Mode shows what is hidden inside an image: metadata such as date, device and location if saved in the file, hidden text, QR codes and main colours — and it clearly says when nothing hidden is found. You can also download a clean copy with metadata removed before sharing."],
  ["How do I extract text from an image?","Open Image to Text (OCR), upload or paste a screenshot, pick the text language and tap Extract Text. English is built in; other languages download their data when needed. Then copy the text or download it as a .txt file."],
  ["Can I split, compress and sign PDFs without uploading them?","Yes. The 12 PDF tools — merge, split, compress, PDF to JPG, rotate, organize, watermark, page numbers, crop, PDF to text, sign and image to PDF — all run inside your browser. Your documents never leave your device, unlike server-based PDF sites that receive your file. Password-protected PDFs cannot be processed here."],
+ ["What are the pro suites?","Six sets of tools built around one job each: short-form video creators, freelancers, e-commerce and print-on-demand sellers, local trades, students, and real estate agents. They include a script pacing calculator, a safe-zone overlay tester, a freelance rate calculator, an exact KDP cover calculator, paint and tile estimators, an exam study planner and a commission and seller net-proceeds suite."],
  ["Does ToolSpy work on a phone?","Yes. Every tool works on phone and computer in a modern browser, with large tap targets and no app to install."]];
 function toolPath(t){return "/p/"+t.id+".html"}
 function catPath(cat){return "/p/"+CAT_SEO[cat].slug+".html"}
@@ -8840,12 +12063,13 @@ var TOOLSPY_STATIC=(function(){try{
   return !!(m&&["about","privacy-policy","contact","disclaimer"].indexOf(m[1])>-1);
 }catch(e){return false}})();
 if(TOOLSPY_STATIC){document.documentElement.classList.add("static-page");var _lm=(location.pathname||"").match(/^\/p\/([a-z0-9-]+)\.html$/);if(_lm&&["about","privacy-policy","contact","disclaimer"].indexOf(_lm[1])>-1)document.documentElement.classList.add("static-legal");}
+function absUrl(p){return /^https?:\/\//.test(p)?p:"https://toolspy-tools.blogspot.com"+p}
 function setSEO(o){
   if(TOOLSPY_STATIC)return;
   document.title=o.title;
   setMeta("metaDesc","content",o.desc);
   setMeta("metaRobots","content",o.robots||"index,follow,max-image-preview:large,max-snippet:-1");
-  var absPath=/^https?:\/\//.test(o.path)?o.path:"https://toolspy-tools.blogspot.com"+o.path;
+  var absPath=absUrl(o.path);
   setMeta("metaCanonical","href",absPath);
   setMeta("ogType","content",o.type||"website");
   setMeta("ogTitle","content",o.title);setMeta("ogDesc","content",o.desc);setMeta("ogUrl","content",absPath);
@@ -8853,38 +12077,37 @@ function setSEO(o){
   var sc=document.getElementById("seoSchema");
   if(sc&&o.schema)sc.textContent=JSON.stringify(o.schema);
 }
-function orgNode(){return {"@type":"Organization","@id":"/#organization","name":"ToolSpy","url":"/",
-  "description":"ToolSpy makes 101 free online tools that run privately in your browser — image to text OCR, Spy Mode hidden text extract, image, text, PDF, utility, developer and finance tools with no upload and no sign-up."}}
+function orgNode(){return {"@type":"Organization","@id":absUrl("/#organization"),"name":"ToolSpy","url":absUrl("/"),
+  "description":"ToolSpy makes 122 free online tools that run privately in your browser — image to text OCR, Spy Mode hidden text extract, image, text, PDF, utility, developer and finance tools with no upload and no sign-up."}}
 function faqNode(faq){return {"@type":"FAQPage","mainEntity":faq.map(function(f){
   return {"@type":"Question","name":f[0],"acceptedAnswer":{"@type":"Answer","text":f[1]}}})}}
-function absUrl(p){return /^https?:\/\//.test(p)?p:"https://toolspy-tools.blogspot.com"+p}
 function crumbNode(items){return {"@type":"BreadcrumbList","itemListElement":items.map(function(it,i){
   return {"@type":"ListItem","position":i+1,"name":it[0],"item":absUrl(it[1])}})}}
 function homeSchema(){return {"@context":"https://schema.org","@graph":[orgNode(),
-  {"@type":"WebSite","@id":"/#website","name":"ToolSpy","url":"/","publisher":{"@id":"/#organization"},
+  {"@type":"WebSite","@id":absUrl("/#website"),"name":"ToolSpy","url":absUrl("/"),"publisher":{"@id":absUrl("/#organization")},
    "description":HOME_SEO.desc,"inLanguage":"en"},
-  {"@type":"WebPage","@id":"/#webpage","url":"/","name":HOME_SEO.title,
-   "isPartOf":{"@id":"/#website"},"about":{"@id":"/#organization"},"inLanguage":"en"},
+  {"@type":"WebPage","@id":absUrl("/#webpage"),"url":absUrl("/"),"name":HOME_SEO.title,"dateModified":"2026-12-20",
+   "isPartOf":{"@id":absUrl("/#website")},"about":{"@id":absUrl("/#organization")},"inLanguage":"en"},
   faqNode(HOME_FAQ)]}}
 function catSchema(cat){
-  var list=TOOLS.filter(function(t){return t.cat===cat});
+  var list=catTools(cat);
   return {"@context":"https://schema.org","@graph":[orgNode(),
-   {"@type":"CollectionPage","@id":catPath(cat)+"#webpage","url":catPath(cat),
+   {"@type":"CollectionPage","@id":absUrl(catPath(cat)+"#webpage"),"url":absUrl(catPath(cat)),"dateModified":"2026-12-20",
     "name":CAT_SEO[cat].title,"description":CAT_SEO[cat].desc,"inLanguage":"en",
-    "isPartOf":{"@type":"WebSite","name":"ToolSpy","url":"/"}},
+    "isPartOf":{"@type":"WebSite","name":"ToolSpy","url":absUrl("/")}},
    crumbNode([["Home","/"],[cat+" Tools",catPath(cat)]]),
    {"@type":"ItemList","name":cat+" tools on ToolSpy","numberOfItems":list.length,
     "itemListElement":list.map(function(t,i){return {"@type":"ListItem","position":i+1,"name":t.name,"url":absUrl(toolPath(t))}})}]};
 }
-var APP_CAT={Image:"MultimediaApplication",Text:"UtilitiesApplication",PDF:"UtilitiesApplication",Utility:"UtilitiesApplication",Finance:"FinanceApplication",Developer:"DeveloperApplication"};
+var APP_CAT={Image:"MultimediaApplication",Text:"UtilitiesApplication",PDF:"UtilitiesApplication",Utility:"UtilitiesApplication",Finance:"FinanceApplication",Developer:"DeveloperApplication",Creator:"MultimediaApplication",Freelancer:"BusinessApplication","E-Commerce":"BusinessApplication",Trade:"BusinessApplication",Academic:"EducationalApplication","Real Estate":"BusinessApplication"};
 function toolSchema(t){
   return {"@context":"https://schema.org","@graph":[orgNode(),
-   {"@type":"WebApplication","@id":toolPath(t)+"#app","name":t.name,"url":absUrl(toolPath(t)),
+   {"@type":"WebApplication","@id":absUrl(toolPath(t)+"#app"),"name":t.name,"url":absUrl(toolPath(t)),"dateModified":"2026-12-20",
     "description":toolSeoDesc(t),"applicationCategory":APP_CAT[t.cat]||"UtilitiesApplication",
     "operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript. Works in a modern web browser on phone or computer.",
     "inLanguage":"en","isAccessibleForFree":true,
     "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-    "publisher":{"@id":"/#organization"}},
+    "publisher":{"@id":absUrl("/#organization")}},
    crumbNode([["Home","/"],[t.cat+" Tools",catPath(t.cat)],[t.name,toolPath(t)]]),
    {"@type":"HowTo","name":"How to use "+t.name,
     "step":t.how.map(function(s,i){return {"@type":"HowToStep","position":i+1,"text":s}})},
@@ -8894,33 +12117,285 @@ function toolSchema(t){
 /* Data-driven depth section (Quick Facts / When to use / Good to know):
    built from the tool's own name, description, steps and category so every
    tool page carries useful, honest, non-duplicated copy without bloating
-   the bundle with 101 hand-written blocks. */
+   the bundle with 122 hand-written blocks. */
 var CAT_PITFALL={
  Image:"Very large photos can be slow on older phones, and saving as JPG removes transparency — keep a copy of your original file before editing.",
  Text:"Check the result before you rely on it for important documents, especially with special characters or very long text.",
  PDF:"Password-protected PDFs cannot be processed in the browser, and very large documents depend on your device memory. Keep your original file as a backup.",
  Utility:"Double-check values before using them for anything important — a small typing mistake changes the result.",
  Finance:"This is an estimate for planning only, not financial advice. Lender fees, taxes and exact dates can change the real figures.",
- Developer:"Never paste live passwords, private keys or production tokens into any online tool — test with sample data first."};
+ Developer:"Never paste live passwords, private keys or production tokens into any online tool — test with sample data first.",
+ Creator:"Apps change limits and layouts without much warning, and earnings vary hugely by audience and season. Treat previews and RPM ranges as close guides, and replace them with your own dashboard numbers.",
+ Freelancer:"This is planning maths, not tax or legal advice. Check tax rates, deposit rules and late-fee caps where you live before you put a number in a contract.",
+ "E-Commerce":"Platform fees, title limits and print rules change, and they vary by category. Confirm the figures against a real payout statement or template before you order stock or print a run.",
+ Trade:"Coverage figures assume a normal surface. Rough walls, wide grout joints and wet material all use more than the label promises, so keep the buffer and check the bag or tin.",
+ Academic:"Institutions set their own grade scales, word-limit rules and citation house styles. Check your brief or handbook where a mark depends on it.",
+ "Real Estate":"This is an educational estimate, not a settlement statement or legal advice. Broker fees and commissions are negotiable and are not set by law, and rules, forms and closing conventions vary by place and brokerage — check your signed agreement."};
+
+/* ---------- GEO: answer-first summary + worked examples (2026-12-20) ----------
+   One-sentence summary directly under the H1 (what it does, who it is for,
+   free/no sign-up where true), question-form headings, a visible updated
+   label, and a plain HTML worked-example table for calculator tools.
+   Example results are computed at render time from the same SX_MATH
+   functions / formulas the tools use, so the table cannot drift from
+   the tool maths. No country or region names in this copy. */
+var GEO_UPDATED="Updated December 2026";
+var GEO_AUDIENCE={Image:"anyone working with photos and images",Text:"writers, students and office workers",
+ PDF:"anyone handling documents",Utility:"everyday jobs on phone or computer",
+ Finance:"anyone planning money",Developer:"developers and site owners",
+ Creator:"short-form video creators",Freelancer:"freelancers and side-hustle sellers",
+ "E-Commerce":"online and print-on-demand sellers",Trade:"painters, tilers, landscapers and careful homeowners",
+ Academic:"students", "Real Estate":"real estate agents and their clients"};
+function geoSummary(t){
+  var d=String(t.desc||""),cut=d.search(/[.!?]\s/);
+  var first=(cut>-1?d.slice(0,cut):d).replace(/[.!?]+$/,"");
+  var who=GEO_AUDIENCE[t.cat]||"everyone";
+  var tail=t.id==="speech-to-text"
+    ?" — free for "+who+", with no sign-up, using your microphone only with permission."
+    :" — free for "+who+", with no sign-up, and it runs in your browser so nothing is uploaded.";
+  return first+tail;
+}
+function geoM(n){return moneyFmt(n,"$")}
+function geoN(n,d){return Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d})}
+var GEO_EXAMPLES={
+ "script-pacing-calculator":function(){var s=SX_MATH.pacingSeconds(150,10,150,0.3);
+  return {note:"A 150-word script in 10 sentences, read at 150 words per minute with a 0.3-second pause per sentence.",rows:[
+   ["Words in script","150"],["Speaking pace","150 words per minute"],["Spoken length",geoN(s,1)+" seconds"],
+   ["Words that fit 60 seconds",String(SX_MATH.wordsForSeconds(60,150,0.3,15))]]}},
+ "caption-character-counter":function(){var cap="Three settings I change before every upload #shorts #creator";
+  return {note:"Counting one example caption before posting it.",rows:[
+   ["Example caption",cap],["Characters",String(cap.length)],["Words",String(SX_MATH.words(cap))],
+   ["Hashtags found",String(SX_MATH.hashtags(cap).length)]]}},
+ "safe-zone-overlay-tester":function(){return {note:"Keeping on-screen text clear of the app buttons on a 9:16 video.",rows:[
+   ["Video shape","9:16 (for example 1080 × 1920)"],["Keep text below","the top bar and above the bottom caption area"],
+   ["Keep text away from","the right-hand button column"],["Safe habit","Preview the frame here before exporting"]]}},
+ "rpm-sponsorship-estimator":function(){var r=SX_MATH.rpmEstimate({monthlyViews:500000,videos:20,rpmLow:5,rpmHigh:15,sponsorCpm:25,integrationMult:1});
+  return {note:"500,000 views a month across 20 videos, at an RPM range of $5–$15.",rows:[
+   ["Average views per video",geoN(r.avgViews,0)],["Monthly ad revenue range",geoM(r.adLow)+" – "+geoM(r.adHigh)],
+   ["Per video",geoM(r.perVideoLow)+" – "+geoM(r.perVideoHigh)],["One sponsorship (mid estimate)",geoM(r.sponsorMid)]]}},
+ "freelance-rate-calculator":function(){var r=SX_MATH.freelanceRate({takeHomeMonthly:3000,expensesMonthly:400,taxPct:20,profitPct:10,weeksOff:4,billableWeek:25,unpaidWeek:10,projectHours:20,bufferPct:10});
+  return {note:"Wanting $3,000 a month take-home, with $400 expenses, 20% tax reserve, 10% profit and 25 billable hours a week.",rows:[
+   ["Revenue needed per year",geoM(r.revenueYear)],["Billable hours per year",geoN(r.billableYear,0)],
+   ["Hourly rate to charge",geoM(r.hourly)],["Day rate (8 hours)",geoM(r.dayRate)]]}},
+ "invoice-generator":function(){var r=SX_MATH.docTotals([{qty:1,price:800,kind:"labour"},{qty:2,price:150,kind:"materials"}],10,30);
+  return {note:"Labour $800 plus two material lines of $150, with 10% tax and a 30% deposit.",rows:[
+   ["Subtotal",geoM(r.subtotal)],["Tax (10%)",geoM(r.tax)],["Total due",geoM(r.total)],
+   ["Deposit (30%)",geoM(r.deposit)],["Balance after deposit",geoM(r.balance)]]}},
+ "late-fee-retainer-calculator":function(){var r=SX_MATH.lateFee({amount:2000,daysLate:45,graceDays:5,monthlyPct:1.5,flatFee:25,method:"prorated"});
+  return {note:"A $2,000 invoice paid 45 days late, after a 5-day grace period, at 1.5% a month plus a $25 flat fee.",rows:[
+   ["Chargeable days",String(r.chargeableDays)],["Interest",geoM(r.interest)],["Flat fee",geoM(r.flat)],
+   ["Total now due",geoM(r.total)]]}},
+ "gateway-fee-reverse-calculator":function(){var r=SX_MATH.gatewayReverse(1000,2.9,0.30,0);
+  return {note:"You want exactly $1,000 to land after a 2.9% + $0.30 payment fee.",rows:[
+   ["Amount you want to receive",geoM(1000)],["Fee rate","2.9% + $0.30"],["Charge the client",geoM(r.charge)],
+   ["Fee taken",geoM(r.fee)],["Check: amount received",geoM(r.check)]]}},
+ "profit-margin-roas-calculator":function(){var r=SX_MATH.profitRoas({price:49,discountPct:0,shipCharged:0,feePct:15,feeFixed:0.30,cogs:14,shipCost:6,otherCost:1,returnPct:5,conversionPct:2,desiredProfit:5,monthlyGoal:1000});
+  return {note:"A $49 product with 15% + $0.30 platform fees, $14 product cost, $6 shipping, $1 other cost and 5% returns.",rows:[
+   ["Revenue per order",geoM(r.revenue)],["Expected profit per order",geoM(r.expected)],
+   ["Margin",geoN(r.margin,1)+"%"],["Break-even ROAS",geoN(r.breakEvenRoas,2)+"×"]]}},
+ "kdp-cover-calculator":function(){var r=SX_MATH.kdpCover({trimW:6,trimH:9,pages:300,factor:0.0025,dpi:300});
+  return {note:"A 6 × 9 in paperback, 300 pages, cream paper (0.0025 in per page), 300 DPI artwork.",rows:[
+   ["Spine width",geoN(r.spine,3)+" in ("+geoN(r.spineMm,1)+" mm)"],
+   ["Full cover size with bleed",geoN(r.width,3)+" × "+geoN(r.height,3)+" in"],
+   ["Full cover in pixels",geoN(r.widthPx,0)+" × "+geoN(r.heightPx,0)+" px"],
+   ["Spine text allowed?","Yes — 300 pages is above the 79-page minimum"]]}},
+ "batch-image":function(){return {note:"Preparing one product photo for three common listing shapes.",rows:[
+   ["Square listing","2000 × 2000 px"],["Portrait pin / post","1000 × 1500 px"],
+   ["Story shape","1080 × 1920 px"],["Original file","Unchanged — you download new copies"]]}},
+ "sku-title-formatter":function(){return {note:"Building one clean SKU from brand, type, colour, size and sequence.",rows:[
+   ["Brand / type","North / Mug"],["Colour / size","Blue / 350 ml"],
+   ["Example SKU",SX_MATH.sku({brand:"North",type:"Mug",color:"Blue",size:"350ml",sequence:7})]]}},
+ "paint-coverage-calculator":function(){var r=SX_MATH.paint({length:12,width:10,height:8,doors:1,doorArea:21,windows:2,windowArea:15,coats:2,wastePct:10,coverage:350,primerCoats:1,pricePerUnit:45,primerPrice:30,metric:false});
+  return {note:"A 12 × 10 ft room with 8 ft walls, 1 door, 2 windows, 2 coats, 10% extra, coverage 350 sq ft per gallon.",rows:[
+   ["Wall area to paint",geoN(r.area,0)+" sq ft"],["Paint needed",geoN(r.amount,2)+" gallons"],
+   ["Buy (rounded up)",geoN(r.buy,2)+" gallons"],["Paint cost at $45 per gallon",geoM(r.cost)]]}},
+ "tile-flooring-estimator":function(){var r=SX_MATH.tile({length:10,width:8,rooms:1,wastePct:10,tileArea:1,perBox:10,boxCoverage:0,groutCoverage:50,adhesiveCoverage:40,pricePerBox:35,groutPrice:18,adhesivePrice:22});
+  return {note:"A 10 × 8 ft floor, 1 sq ft tiles, 10 per box, 10% cutting waste.",rows:[
+   ["Floor area",geoN(r.area,0)+" sq ft"],["Tiles needed with waste",geoN(r.pieces,0)],
+   ["Whole boxes to order",geoN(r.boxes,0)],["Estimated material cost",geoM(r.totalCost)]]}},
+ "mulch-soil-gravel-calculator":function(){var r=SX_MATH.volume({length:20,width:4,depthInches:3,beds:1,bagCubicFeet:2,pricePerBag:6,pricePerYard:45,densityLbPerYard:500});
+  return {note:"One bed 20 × 4 ft, filled 3 inches deep, sold in 2 cu ft bags or by the cubic yard.",rows:[
+   ["Volume",geoN(r.cubicFeet,1)+" cu ft ("+geoN(r.cubicYards,2)+" cu yd)"],
+   ["Bags needed",geoN(r.bags,0)],["Bag cost at $6",geoM(r.bagCost)],["Bulk cost at $45 per cu yd",geoM(r.bulkCost)]]}},
+ "job-quote-generator":function(){var r=SX_MATH.docTotals([{qty:6,price:60,kind:"labour"},{qty:1,price:180,kind:"materials"}],10,25);
+  return {note:"Six hours of labour at $60 plus $180 of materials, 10% tax, 25% deposit.",rows:[
+   ["Labour",geoM(r.labour)],["Materials",geoM(r.materials)],["Total with tax",geoM(r.total)],
+   ["Deposit (25%)",geoM(r.deposit)],["Balance on completion",geoM(r.balance)]]}},
+ "gpa-calculator":function(){var r=SX_MATH.gpaRequired({current:3.2,doneCredits:60,target:3.4,nextCredits:30,scale:4});
+  return {note:"Current CGPA 3.20 after 60 credits, target 3.40, with 30 credits still to take.",rows:[
+   ["GPA needed over the next 30 credits",geoN(r.required,2)],
+   ["Highest CGPA still reachable",geoN(r.maxCgpa,2)],
+   ["One grade mix that averages it",SX_MATH.gradeMix(r.required,30).map(function(g){return g.grade+" in "+g.credits+" credits"}).join(" + ")]]}},
+ "study-planner":function(){return {note:"Four topics needing 12 study hours, with 6 study days before revision days.",rows:[
+   ["Total study time","12 hours"],["Study days","6"],["Time per study day","2 hours"],
+   ["Habit that works","Finish each day by ticking the topic off, then revise from notes"]]}},
+ "citation-generator":function(){return {note:"One book cited three ways — the tool fills the same details into each style.",rows:[
+   ["APA (7th)","Author, A. A. (Year). Title of book. Publisher."],
+   ["MLA (9th)","Author, First. Title of Book. Publisher, Year."],
+   ["Chicago (17th)","Author, First. Title of Book. Place: Publisher, Year."]]}},
+ "word-limit-tracker":function(){var s=SX_MATH.wordStats("A clear opening sentence earns the reader. Short paragraphs keep the argument moving. Cut every word that does no work.");
+  return {note:"Checking a short draft against a word limit.",rows:[
+   ["Words",String(s.words)],["Sentences",String(s.sentences)],["Paragraphs",String(s.paragraphs)],
+   ["Filler words found",String(s.filler)]]}},
+ "commission-split-calculator":function(){var r=SX_MATH.reCommission({price:400000,listValue:3,buyValue:2.5,feeType:"pct",concessionSharePct:50,role:"listing",splitPct:80,perDealFees:0});
+  return {note:"A $400,000 sale, 3% listing fee and 2.5% buyer-agent fee from the signed agreements. Fees are negotiable and not set by law.",rows:[
+   ["Listing fee (3%)",geoM(r.listFee)],["Buyer-agent fee (2.5%)",geoM(r.buyFee)],
+   ["Scenario A — seller pays both",geoM(r.scenarios.A.sellerPays)+" seller · "+geoM(r.scenarios.A.buyerPays)+" buyer"],
+   ["Scenario B — buyer pays their agent",geoM(r.scenarios.B.sellerPays)+" seller · "+geoM(r.scenarios.B.buyerPays)+" buyer"],
+   ["Scenario C — buyer fee split 50/50",geoM(r.scenarios.C.sellerPays)+" seller · "+geoM(r.scenarios.C.buyerPays)+" buyer"],
+   ["Listing agent keeps after 80/20 split",geoM(r.takeHome)]]}},
+ "seller-net-proceeds":function(){var r=SX_MATH.reNetProceeds({price:400000,payoff:250000,listValue:3,concessionValue:2.5,feeType:"pct",closingCosts:6000,transferCosts:2000,repairs:1500});
+  return {note:"Selling at $400,000 with a $250,000 loan payoff, 3% listing fee, 2.5% buyer-fee concession and $9,500 other costs.",rows:[
+   ["Sale price",geoM(400000)],["Loan payoff",geoM(250000)],["Fees and costs",geoM(r.costs)],
+   ["Estimated net proceeds",geoM(r.net)]]}},
+ "brokerage-split-simulator":function(){var a=SX_MATH.reBrokerageYear({deals:12,grossPerDeal:10000,model:"split",splitPct:80,cap:16000,monthlyFee:100,perDealFees:200,expenses:0,taxPct:0});
+  var b=SX_MATH.reBrokerageYear({deals:12,grossPerDeal:10000,model:"flat",flatFee:500,monthlyFee:100,perDealFees:200,expenses:0,taxPct:0});
+  return {note:"Twelve deals a year at $10,000 gross commission each, $100 monthly fee and $200 per-deal fees.",rows:[
+   ["Gross commission",geoM(a.gross)],["80/20 split capped at $16,000 — net",geoM(a.net)],
+   ["100% plus $500 flat fee per deal — net",geoM(b.net)]]}},
+ "buyer-fee-gap-calculator":function(){var r=SX_MATH.reFeeGap({price:400000,agreedValue:2.5,agreedType:"pct",concessionValue:1.5,concessionType:"pct",downPct:10,closingCosts:8000,cashSetAside:60000});
+  return {note:"A $400,000 purchase, 2.5% agreed buyer-agent fee, 1.5% seller concession, 10% down and $8,000 closing costs.",rows:[
+   ["Agreed buyer-agent fee",geoM(r.agreed)],["Seller concession",geoM(r.concession)],
+   ["Fee gap the buyer covers",geoM(r.gap)],["Cash to close with the gap",geoM(r.cashWithGap)]]}},
+ "open-house-follow-up":function(){var msg="Thanks for visiting today. Happy to send the details or book a second look — just reply here.";
+  var s=SX_MATH.reSmsSegments(msg);
+  return {note:"Checking one follow-up text before sending it.",rows:[
+   ["Message",msg],["Characters",String(s.chars)],["Text segments",String(s.segments)]]}},
+ "mortgage-calculator":function(){var loan=400000-80000,r=6/1200,n=360,f=Math.pow(1+r,n),pmt=loan*r*f/(f-1);
+  return {note:"A $400,000 home, $80,000 down payment, 6% yearly rate, 30-year term, before tax and insurance.",rows:[
+   ["Loan amount",geoM(loan)],["Monthly principal + interest",geoM(pmt)],
+   ["Total interest over 30 years",geoM(pmt*n-loan)],["Total of 360 payments",geoM(pmt*n)]]}},
+ "compound-interest-calculator":function(){var bal=10000*Math.pow(1.10,10);
+  return {note:"$10,000 saved for 10 years at 10% a year, compounded yearly, with no monthly additions.",rows:[
+   ["Starting amount",geoM(10000)],["After 10 years",geoM(bal)],["Interest earned",geoM(bal-10000)]]}},
+ "roi-calculator":function(){return {note:"Putting in $5,000 and getting back $6,500 after 2 years.",rows:[
+   ["Amount invested",geoM(5000)],["Amount returned",geoM(6500)],["Gain",geoM(1500)],
+   ["Return on investment","30.0%"],["Annualised return",geoN((Math.pow(6500/5000,1/2)-1)*100,1)+"% a year"]]}},
+ "salary-calculator":function(){return {note:"Pay of $25 an hour, 40 hours a week, 52 weeks a year.",rows:[
+   ["Hourly pay",geoM(25)],["Weekly pay",geoM(25*40)],["Monthly pay (yearly ÷ 12)",geoM(25*40*52/12)],
+   ["Yearly pay",geoM(25*40*52)]]}},
+ "vat-sales-tax-calculator":function(){return {note:"Adding 20% tax to a $100 net price, then removing it again.",rows:[
+   ["Net price",geoM(100)],["Tax at 20%",geoM(20)],["Price with tax",geoM(120)],
+   ["Net inside a $120 total",geoM(120/1.2)]]}},
+ "tip-calculator":function(){return {note:"An $80 bill, 15% tip, split between 4 people.",rows:[
+   ["Bill",geoM(80)],["Tip at 15%",geoM(12)],["Total",geoM(92)],["Each person pays",geoM(92/4)]]}},
+ "fuel-cost-calculator":function(){return {note:"A 300 km trip in a car using 8 litres per 100 km, fuel at $1.60 per litre.",rows:[
+   ["Distance","300 km"],["Fuel used",geoN(300*8/100,1)+" litres"],["Trip fuel cost",geoM(300*8/100*1.6)]]}},
+ "loan-calculator":function(){var r=8/1200,n=36,f=Math.pow(1+r,n),pmt=10000*r*f/(f-1);
+  return {note:"Borrowing $10,000 at 8% a year over 3 years.",rows:[
+   ["Monthly payment",geoM(pmt)],["Total repaid",geoM(pmt*n)],["Total interest",geoM(pmt*n-10000)]]}},
+ "emi-loan-calculator":function(){var r=10/1200,n=60,f=Math.pow(1+r,n),pmt=500000*r*f/(f-1);
+  return {note:"A 500,000 loan at 10% a year over 5 years (60 monthly payments).",rows:[
+   ["Monthly EMI",geoN(pmt,2)],["Total payable",geoN(pmt*n,2)],["Total interest",geoN(pmt*n-500000,2)]]}},
+ "percentage-calculator":function(){return {note:"Three everyday percentage sums with the same numbers.",rows:[
+   ["15% of 200","30"],["45 is what percent of 180?","25%"],["200 increased by 15%","230"]]}},
+ "bmi-calculator":function(){var bmi=70/Math.pow(1.75,2);
+  return {note:"Height 1.75 m and weight 70 kg.",rows:[
+   ["BMI",geoN(bmi,1)],["Category","Healthy weight range (18.5–24.9)"],
+   ["Healthy weight range at this height",geoN(18.5*1.75*1.75,1)+"–"+geoN(24.9*1.75*1.75,1)+" kg"]]}},
+ "discount-calculator":function(){return {note:"A $120 item with 25% off, then 10% tax on the discounted price.",rows:[
+   ["Original price",geoM(120)],["You save",geoM(30)],["Price after discount",geoM(90)],
+   ["With 10% tax",geoM(99)]]}},
+ "grade-calculator":function(){var need=(90-82*0.7)/0.3;
+  return {note:"Current grade 82%, final exam worth 30% of the mark, target 90%.",rows:[
+   ["Current weighted grade","82%"],["Final exam weight","30%"],
+   ["Score needed on the final",geoN(need,1)+"%"]]}},
+ "calorie-tdee-calculator":function(){var bmr=10*70+6.25*175-5*30+5;
+  return {note:"A 30-year-old, 70 kg, 175 cm, moderately active (activity factor 1.55).",rows:[
+   ["BMR (resting calories)",geoN(bmr,0)+" kcal a day"],
+   ["TDEE (daily need)",geoN(bmr*1.55,0)+" kcal a day"],
+   ["Gentle weight-loss target",geoN(bmr*1.55-500,0)+" kcal a day"]]}},
+ "unit-converter":function(){return {note:"Converting the same measurement three ways.",rows:[
+   ["10 km",geoN(10*0.621371,2)+" miles"],["70 kg",geoN(70*2.20462,1)+" pounds"],
+   ["100 °C","212 °F"]]}}
+};
+function geoExampleHTML(t){
+  var fn=GEO_EXAMPLES[t.id];if(!fn)return "";
+  var ex;try{ex=fn()}catch(e){return ""}
+  return '<section class="howto geo-example"><h2 style="font-size:22px;margin:0 0 8px">What does a worked example look like?</h2>'
+    +'<p style="margin:0 0 12px">'+esc(ex.note)+'</p>'
+    +'<div class="geo-table-wrap"><table class="facts-table geo-table"><tbody>'
+    +ex.rows.map(function(r){return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>"}).join("")
+    +"</tbody></table></div>"
+    +'<p class="status">Example figures only — type your own numbers into the tool above for your result.</p></section>';
+}
+function geoEnsureShell(){
+  /* Self-heal an older live shell (pre-122 theme body) so the new app
+     still shows the suites band, category buttons and correct counts
+     even before every theme Edit HTML snippet lands. No-op on the
+     current demo shell. */
+  try{
+    var home=document.getElementById("homeView");if(!home)return;
+    if(!document.getElementById("suitesSec")){
+      var pop=document.getElementById("popularSec");
+      if(pop&&pop.parentNode){
+        var sec=document.createElement("section");
+        sec.className="sx-suites";sec.id="suitesSec";sec.setAttribute("aria-label","Pro suites");
+        sec.innerHTML='<div class="sec-head"><div><p class="sx-kicker">New · 6 pro suites · 25 tools</p>'
+          +'<h2>Built for the job you actually do</h2>'
+          +'<p>Not another pile of generic calculators. Each suite follows one workflow from start to finish — and everything still runs in your browser, with nothing uploaded.</p>'
+          +'</div></div><div class="sx-suite-grid" id="suiteGrid"></div>';
+        pop.parentNode.insertBefore(sec,pop);
+      }
+    }
+    var bar=document.getElementById("catBar");
+    if(bar){
+      [["Creator","🎬 Creator (4)"],["Freelancer","💼 Freelancer (4)"],["E-Commerce","🛒 E-Commerce (4)"],
+       ["Trade","🧱 Trade (4)"],["Academic","🎓 Academic (4)"],["Real Estate","🏠 Real Estate (5)"]]
+      .forEach(function(pair){
+        if(bar.querySelector('[data-cat="'+pair[0]+'"]'))return;
+        var b=document.createElement("button");
+        b.className="cat-btn";b.setAttribute("data-cat",pair[0]);b.textContent=pair[1];
+        b.addEventListener("click",function(){
+          currentCat=pair[0];currentQuery="";var si=document.getElementById("searchInput");if(si)si.value="";
+          currentView={kind:"category",cat:pair[0]};setNav(pair[0]);renderGrid();
+          setSEO({title:CAT_SEO[pair[0]].title,desc:CAT_SEO[pair[0]].desc,path:catPath(pair[0]),schema:catSchema(pair[0])});
+          setHash("#/category/"+pair[0].toLowerCase().replace(/\s+/g,"-"));
+        });
+        bar.appendChild(b);
+      });
+    }
+    if(!document.getElementById("footSuites")){
+      var fg=document.querySelector("footer .fgrid");
+      if(fg){var col=document.createElement("div");
+        col.innerHTML="<h4>Pro Suites (6)</h4><div id=\"footSuites\"></div>";fg.appendChild(col);}
+    }
+    var pills=document.querySelector(".hero .pills");
+    if(pills&&!document.getElementById("geoUpdatedPill")){
+      var pill=document.createElement("span");
+      pill.className="pill";pill.id="geoUpdatedPill";pill.innerHTML="<b>"+GEO_UPDATED+"</b>";
+      pills.appendChild(pill);
+    }
+    $$("#homeFaq p, footer .fgrid p").forEach(function(p){
+      if(p.textContent.indexOf("101")>-1)p.textContent=p.textContent.replace(/101/g,"122");
+    });
+    var lead=document.querySelector(".hero .lead");
+    if(lead&&lead.textContent.indexOf("plan money, study and documents")>-1){
+      lead.textContent="Extract text from any image, uncover what is hidden inside a photo, split, compress, organize and sign PDFs, compress, resize and convert images, make memes, GIFs, collages and QR codes, time a video script, price freelance work, check seller profit, estimate a job, plan an exam and run the maths on a home sale — free, fast, and everything runs privately in your browser. Your files never leave your device.";
+    }
+  }catch(e){}
+}
+
 function toolDepthHTML(t){
   var upload=t.id==="speech-to-text"?"Uses your microphone with permission":"No — runs in your browser";
   var rows=[["Price","Free"],["Sign-up","Not needed"],["File upload",upload],
-    ["Works on","Phone and computer"],["Category",t.cat+" tools"],["Watermark","None"]];
-  return '<section class="howto"><h2 style="font-size:22px;margin:0 0 12px">Quick facts</h2>'
+    ["Works on","Phone and computer"],["Category",t.cat+" tools"],["Watermark","None"],["Updated","December 2026"]];
+  return '<section class="howto"><h2 style="font-size:22px;margin:0 0 12px">What is '+esc(t.name)+' and is it free?</h2>'
     +'<table class="facts-table"><tbody>'
     +rows.map(function(r){return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>"}).join("")
     +"</tbody></table>"
-    +'<h3 style="margin:18px 0 6px">When to use '+esc(t.name)+"</h3><p>"
+    +'<h3 style="margin:18px 0 6px">When should you use '+esc(t.name)+"?</h3><p>"
     +esc(t.desc)+" Use it when you need the job done quickly without installing an app, creating an account or sending your file to a server — open the page, follow the steps above, then copy or download the result.</p>"
-    +'<h3 style="margin:18px 0 6px">Good to know</h3><p>'+esc(CAT_PITFALL[t.cat]||CAT_PITFALL.Utility)+"</p></section>";
+    +'<h3 style="margin:18px 0 6px">What should you know before using it?</h3><p>'+esc(CAT_PITFALL[t.cat]||CAT_PITFALL.Utility)+"</p></section>";
 }
 /* Related tools by real relevance (shared keyword tokens), plus the next two
    tools in the same category so every tool is linked from its neighbours and
    none is orphaned. */
 function relatedTools(t){
   var mine={};(t.name+" "+t.keys).toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(w.length>2)mine[w]=1});
+  var mySuite=suiteOf(t.id);
   var scored=TOOLS.filter(function(x){return x.id!==t.id}).map(function(x){
-    var score=(x.cat===t.cat?3:0)+(x.pop?1:0);
+    var score=(x.cat===t.cat?3:0)+(x.pop?1:0)+(mySuite&&mySuite.tools.indexOf(x.id)>-1?14:0);
     (x.name+" "+x.keys).toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){if(mine[w])score+=2});
     return {t:x,score:score};
   }).sort(function(a,b){return b.score-a.score});
@@ -8966,9 +12441,10 @@ function renderHome(){
   renderGrid();
   var catCounts={All:TOOLS.length};
   TOOLS.forEach(function(t){catCounts[t.cat]=(catCounts[t.cat]||0)+1});
+  SUITES.forEach(function(s){catCounts[s.cat]=s.tools.length});
   $$("#catBar .cat-btn").forEach(function(b){
     var c=b.getAttribute("data-cat");
-    var label={All:"All",Image:"🖼 Image",Text:"✍ Text",PDF:"📄 PDF",Utility:"🧰 Utility",Finance:"💰 Finance",Developer:"💻 Developer"}[c]||c;
+    var label={All:"All",Image:"🖼 Image",Text:"✍ Text",PDF:"📄 PDF",Utility:"🧰 Utility",Finance:"💰 Finance",Developer:"💻 Developer",Creator:"🎬 Creator",Freelancer:"💼 Freelancer","E-Commerce":"🛒 E-Commerce",Trade:"🧱 Trade",Academic:"🎓 Academic","Real Estate":"🏠 Real Estate"}[c]||c;
     b.textContent=label+" ("+(catCounts[c]||0)+")";
   });
   [["footImageH","Image Tools","Image"],["footTextH","Text Tools","Text"],
@@ -8982,16 +12458,18 @@ function renderHome(){
       return '<a class="flink" href="'+toolPath(t)+'" data-tool="'+t.id+'">'+esc(t.name)+"</a>"}).join("");
     wireCards(el);
   });
+  renderSuites();
   tsRenderFavRecent();
 }
 function renderGrid(){
   var q=currentQuery.trim().toLowerCase();
-  var list=TOOLS.filter(function(t){
-    if(currentCat!=="All"&&t.cat!==currentCat)return false;
+  var pool=currentCat==="All"?TOOLS:catTools(currentCat);
+  var list=pool.filter(function(t){
     if(!q)return true;
-    return (t.name+" "+t.desc+" "+t.cat+" "+t.keys).toLowerCase().indexOf(q)>-1;
+    var st=suiteOf(t.id);
+    return (t.name+" "+t.desc+" "+t.cat+" "+t.keys+" "+(st?st.cat+" "+st.short:"")).toLowerCase().indexOf(q)>-1;
   });
-  var adPrefix=q?"search":(currentCat==="All"?"home":currentCat.toLowerCase());
+  var adPrefix=q?"search":(currentCat==="All"?"home":currentCat.toLowerCase().replace(/\s+/g,"-"));
   var gridHTML="";
   list.forEach(function(t,i){
     gridHTML+=cardHTML(t);
@@ -9000,7 +12478,7 @@ function renderGrid(){
   $("#toolGrid").innerHTML=list.length?gridHTML
     :'<div class="empty"><h3 style="margin:0 0 8px">No tools found for “'+esc(currentQuery)+'”</h3><p style="margin:0">Try “ocr”, “spy”, “mortgage”, “invoice”, “pdf” or “emoji”.</p></div>';
   wireCards($("#toolGrid"));
-  $("#allTitle").textContent=q?'Results for “'+currentQuery+'”':(currentCat==="All"?"All Tools":currentCat+" Tools");
+  $("#allTitle").textContent=q?'Results for “'+currentQuery+'”':(currentCat==="All"?"All Tools":(suiteByCat(currentCat)?suiteByCat(currentCat).name:currentCat+" Tools"));
   $("#allSub").textContent=q?list.length+" tool"+(list.length===1?"":"s")+" found · every tool is free and private."
     :(currentCat==="All"?list.length+" tools · every tool is free and private. Pick a category or search above."
       :list.length+" free "+currentCat.toLowerCase()+" tools · "+CAT_SEO[currentCat].sub);
@@ -9030,7 +12508,7 @@ function goHome(cat,skipHash){
   if(cat&&cat!=="home"){currentCat=cat;currentQuery="";$("#searchInput").value="";
     currentView={kind:"category",cat:cat};renderGrid();setNav(cat);
     setSEO({title:CAT_SEO[cat].title,desc:CAT_SEO[cat].desc,path:catPath(cat),schema:catSchema(cat)});
-    if(!skipHash)setHash("#/category/"+cat.toLowerCase());
+    if(!skipHash)setHash("#/category/"+cat.toLowerCase().replace(/\s+/g,"-"));
     var el=$("#allSec");if(el)el.scrollIntoView({behavior:"smooth"})}
   else{currentCat="All";currentQuery="";$("#searchInput").value="";
     currentView={kind:"home"};renderGrid();setNav("home");
@@ -9052,19 +12530,22 @@ function openTool(id,skipHash){
     crumbsHTML(t)
     +'<button class="btn sm back" id="backBtn">← All tools</button>'
     +'<div class="tool-head"><span class="tile" style="background:'+t.color+'">'+ICONS[t.icon]+"</span>"
-    +"<div><h1>"+esc(t.name)+"</h1><p>"+esc(t.desc)+" Free online with no sign-up"
-    +(t.id==="speech-to-text"?".":" — it runs in your browser, so nothing is uploaded.")
-    +'</p><div class="row" style="margin-top:10px"><span class="tag">'+t.cat+' tool</span><span class="tag">Free</span><span class="tag">No sign-up</span><span class="tag">'+privacyTag+'</span></div></div></div>'
+    +"<div><h1>"+esc(t.name)+'</h1><p class="geo-summary">'+esc(geoSummary(t))+"</p>"
+    +'<p class="geo-updated">'+GEO_UPDATED+' · Free · No sign-up</p>'
+    +'<div class="row" style="margin-top:10px"><span class="tag">'+t.cat+' tool</span>'
+    +(suiteOf(t.id)?'<a class="tag" href="'+catPath(suiteOf(t.id).cat)+'" data-suite-tag="'+suiteOf(t.id).cat+'" style="text-decoration:none">'+suiteOf(t.id).emoji+' '+esc(suiteOf(t.id).short)+'</a>':"")
+    +'<span class="tag">Free</span><span class="tag">No sign-up</span><span class="tag">'+privacyTag+'</span></div></div></div>'
     +adSlot("tool-top","leaderboard")
     +'<div id="toolBody"></div>'
     +adSlot("tool-rectangle","rectangle")
-    +'<section class="howto"><h2 style="font-size:22px;margin:0 0 12px">How to use '+esc(t.name)+"</h2><ol>"
+    +'<section class="howto"><h2 style="font-size:22px;margin:0 0 12px">How do you use '+esc(t.name)+'?</h2><ol>'
     +t.how.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+"</ol></section>"
+    +geoExampleHTML(t)
     +toolDepthHTML(t)
     +adSlot("tool-in-article","in-article")
-    +'<section class="howto"><h2 style="font-size:22px;margin:0 0 6px">Frequently asked questions</h2>'
+    +'<section class="howto"><h2 style="font-size:22px;margin:0 0 6px">What do people ask about '+esc(t.name)+'?</h2>'
     +t.faq.map(function(f){return '<details class="faq"><summary>'+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>"}).join("")+"</section>"
-    +(related.length?'<section class="howto"><h2 style="font-size:22px;margin:0">Related tools</h2><div class="related">'
+    +(related.length?'<section class="howto"><h2 style="font-size:22px;margin:0">Which related tools might help next?</h2><div class="related">'
       +related.map(function(r){return '<a class="chip" href="'+toolPath(r)+'" data-tool="'+r.id+'" style="background:var(--surface);color:var(--ink);border-color:var(--line)">'+esc(r.name)+"</a>"}).join("")+"</div></section>":"")
     +adSlot("tool-bottom","leaderboard");
   $("#backBtn").addEventListener("click",function(){goHome("home")});
@@ -9073,13 +12554,15 @@ function openTool(id,skipHash){
   $$('.crumbs [data-nav="home"]',$("#toolWrap")).forEach(function(a){
     a.addEventListener("click",function(e){e.preventDefault();goHome("home")})});
   wireCards($("#toolWrap"));
+  $$("[data-suite-tag]",$("#toolWrap")).forEach(function(a){
+    a.addEventListener("click",function(e){e.preventDefault();goHome(a.getAttribute("data-suite-tag"))})});
   var fb=$("#favBtn");if(fb){syncFavBtn();fb.addEventListener("click",function(){tsToggleFav(id)})}
   BUILDERS[id]($("#toolBody"));
   window.scrollTo({top:0});
 }
 $$("[data-nav]").forEach(function(b){b.addEventListener("click",function(){
   var n=b.getAttribute("data-nav");
-  if(TOOLSPY_STATIC){location.href=(n==="home"||n==="search")?"/":catPath(n);return}
+  if(TOOLSPY_STATIC){location.assign((n==="home"||n==="search")?"/":catPath(n));return}
   if(n==="search"){goHome("home");setTimeout(function(){$("#searchInput").focus()},350)}
   else goHome(n);
 })});
@@ -9089,7 +12572,7 @@ $$("#catBar .cat-btn").forEach(function(b){b.addEventListener("click",function()
   currentCat=c;currentQuery="";$("#searchInput").value="";
   currentView={kind:"category",cat:c};setNav(c);renderGrid();
   setSEO({title:CAT_SEO[c].title,desc:CAT_SEO[c].desc,path:catPath(c),schema:catSchema(c)});
-  setHash("#/category/"+c.toLowerCase());
+  setHash("#/category/"+c.toLowerCase().replace(/\s+/g,"-"));
 })});
 $("#searchInput").addEventListener("input",function(){currentQuery=this.value;renderGrid()});
 $("#searchBtn").addEventListener("click",function(){currentQuery=$("#searchInput").value;renderGrid();
@@ -9126,7 +12609,7 @@ function tsSuggest(file){
   var name=(file.name||"").toLowerCase(),type=file.type||"";
   var ext=name.split(".").pop();
   if(type.indexOf("image/")===0||["png","jpg","jpeg","webp","gif","bmp","svg"].indexOf(ext)>-1)
-    return ext==="svg"?["svg-to-png","image-compressor","image-to-text"]:["image-to-text","spy-mode","image-compressor","image-resizer","exif-remover","batch-image","image-to-base64","image-to-pdf"];
+    return ext==="svg"?["svg-to-png","image-compressor","image-to-text"]:["image-to-text","spy-mode","image-compressor","image-resizer","safe-zone-overlay-tester","batch-image","exif-remover","image-to-pdf"];
   if(type==="application/pdf"||ext==="pdf")return["merge-pdf","split-pdf","compress-pdf","pdf-to-jpg","pdf-to-text","sign-pdf"];
   if(ext==="csv")return["csv-to-json","word-counter"];
   if(ext==="json")return["json-formatter","json-to-csv"];
@@ -9195,7 +12678,7 @@ function tsInitUX(){
   var sel=0,results=[];
   function renderCmdk(){
     var q=document.getElementById("cmdkInput").value.trim().toLowerCase();
-    results=TOOLS.filter(function(t){return !q||(t.name+" "+t.desc+" "+t.cat+" "+t.keys).toLowerCase().indexOf(q)>-1}).slice(0,12);
+    results=TOOLS.filter(function(t){var st=suiteOf(t.id);return !q||(t.name+" "+t.desc+" "+t.cat+" "+t.keys+" "+(st?st.cat+" "+st.short:"")).toLowerCase().indexOf(q)>-1}).slice(0,12);
     if(sel>=results.length)sel=0;
     document.getElementById("cmdkList").innerHTML=results.length?results.map(function(t,i){
       return '<button class="cmdk-item'+(i===sel?" on":"")+'" data-cmdk="'+t.id+'"><span>'+esc(t.name)+'</span><span class="tag">'+t.cat+"</span></button>"}).join("")
@@ -9233,6 +12716,7 @@ function tsRenderFavRecent(){
   wireCards(fav);wireCards(rec);
 }
 
+geoEnsureShell();
 tsInitUX();
 renderHome();
 function routeFromHash(){
@@ -9240,8 +12724,8 @@ function routeFromHash(){
   var h=location.hash||"";
   var m=h.match(/^#\/tool\/([a-z0-9-]+)$/);
   if(m&&toolById(m[1])){if(!(currentView.kind==="tool"&&currentView.id===m[1]))openTool(m[1],true);return}
-  var c=h.match(/^#\/category\/(image|text|pdf|utility|finance|developer)$/i);
-  if(c){var cl=c[1].toLowerCase(),cat=cl==="pdf"?"PDF":cl.charAt(0).toUpperCase()+cl.slice(1);
+  var c=h.match(/^#\/category\/(image|text|pdf|utility|finance|developer|creator|freelancer|e-commerce|trade|academic|real-estate)$/i);
+  if(c){var cl=c[1].toLowerCase(),cat=cl==="pdf"?"PDF":cl==="e-commerce"?"E-Commerce":cl==="real-estate"?"Real Estate":cl.charAt(0).toUpperCase()+cl.slice(1);
     if(!(currentView.kind==="category"&&currentView.cat===cat))goHome(cat,true);return}
   if(h==="#/"||h===""||h==="#"){
     if(currentView.kind!=="home")goHome("home",true);
@@ -9258,9 +12742,10 @@ document.addEventListener("click",function(e){
   if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
   var m=(a.getAttribute("href")||"").match(/^\/p\/([a-z0-9-]+)\.html$/);
   if(!m)return;
-  var cats={"image-tools":"Image","text-tools":"Text","pdf-tools":"PDF","utility-tools":"Utility","finance-tools":"Finance","developer-tools":"Developer"};
+  var cats={"image-tools":"Image","text-tools":"Text","pdf-tools":"PDF","utility-tools":"Utility","finance-tools":"Finance","developer-tools":"Developer","creator-tools":"Creator","freelancer-tools":"Freelancer","ecommerce-tools":"E-Commerce","trade-estimators":"Trade","academic-tools":"Academic","real-estate-tools":"Real Estate"};
   if(cats[m[1]]){e.preventDefault();goHome(cats[m[1]])}
   else if(toolById(m[1])){e.preventDefault();openTool(m[1])}
 });
 window.addEventListener("hashchange",routeFromHash);
 routeFromHash();
+
