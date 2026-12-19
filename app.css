@@ -1,4 +1,4 @@
-/* ToolSpy app.css — 122 tools, synced from demo 2026-12-20. Cache-bust ?v=20261220geo122 */
+/* ToolSpy app.css — 122 tools, 9 designs, synced demo 2026-12-20. Cache-bust ?v=20261220design */
 :root{
   --bg:#f4f6f0; --surface:#ffffff; --surface2:#eef2e6; --ink:#14201a; --muted:#5b6b60;
   --line:#dde5d3; --accent:#4d7c0f; --accent2:#65a30d; --lime:#a3e635; --dark:#0c1a12;
@@ -105,9 +105,20 @@ section.block{padding:34px 0 6px}
 .ad-leaderboard,.ad-in-article{width:min(728px,100%);height:90px;min-height:90px}
 .ad-rectangle{width:min(300px,100%);height:250px;min-height:250px}
 .ad-in-feed{grid-column:1/-1;width:min(728px,100%);height:90px;min-height:90px;margin:2px auto}
-.ad-rail{display:none}
-@media(min-width:1560px) and (min-height:760px){
-  .ad-rail{display:grid;position:fixed;top:96px;left:calc(50% + 614px);width:160px;height:600px;min-height:600px;margin:0;z-index:40}
+/* side rail: sits in flow beside the pro suites band (it used to float fixed
+   outside the wrap, where only 1560px+ screens ever saw it). The rail keeps
+   its exact 160x600 skyscraper size and sticks while the suites scroll past;
+   below 1100px there is no honest room beside a 3x2 grid, so the same slot
+   drops under the suites as a standard 300x250 rectangle. */
+.ad-rail{width:160px;height:600px;min-height:600px;margin:0}
+.suites-row{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:18px;align-items:start;margin-top:34px}
+.suites-row .sx-suites{margin-top:0;min-width:0}
+.suites-row .ad-rail{position:sticky;top:90px}
+@media(max-width:1099px){
+  .suites-row{grid-template-columns:minmax(0,1fr)}
+  .suites-row .ad-rail{position:static;width:min(300px,100%);height:250px;min-height:250px;margin:2px auto 0}
+  .ad-rail .ad-size-lg{display:none}
+  .ad-rail .ad-size-sm{display:inline}
 }
 .ad-anchor{display:none}
 .ad-close{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--ink);font-size:19px;line-height:1;display:grid;place-items:center;padding:0}
@@ -402,8 +413,14 @@ mark{background:#fde68a;color:#111;border-radius:3px;padding:0 1px}
 .sx-suites .sec-head h2{color:#fff}
 .sx-suites .sec-head p{color:var(--on-dark-soft)}
 .sx-suites .sx-kicker{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px}
-.sx-suite-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
-.sx-suite{background:var(--dark-surface);border:1px solid var(--dark-line2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:9px}
+/* six suites, always balanced: 3×2 desktop, 2×3 tablet, stacked on phones.
+   Fixed column counts on purpose — auto-fit left five cards in one line with
+   the sixth hanging underneath. 1fr rows keep every card the same height,
+   even though Real Estate lists five tools and the others list four. */
+.sx-suite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
+@media(max-width:980px){.sx-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.sx-suite-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:14px}}
+.sx-suite{background:var(--dark-surface);border:1px solid var(--dark-line2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:9px;min-width:0}
 .sx-suite:hover{border-color:var(--lime)}
 .sx-suite .tile{width:46px;height:46px;border-radius:13px}
 .sx-suite h3{margin:0;font-size:16.5px;color:#fff;line-height:1.3}
@@ -484,6 +501,1326 @@ mark{background:#fde68a;color:#111;border-radius:3px;padding:0 1px}
   body.sx-printing>*{display:none!important}
   body.sx-printing #sxPrintArea{display:block!important;color:#111;background:#fff;padding:8mm 4mm;font-family:"Sora",system-ui,sans-serif}
   body.sx-printing #sxPrintArea .inv-preview{border:0;padding:0}
+}
+
+/* ---------- motion & polish (demo) ----------
+   Everything here animates transform or opacity only, so the browser can
+   composite it without repainting the page. No libraries, no images, no
+   layout animation. Colours come from --glow/--lime, so all six theme
+   palettes get their own version of the effects for free. The whole block
+   is switched off at the bottom for prefers-reduced-motion, and the reveal
+   script never hides anything in that case either. */
+
+/* hero: two soft glows drift slowly behind the grid. The pseudo-element is
+   larger than the hero and moves as one layer; JS pauses it off-screen. */
+.hero::before{content:"";position:absolute;inset:-22% -12%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(560px 300px at 82% 8%,rgba(var(--glow),.34),transparent 65%),
+    radial-gradient(440px 260px at 8% 92%,rgba(var(--glow),.16),transparent 65%),
+    radial-gradient(300px 180px at 55% 110%,rgba(var(--glow),.10),transparent 70%);
+  animation:fxHeroDrift 16s ease-in-out infinite alternate;will-change:transform}
+.hero.fx-paused::before,.hero.fx-paused h1 em{animation-play-state:paused}
+@keyframes fxHeroDrift{
+  from{transform:translate3d(-2.5%,-1.5%,0) scale(1)}
+  50%{transform:translate3d(1.5%,2%,0) scale(1.07)}
+  to{transform:translate3d(3%,-1%,0) scale(1.03)}}
+.hero::after{z-index:0}
+/* headline accent: a slow sheen through the lime word, still solid lime
+   where background-clip:text is not supported */
+@supports((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1 em{background:linear-gradient(100deg,var(--lime) 20%,var(--accent-hover) 42%,#ffffff 50%,var(--accent-hover) 58%,var(--lime) 80%);
+    background-size:240% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:fxSheen 7s ease-in-out infinite}
+  @keyframes fxSheen{0%,55%{background-position:115% 0}85%,100%{background-position:-15% 0}}
+}
+/* hero content settles in once on load, top to bottom */
+@keyframes fxRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero h1{animation:fxRise .6s cubic-bezier(.22,.8,.32,1) both}
+.hero p.lead{animation:fxRise .6s cubic-bezier(.22,.8,.32,1) .08s both}
+.hero .searchbar{animation:fxRise .6s cubic-bezier(.22,.8,.32,1) .16s both}
+.hero .chips{animation:fxRise .6s cubic-bezier(.22,.8,.32,1) .24s both}
+.hero .pills{animation:fxRise .6s cubic-bezier(.22,.8,.32,1) .32s both}
+.searchbar input{transition:border-color .2s,box-shadow .2s}
+.searchbar input:focus{box-shadow:0 0 0 4px rgba(var(--glow),.22),0 0 26px rgba(var(--glow),.18)}
+.logo-mark{transition:transform .25s cubic-bezier(.22,.8,.32,1),box-shadow .25s}
+.logo:hover .logo-mark{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 18px rgba(var(--glow),.55)}
+
+/* scroll reveal: JS adds .fx-rv only when motion is welcome and an
+   IntersectionObserver exists, so content is never hidden without JS.
+   --fx-d carries the stagger (suites step across their row, tool cards
+   step lightly). Classes come off again once the reveal finishes, which
+   hands transform back to the snappier hover transition. */
+body .fx-rv{opacity:0;transform:translateY(18px);
+  transition:opacity .55s ease var(--fx-d,0ms),transform .55s cubic-bezier(.22,.8,.32,1) var(--fx-d,0ms)}
+body .sx-suite.fx-rv{transform:translateY(24px) scale(.985)}
+body .fx-rv.fx-in{opacity:1;transform:none}
+
+/* cards: lift, accent shadow, icon pop and one shine sweep. Hover effects
+   live behind (hover:hover) so a tap on a phone never leaves a card stuck
+   in its hovered state; keyboard focus gets the same lift. */
+.card,.sx-suite,.why .w{position:relative}
+.card,.sx-suite{overflow:hidden;isolation:isolate}
+.card::after,.sx-suite::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:55%;z-index:2;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.34) 50%,transparent);
+  transform:translateX(-220%) skewX(-18deg)}
+.card{transition:transform .2s cubic-bezier(.22,.8,.32,1),border-color .2s,box-shadow .2s}
+.sx-suite{transition:transform .22s cubic-bezier(.22,.8,.32,1),border-color .2s,box-shadow .22s}
+.why .w{transition:transform .2s cubic-bezier(.22,.8,.32,1),border-color .2s,box-shadow .2s}
+.card .tile,.sx-suite .tile{transition:transform .25s cubic-bezier(.34,1.4,.5,1)}
+.card .open{transition:transform .2s}
+.card .open{display:inline-block}
+@media(hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-5px);border-color:rgba(var(--glow),.85);
+    box-shadow:0 18px 38px rgba(10,25,15,.16),0 0 0 1px rgba(var(--glow),.35),0 10px 30px rgba(var(--glow),.14)}
+  .card:hover::after,.sx-suite:hover::after{transform:translateX(340%) skewX(-18deg);transition:transform .75s ease}
+  .card:hover .tile{transform:scale(1.1) rotate(-5deg)}
+  .card:hover .open{transform:translateX(3px)}
+  .sx-suite:hover{transform:translateY(-5px);
+    box-shadow:0 20px 40px rgba(0,0,0,.35),0 0 26px rgba(var(--glow),.18)}
+  .sx-suite:hover .tile{transform:scale(1.1) rotate(-5deg)}
+  .why .w:hover{transform:translateY(-4px);border-color:rgba(var(--glow),.8);box-shadow:0 14px 30px rgba(10,25,15,.12)}
+  .sx-suite-tools a{transition:background .15s,color .15s,transform .15s}
+  .sx-suite-tools a:hover{transform:translateX(4px)}
+  nav.main button,.chip,.cat-btn{transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
+  .chip:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(var(--glow),.20)}
+  .cat-btn:hover{transform:translateY(-2px);border-color:rgba(var(--glow),.9)}
+}
+.card:focus-visible{transform:translateY(-4px);border-color:var(--accent2);outline:2px solid rgba(var(--glow),.8);outline-offset:2px}
+.card:active{transform:translateY(-1px) scale(.995)}
+
+/* buttons: small lift, primary glow, a pressed feel, and a ripple that
+   starts where the finger or cursor landed (span added by JS, removed
+   when its animation ends). */
+.btn,.cat-btn,.chip{position:relative;overflow:hidden}
+.btn{transition:transform .15s cubic-bezier(.22,.8,.32,1),border-color .15s,background .15s,box-shadow .15s,color .15s}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 22px rgba(10,25,15,.14)}
+  .btn.primary:hover:not(:disabled){box-shadow:0 10px 26px rgba(var(--glow),.45)}
+}
+.btn:active:not(:disabled),.cat-btn:active,.chip:active{transform:translateY(0) scale(.97)}
+.fx-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+  background:rgba(var(--glow),.45);transform:translate(-50%,-50%) scale(0);
+  animation:fxRipple .55s ease-out forwards}
+.btn.primary .fx-ripple{background:rgba(255,255,255,.65)}
+@keyframes fxRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* ad placeholders: the dashed frame stays honest, a soft accent halo
+   breathes around it. Only the halo's opacity animates — no shadow repaint
+   across a dozen slots — and slots stay still until they have scrolled in. */
+.ad{box-shadow:0 0 0 1px rgba(var(--glow),.10),0 0 22px rgba(var(--glow),.07)}
+.ad::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  border:1.5px solid rgba(var(--glow),.75);opacity:.18;animation:fxAdGlow 4.5s ease-in-out infinite}
+.ad.fx-rv:not(.fx-in)::before{animation-play-state:paused}
+@keyframes fxAdGlow{0%,100%{opacity:.14}50%{opacity:.5}}
+
+/* reduced motion: no drift, no sheen, no reveal, no ripple (JS checks
+   too), no lift. Colour feedback on hover and focus still works. */
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero h1 em,.hero h1,.hero p.lead,.hero .searchbar,.hero .chips,.hero .pills,
+  .ad::before,.fx-ripple{animation:none!important}
+  .fx-rv{opacity:1!important;transform:none!important}
+  .card:hover,.sx-suite:hover,.why .w:hover,.btn:hover,.chip:hover,.cat-btn:hover,
+  .card:hover .tile,.sx-suite:hover .tile,.sx-suite-tools a:hover,.logo:hover .logo-mark{transform:none!important}
+  .card::after,.sx-suite::after{display:none}
+}
+
+/* ---------- futuristic glass layer (demo) ----------
+   A restrained glass-and-neon treatment over the existing layout. Real
+   backdrop blur is used only where it earns its cost — the sticky header,
+   the hero search bar, the six suite cards and the phone nav — because
+   blurring a 122-card grid would tax every scroll on a mid-range phone.
+   Tool cards get the same language with translucent gradients, a gradient
+   border and layered shadows instead, which composite for free. Every
+   colour still flows from --glow/--lime, so all six theme palettes and
+   both colour schemes keep working. */
+
+/* typography: Chakra Petch carries the display voice, Sora stays in charge
+   of everything people actually read, JetBrains Mono labels the machine-y
+   bits (tags, kickers, pills). */
+.hero h1,.sec-head h2,.tool-head h1,.sx-suite h3,.logo b,.empty h3{
+  font-family:"Chakra Petch","Sora",system-ui,sans-serif;font-weight:700}
+.hero h1{letter-spacing:-.005em;line-height:1.08}
+.sec-head h2{letter-spacing:0}
+.logo b{font-size:22px;letter-spacing:.01em}
+.logo small{font-family:"JetBrains Mono",monospace;letter-spacing:.22em;font-size:10px}
+.sx-suites .sx-kicker,.tag,.pill,.priv,.ad-label{
+  font-family:"JetBrains Mono",monospace}
+.tag{letter-spacing:.1em;border:1px solid rgba(var(--glow),.35)}
+.pill{font-size:11.5px;letter-spacing:.02em}
+/* neon rule under every section heading */
+.sec-head h2::after{content:"";display:block;width:56px;height:3px;margin-top:9px;border-radius:3px;
+  background:linear-gradient(90deg,var(--lime),rgba(var(--glow),0));
+  box-shadow:0 0 12px rgba(var(--glow),.65)}
+
+/* page ambience: two very soft accent washes, painted once, never fixed
+   (fixed backgrounds cause repaint jank on phones) */
+html body{background-image:
+    radial-gradient(900px 420px at 100% 0%,rgba(var(--glow),.10),transparent 65%),
+    radial-gradient(760px 380px at 0% 1400px,rgba(var(--glow),.07),transparent 65%);
+  background-repeat:no-repeat}
+
+/* glass header and phone nav */
+header{background:var(--dark);
+  background:color-mix(in srgb,var(--dark) 82%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border-bottom:1px solid rgba(var(--glow),.30);
+  box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+nav.main button.on{background:linear-gradient(135deg,rgba(var(--glow),.26),rgba(var(--glow),.10));
+  box-shadow:inset 0 0 0 1px rgba(var(--glow),.45),0 0 16px rgba(var(--glow),.18);color:#fff}
+.priv{background:rgba(var(--glow),.08);border-color:rgba(var(--glow),.45);
+  box-shadow:0 0 14px rgba(var(--glow),.14),inset 0 1px 0 rgba(255,255,255,.10)}
+.logo-mark{box-shadow:0 0 20px rgba(var(--glow),.45),inset 0 1px 0 rgba(255,255,255,.55)}
+@media(max-width:760px){
+  .bnav{background:color-mix(in srgb,var(--dark) 86%,transparent);
+    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+    border-top:1px solid rgba(var(--glow),.30)}
+}
+
+/* gradient-mesh hero: the drifting layer from the motion block gains two
+   more colours, and the grid layer gains HUD rings in the empty corner.
+   Text sits over the darkest part, so contrast doesn't move. */
+.hero{border-bottom:1px solid rgba(var(--glow),.55);
+  box-shadow:0 24px 60px rgba(6,18,10,.35),0 1px 18px rgba(var(--glow),.35)}
+.hero::before{background:
+    radial-gradient(560px 320px at 84% 4%,rgba(var(--glow),.42),transparent 65%),
+    radial-gradient(460px 300px at 62% 108%,color-mix(in srgb,var(--lime2) 34%,transparent),transparent 68%),
+    radial-gradient(420px 280px at 4% 96%,rgba(var(--glow),.20),transparent 68%),
+    radial-gradient(300px 200px at 34% -8%,color-mix(in srgb,var(--lime2) 20%,transparent),transparent 70%)}
+.hero::after{background-image:
+    radial-gradient(circle at 90% 16%,transparent 104px,rgba(var(--glow),.40) 105px,transparent 107px,
+      transparent 158px,rgba(var(--glow),.22) 159px,transparent 161px,
+      transparent 226px,rgba(var(--glow),.13) 227px,transparent 229px),
+    linear-gradient(rgba(var(--glow),.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(var(--glow),.055) 1px,transparent 1px);
+  background-size:auto,44px 44px,44px 44px}
+
+/* the search bar becomes one glass console; the input lives inside it */
+.searchbar{max-width:700px;padding:8px;gap:8px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+  border:1px solid rgba(var(--glow),.40);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:0 22px 48px rgba(0,0,0,.38),0 0 30px rgba(var(--glow),.14),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:border-color .2s,box-shadow .2s}
+.searchbar:focus-within{border-color:rgba(var(--glow),.85);
+  box-shadow:0 22px 48px rgba(0,0,0,.38),0 0 0 4px rgba(var(--glow),.20),0 0 44px rgba(var(--glow),.30),inset 0 1px 0 rgba(255,255,255,.22)}
+.searchbar input{background:transparent;border:0;min-height:52px;padding:0 14px}
+.searchbar input:focus{box-shadow:none}
+.searchbar .btn{border-radius:14px;min-height:52px;padding:11px 24px}
+@media(max-width:560px){.searchbar .btn{flex:1 1 100%}}
+
+/* glass chips and pills (translucent sheen, no blur — there are fifteen) */
+.chip,.pill{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1px solid rgba(var(--glow),.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.18)}
+.chip:hover{border-color:rgba(var(--glow),.85);color:#fff}
+
+/* primary actions carry the neon gradient; quiet buttons get depth */
+.btn.primary{border-color:transparent;
+  background:linear-gradient(135deg,var(--accent-hover),var(--lime) 52%,color-mix(in srgb,var(--lime) 72%,var(--lime2)));
+  box-shadow:0 10px 26px rgba(var(--glow),.35),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn.primary:hover:not(:disabled){
+  background:linear-gradient(135deg,#ffffff 0%,var(--accent-hover) 30%,var(--lime) 80%)}
+.btn.dark{background:linear-gradient(160deg,var(--dark2),var(--dark));border-color:rgba(var(--glow),.35)}
+
+/* premium cards: gradient border via a masked pseudo-element (the shine
+   already owns ::after), a corner wash of accent, layered depth, and a
+   glossy icon tile. No blur anywhere in the long grid. */
+.card::before,.sx-suite::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  padding:1px;pointer-events:none;z-index:1;
+  background:linear-gradient(135deg,rgba(var(--glow),.90),rgba(var(--glow),.18) 34%,transparent 58%,rgba(var(--glow),.50));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude}
+.card{background:
+    radial-gradient(260px 150px at 100% 0%,rgba(var(--glow),.13),transparent 70%),
+    linear-gradient(165deg,var(--surface),color-mix(in srgb,var(--surface) 93%,var(--lime)));
+  border-color:transparent;
+  box-shadow:0 2px 6px rgba(12,28,17,.06),0 16px 36px rgba(12,28,17,.10),inset 0 1px 0 rgba(255,255,255,.7)}
+.tile{background-image:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,0) 52%,rgba(0,0,0,.20))!important;
+  box-shadow:0 10px 20px rgba(8,20,12,.24),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.18)}
+.card .open{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.02em}
+.why .w{background:
+    radial-gradient(240px 140px at 100% 0%,rgba(var(--glow),.11),transparent 70%),
+    linear-gradient(165deg,var(--surface),color-mix(in srgb,var(--surface) 94%,var(--lime)));
+  box-shadow:0 2px 6px rgba(12,28,17,.05),0 14px 32px rgba(12,28,17,.09)}
+
+/* category bar: glassy at rest, neon-rimmed when chosen */
+.cat-btn{background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--surface) 90%,var(--surface2)));
+  box-shadow:0 6px 16px rgba(12,28,17,.07),inset 0 1px 0 rgba(255,255,255,.7)}
+.cat-btn.on{background:linear-gradient(160deg,var(--dark2),var(--dark));color:#fff;
+  border-color:rgba(var(--glow),.80);
+  box-shadow:0 10px 24px rgba(6,18,10,.30),0 0 20px rgba(var(--glow),.28)}
+@media(prefers-color-scheme:dark){
+  .cat-btn.on{background:linear-gradient(135deg,var(--accent-hover),var(--lime));color:var(--accent-ink);border-color:transparent}
+  .card,.why .w{box-shadow:0 2px 6px rgba(0,0,0,.30),0 18px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08)}
+  .cat-btn,.panel{box-shadow:0 10px 26px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)}
+}
+
+/* suites: a mesh band holding six real glass cards */
+.sx-suites{position:relative;overflow:hidden;
+  background:
+    radial-gradient(640px 320px at 94% -14%,rgba(var(--glow),.34),transparent 65%),
+    radial-gradient(520px 300px at 0% 112%,color-mix(in srgb,var(--lime2) 26%,transparent),transparent 68%),
+    radial-gradient(360px 220px at 46% 116%,rgba(var(--glow),.14),transparent 70%),
+    linear-gradient(165deg,var(--dark2),var(--dark) 68%);
+  border:1px solid rgba(var(--glow),.40);
+  box-shadow:0 30px 70px rgba(6,18,10,.38),0 0 44px rgba(var(--glow),.12),inset 0 1px 0 rgba(255,255,255,.10)}
+.sx-suite{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 55%,rgba(var(--glow),.06));
+  border-color:transparent;
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 18px 40px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.20)}
+.sx-suite-tools a{border:1px solid transparent}
+.sx-suite-tools a:hover{background:rgba(var(--glow),.12);border-color:rgba(var(--glow),.35)}
+.sx-suite .btn{background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  border-color:rgba(var(--glow),.45)}
+.sx-suite .btn:hover{border-color:rgba(var(--glow),.95);box-shadow:0 0 20px rgba(var(--glow),.25)}
+
+/* tool pages keep up: deep panels, glowing drop zone and focus states */
+.panel{border-radius:20px;
+  background:linear-gradient(170deg,var(--surface),color-mix(in srgb,var(--surface) 95%,var(--lime)));
+  box-shadow:0 2px 6px rgba(12,28,17,.05),0 20px 44px rgba(12,28,17,.11),inset 0 1px 0 rgba(255,255,255,.35)}
+.panel h3{font-family:"Chakra Petch","Sora",system-ui,sans-serif;letter-spacing:.01em}
+.drop{background:radial-gradient(420px 180px at 50% 0%,rgba(var(--glow),.16),transparent 70%),var(--surface2);
+  box-shadow:inset 0 0 34px rgba(var(--glow),.10)}
+select.inp:focus,input.inp:focus,textarea.inp:focus{box-shadow:0 0 0 4px rgba(var(--glow),.18)}
+.tgl.on{box-shadow:0 0 16px rgba(var(--glow),.25)}
+footer{border-top:1px solid rgba(var(--glow),.45);
+  background:radial-gradient(700px 260px at 88% 0%,rgba(var(--glow),.16),transparent 68%),var(--dark)}
+.ad{background:linear-gradient(150deg,rgba(var(--glow),.07),transparent 60%),var(--surface2)}
+
+/* phones get a lighter blur — same look, less GPU work while scrolling */
+@media(max-width:760px){
+  header{-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
+  .searchbar{-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+  .sx-suite{-webkit-backdrop-filter:blur(9px) saturate(150%);backdrop-filter:blur(9px) saturate(150%)}
+  .hero::after{background-size:auto,36px 36px,36px 36px}
+}
+
+/* ---------- design picker + five designs (demo) ----------
+   Theme colour and design are two separate choices. The colour picker
+   keeps owning the palette (--lime/--glow/--dark and friends); the design
+   picker only changes shape, glass, glow, type, spacing and how the
+   background is treated. Every rule below reads its colours from those
+   same variables (color-mix where a design needs its own brightness), so
+   all five designs work with all six palettes. Futuristic is the look the
+   page already had, so it needs no rules of its own — choosing it simply
+   removes the other layers. The choice lives in localStorage as
+   toolspy-design and a tiny script in <head> applies it before first
+   paint, so a saved design never flashes the default first. */
+
+/* room for two header buttons: the nav gives back a little padding
+   instead of letting the bar wrap onto a second line */
+.hbar{gap:10px}
+nav.main button{padding:10px 9px}
+.priv{padding:8px 10px}
+.design-picker{position:relative;flex:none}
+.design-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--dark-line2);padding:0;display:grid;place-items:center;background:rgba(var(--glow),.10);color:var(--lime)}
+.design-btn:hover{border-color:var(--lime)}
+.design-btn:focus-visible,.design-opt:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.design-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:80;width:min(296px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px}
+.design-panel[hidden]{display:none}
+.design-panel h2{margin:0 0 4px;font-size:14px;letter-spacing:.02em}
+.design-panel .design-note{margin:0 0 11px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.design-opts{display:flex;flex-direction:column;gap:8px}
+.design-opt{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 12px 8px 9px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;width:100%}
+.design-opt:hover{border-color:var(--accent2);background:var(--surface2)}
+.design-opt.on{border-color:var(--accent2);box-shadow:inset 0 0 0 1.5px var(--accent2)}
+.design-opt b{display:block;font-size:14.5px;line-height:1.25}
+.design-opt small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:1px}
+.design-opt .theme-check{margin-left:auto;font-weight:900;color:var(--accent);visibility:hidden;flex:none}
+.design-opt.on .theme-check{visibility:visible}
+/* miniature preview of each design, painted with the current palette */
+.design-prev{width:52px;height:40px;border-radius:9px;flex:none;position:relative;overflow:hidden;border:1px solid var(--line)}
+.design-prev::before{content:"";position:absolute;left:7px;top:8px;width:24px;height:5px;border-radius:3px;background:var(--lime)}
+.design-prev::after{content:"";position:absolute;left:7px;bottom:7px;width:17px;height:13px;border-radius:4px;background:rgba(255,255,255,.85);box-shadow:21px 0 0 rgba(255,255,255,.45)}
+.design-prev[data-design="futuristic"]{background:radial-gradient(34px 22px at 88% 0%,rgba(var(--glow),.65),transparent 70%),linear-gradient(160deg,var(--dark2),var(--dark))}
+.design-prev[data-design="classic"]{background:linear-gradient(var(--dark) 0 38%,#f1f1ee 38%)}
+.design-prev[data-design="classic"]::after{background:#fff;border:1px solid #d8d8d2;box-shadow:21px 0 0 #fff}
+.design-prev[data-design="minimal"]{background:#ffffff}
+.design-prev[data-design="minimal"]::before{background:color-mix(in srgb,var(--lime) 55%,#222)}
+.design-prev[data-design="minimal"]::after{background:#fff;border:1px solid #e3e3de;box-shadow:21px 0 0 #fff,0 3px 8px rgba(0,0,0,.08)}
+.design-prev[data-design="neon"]{background:radial-gradient(36px 24px at 85% 0%,rgba(var(--glow),.9),transparent 70%),#050607;border-color:rgba(var(--glow),.9);box-shadow:inset 0 0 12px rgba(var(--glow),.45)}
+.design-prev[data-design="neon"]::before{box-shadow:0 0 8px rgba(var(--glow),1)}
+.design-prev[data-design="neon"]::after{background:rgba(10,14,12,.9);border:1px solid rgba(var(--glow),.95);box-shadow:21px 0 0 rgba(10,14,12,.9),0 0 8px rgba(var(--glow),.6)}
+.design-prev[data-design="aurora"]{background:radial-gradient(30px 24px at 8% 0%,rgba(45,212,191,.85),transparent 72%),radial-gradient(32px 26px at 92% 12%,rgba(232,121,249,.8),transparent 72%),radial-gradient(34px 26px at 55% 108%,rgba(129,140,248,.85),transparent 72%),linear-gradient(150deg,var(--dark2),var(--dark))}
+
+/* ----- Classic Clean: flat colour, honest borders, no glow ----- */
+:root[data-design="classic"]{--radius:12px}
+html[data-design="classic"] body{background-image:none}
+html[data-design="classic"] .hero h1,html[data-design="classic"] .sec-head h2,html[data-design="classic"] .tool-head h1,
+html[data-design="classic"] .sx-suite h3,html[data-design="classic"] .logo b,html[data-design="classic"] .empty h3,
+html[data-design="classic"] .panel h3{font-family:"Sora",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+html[data-design="classic"] .logo small,html[data-design="classic"] .sx-suites .sx-kicker,html[data-design="classic"] .tag,
+html[data-design="classic"] .pill,html[data-design="classic"] .priv,html[data-design="classic"] .ad-label,
+html[data-design="classic"] .card .open{font-family:"Sora",system-ui,sans-serif}
+html[data-design="classic"] .logo small{letter-spacing:.08em;font-size:11px}
+html[data-design="classic"] .sec-head h2::after{display:none}
+html[data-design="classic"] .tag{border:0;letter-spacing:.07em}
+html[data-design="classic"] header{background:var(--dark);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--dark-line);box-shadow:none}
+html[data-design="classic"] nav.main button.on{background:var(--dark-hover);box-shadow:none}
+html[data-design="classic"] .priv,html[data-design="classic"] .logo-mark{box-shadow:none}
+html[data-design="classic"] .priv{background:transparent;border-color:var(--dark-line2)}
+html[data-design="classic"] .bnav{background:var(--dark);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--dark-line)}
+html[data-design="classic"] .hero{background:var(--dark);border-bottom:0;box-shadow:none;border-radius:0 0 20px 20px}
+html[data-design="classic"] .hero::before,html[data-design="classic"] .hero::after{display:none}
+html[data-design="classic"] .hero h1 em{background:none;-webkit-text-fill-color:var(--lime);color:var(--lime);animation:none}
+html[data-design="classic"] .searchbar{max-width:680px;padding:0;gap:10px;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html[data-design="classic"] .searchbar:focus-within{box-shadow:none}
+html[data-design="classic"] .searchbar input{background:var(--dark-input);border:1px solid var(--dark-line2);border-radius:12px;min-height:54px;padding:0 18px}
+html[data-design="classic"] .searchbar input:focus{border-color:var(--lime);box-shadow:none}
+html[data-design="classic"] .searchbar .btn{border-radius:12px;min-height:54px}
+html[data-design="classic"] .chip,html[data-design="classic"] .pill{background:var(--dark-surface);border:1px solid var(--dark-line2);box-shadow:none}
+html[data-design="classic"] .pill{background:transparent}
+html[data-design="classic"] .btn{border-radius:10px}
+html[data-design="classic"] .btn.primary{background:var(--lime);border-color:var(--lime);box-shadow:none}
+html[data-design="classic"] .btn.primary:hover:not(:disabled){background:var(--accent-hover)}
+html[data-design="classic"] .btn.dark{background:var(--dark);border-color:var(--dark)}
+html[data-design="classic"] .card,html[data-design="classic"] .why .w{background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 3px rgba(10,20,14,.07)}
+html[data-design="classic"] .card::before,html[data-design="classic"] .sx-suite::before,
+html[data-design="classic"] .card::after,html[data-design="classic"] .sx-suite::after{display:none}
+html[data-design="classic"] .tile{background-image:none!important;box-shadow:none}
+html[data-design="classic"] .cat-btn{background:var(--surface);box-shadow:none}
+html[data-design="classic"] .cat-btn.on{background:var(--dark);color:#fff;border-color:var(--dark);box-shadow:none}
+@media(prefers-color-scheme:dark){html[data-design="classic"] .cat-btn.on{background:var(--lime);color:var(--accent-ink);border-color:var(--lime)}}
+html[data-design="classic"] .sx-suites{background:var(--dark);border:1px solid var(--dark-line);box-shadow:none;border-radius:16px}
+html[data-design="classic"] .sx-suite{background:var(--dark-surface);border:1px solid var(--dark-line2);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:12px}
+html[data-design="classic"] .sx-suite-tools a:hover{background:var(--dark-hover);border-color:transparent}
+html[data-design="classic"] .sx-suite .btn{background:transparent;border-color:var(--dark-line2);box-shadow:none}
+html[data-design="classic"] .panel{background:var(--surface);border-radius:12px;box-shadow:0 1px 3px rgba(10,20,14,.07)}
+html[data-design="classic"] .drop{background:var(--surface2);box-shadow:none}
+html[data-design="classic"] select.inp:focus,html[data-design="classic"] input.inp:focus,html[data-design="classic"] textarea.inp:focus{box-shadow:none}
+html[data-design="classic"] .tgl.on{box-shadow:none}
+html[data-design="classic"] footer{background:var(--dark);border-top:0}
+html[data-design="classic"] .ad{background:var(--surface2);box-shadow:none}
+html[data-design="classic"] .ad::before{display:none}
+html[data-design="classic"] .fx-ripple{display:none}
+@media(hover:hover) and (pointer:fine){
+  html[data-design="classic"] .card:hover{transform:translateY(-2px);border-color:var(--accent2);box-shadow:0 4px 12px rgba(10,20,14,.10)}
+  html[data-design="classic"] .sx-suite:hover{transform:translateY(-2px);border-color:var(--lime);box-shadow:none}
+  html[data-design="classic"] .why .w:hover{transform:translateY(-2px);border-color:var(--accent2);box-shadow:0 4px 12px rgba(10,20,14,.08)}
+  html[data-design="classic"] .btn:hover:not(:disabled),html[data-design="classic"] .btn.primary:hover:not(:disabled){transform:none;box-shadow:none}
+  html[data-design="classic"] .chip:hover,html[data-design="classic"] .cat-btn:hover{transform:none;box-shadow:none}
+  html[data-design="classic"] .card:hover .tile,html[data-design="classic"] .sx-suite:hover .tile{transform:none}
+}
+
+/* ----- Minimal Light: bright and airy, even on a dark system -----
+   The surfaces are mixed from the current palette instead of fixed greys,
+   so Ocean stays blue-tinted and Sunset stays warm. The accent is darkened
+   from --lime because the bright lime that works on a dark page is not
+   readable as small text on white. */
+:root[data-design="minimal"]{
+  color-scheme:light;--radius:20px;
+  --bg:color-mix(in srgb,var(--lime) 4%,#fdfdfc);--surface:#ffffff;
+  --surface2:color-mix(in srgb,var(--lime) 8%,#f4f4f1);
+  --ink:color-mix(in srgb,var(--dark) 92%,#000);
+  --muted:color-mix(in srgb,var(--dark) 64%,#ffffff);
+  --line:color-mix(in srgb,var(--lime) 16%,#e4e4df);
+  --accent:color-mix(in srgb,var(--lime) 42%,#151515);
+  --accent2:color-mix(in srgb,var(--lime) 55%,#2a2a2a);
+  --shadow:0 12px 34px rgba(20,26,22,.07);--warnbg:#fef3c7;--warn:#b45309;--bad:#b91c1c;--good:#15803d}
+html[data-design="minimal"] body{background-image:none}
+html[data-design="minimal"] .wrap{max-width:1120px}
+html[data-design="minimal"] .hero h1,html[data-design="minimal"] .sec-head h2,html[data-design="minimal"] .tool-head h1,
+html[data-design="minimal"] .sx-suite h3,html[data-design="minimal"] .logo b,html[data-design="minimal"] .empty h3,
+html[data-design="minimal"] .panel h3{font-family:"Sora",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+html[data-design="minimal"] .logo small,html[data-design="minimal"] .sx-suites .sx-kicker,html[data-design="minimal"] .tag,
+html[data-design="minimal"] .pill,html[data-design="minimal"] .priv,html[data-design="minimal"] .ad-label,
+html[data-design="minimal"] .card .open{font-family:"Sora",system-ui,sans-serif}
+html[data-design="minimal"] .logo small{letter-spacing:.1em;font-size:10.5px;color:var(--muted)}
+html[data-design="minimal"] .sec-head h2::after{width:36px;height:3px;background:var(--accent2);box-shadow:none}
+html[data-design="minimal"] .tag{border:0;letter-spacing:.06em}
+html[data-design="minimal"] header{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:none;color:var(--ink)}
+html[data-design="minimal"] .logo{color:var(--ink)}
+html[data-design="minimal"] .logo-mark{box-shadow:none}
+html[data-design="minimal"] nav.main button{color:var(--muted)}
+html[data-design="minimal"] nav.main button:hover,html[data-design="minimal"] nav.main button.on{background:var(--surface2);color:var(--ink);box-shadow:none}
+html[data-design="minimal"] .priv{color:var(--accent);background:var(--surface2);border-color:var(--line);box-shadow:none}
+html[data-design="minimal"] .theme-btn,html[data-design="minimal"] .design-btn{border-color:var(--line)}
+html[data-design="minimal"] .design-btn{background:var(--surface2);color:var(--accent)}
+html[data-design="minimal"] .bnav{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+html[data-design="minimal"] .bnav button{color:var(--muted)}
+html[data-design="minimal"] .bnav button.on{color:var(--accent)}
+html[data-design="minimal"] .hero{background:radial-gradient(760px 340px at 92% -10%,rgba(var(--glow),.16),transparent 65%),#ffffff;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none;border-radius:0;padding:66px 0 56px}
+html[data-design="minimal"] .hero::before,html[data-design="minimal"] .hero::after{display:none}
+html[data-design="minimal"] .hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.06}
+html[data-design="minimal"] .hero h1 em{background:none;-webkit-text-fill-color:var(--accent);color:var(--accent);animation:none}
+html[data-design="minimal"] .hero p.lead{color:var(--muted);line-height:1.7}
+html[data-design="minimal"] .searchbar{padding:7px;border-radius:999px;background:#fff;border:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 16px 40px rgba(20,26,22,.09)}
+html[data-design="minimal"] .searchbar:focus-within{border-color:var(--accent2);box-shadow:0 16px 40px rgba(20,26,22,.10),0 0 0 4px rgba(var(--glow),.20)}
+html[data-design="minimal"] .searchbar input{color:var(--ink);padding:0 20px}
+html[data-design="minimal"] .searchbar input::placeholder{color:var(--muted)}
+html[data-design="minimal"] .searchbar .btn{border-radius:999px}
+@media(max-width:560px){html[data-design="minimal"] .searchbar{border-radius:26px}}
+html[data-design="minimal"] .chips span{color:var(--muted)}
+html[data-design="minimal"] .chip,html[data-design="minimal"] .pill{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,26,22,.05)}
+html[data-design="minimal"] .chip:hover{border-color:var(--accent2);color:var(--ink)}
+html[data-design="minimal"] .pill b{color:var(--accent)}
+html[data-design="minimal"] .btn{border-radius:999px}
+html[data-design="minimal"] .btn.primary{background:var(--lime);border-color:var(--lime);box-shadow:0 10px 24px rgba(var(--glow),.30)}
+html[data-design="minimal"] .btn.primary:hover:not(:disabled){background:var(--accent-hover)}
+html[data-design="minimal"] .btn.dark{background:var(--dark);border-color:var(--dark)}
+html[data-design="minimal"] section.block{padding:48px 0 10px}
+html[data-design="minimal"] .grid{gap:22px}
+html[data-design="minimal"] .card,html[data-design="minimal"] .why .w{background:#fff;border:1px solid var(--line);box-shadow:0 8px 28px rgba(20,26,22,.06);padding:26px;gap:12px}
+html[data-design="minimal"] .card::before,html[data-design="minimal"] .sx-suite::before,
+html[data-design="minimal"] .card::after,html[data-design="minimal"] .sx-suite::after{display:none}
+html[data-design="minimal"] .tile{background-image:none!important;box-shadow:0 8px 18px rgba(20,26,22,.14);border-radius:16px}
+html[data-design="minimal"] .cat-btn{background:#fff;box-shadow:0 4px 14px rgba(20,26,22,.05)}
+html[data-design="minimal"] .cat-btn.on{background:var(--dark);color:#fff;border-color:var(--dark);box-shadow:0 10px 24px rgba(20,26,22,.18)}
+html[data-design="minimal"] .tgl.on{color:var(--lime);box-shadow:none}
+html[data-design="minimal"] .sx-suites{background:var(--surface2);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:28px;padding:36px 30px 30px}
+html[data-design="minimal"] .sx-suites .sec-head h2{color:var(--ink)}
+html[data-design="minimal"] .sx-suites .sec-head p{color:var(--muted)}
+html[data-design="minimal"] .sx-suites .sx-kicker{color:var(--accent)}
+html[data-design="minimal"] .sx-suite{background:#fff;border:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 8px 28px rgba(20,26,22,.06);border-radius:20px;padding:24px}
+html[data-design="minimal"] .sx-suite h3{color:var(--ink)}
+html[data-design="minimal"] .sx-suite p{color:var(--muted)}
+html[data-design="minimal"] .sx-suite-tools a{color:var(--ink)}
+html[data-design="minimal"] .sx-suite-tools a::before{color:var(--accent)}
+html[data-design="minimal"] .sx-suite-tools a:hover{background:var(--surface2);color:var(--accent);border-color:transparent}
+html[data-design="minimal"] .sx-suite .btn{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:none}
+html[data-design="minimal"] .sx-suite .btn:hover{border-color:var(--accent2);color:var(--accent);box-shadow:none}
+html[data-design="minimal"] .panel{background:#fff;border-radius:22px;box-shadow:0 10px 34px rgba(20,26,22,.07);padding:28px}
+html[data-design="minimal"] .drop{background:var(--surface2);box-shadow:none;border-radius:18px}
+html[data-design="minimal"] select.inp,html[data-design="minimal"] input.inp,html[data-design="minimal"] textarea.inp{background:#fff;border-radius:14px}
+html[data-design="minimal"] footer{background:#fff;border-top:1px solid var(--line);color:var(--muted)}
+html[data-design="minimal"] footer h4{color:var(--ink)}
+html[data-design="minimal"] footer button.flink,html[data-design="minimal"] footer a.flink,html[data-design="minimal"] .legal-links a{color:var(--muted)}
+html[data-design="minimal"] footer button.flink:hover,html[data-design="minimal"] footer a.flink:hover,html[data-design="minimal"] .legal-links a:hover{color:var(--accent)}
+html[data-design="minimal"] .copyright{border-top:1px solid var(--line);color:var(--muted)}
+html[data-design="minimal"] .ad{background:#fff;box-shadow:none}
+html[data-design="minimal"] .ad::before{display:none}
+html[data-design="minimal"] .fx-ripple{display:none}
+@media(max-width:760px){
+  html[data-design="minimal"] .hero{padding:44px 0 40px}
+  html[data-design="minimal"] .panel{padding:20px}
+  html[data-design="minimal"] .sx-suites{padding:26px 18px 22px}
+  html[data-design="minimal"] .card{padding:22px}
+}
+@media(hover:hover) and (pointer:fine){
+  html[data-design="minimal"] .card:hover{transform:translateY(-4px);border-color:var(--accent2);box-shadow:0 18px 42px rgba(20,26,22,.11)}
+  html[data-design="minimal"] .sx-suite:hover{transform:translateY(-4px);border-color:var(--accent2);box-shadow:0 18px 42px rgba(20,26,22,.10)}
+  html[data-design="minimal"] .why .w:hover{transform:translateY(-3px);border-color:var(--accent2);box-shadow:0 14px 34px rgba(20,26,22,.09)}
+  html[data-design="minimal"] .btn:hover:not(:disabled){box-shadow:0 12px 26px rgba(20,26,22,.10)}
+  html[data-design="minimal"] .btn.primary:hover:not(:disabled){box-shadow:0 14px 30px rgba(var(--glow),.38)}
+}
+
+/* ----- Neon Night: dark everywhere, the palette turned up ----- */
+:root[data-design="neon"]{
+  color-scheme:dark;--radius:16px;
+  --bg:color-mix(in srgb,var(--dark) 78%,#000);
+  --surface:color-mix(in srgb,var(--dark2) 86%,#000);
+  --surface2:var(--dark-surface);--ink:var(--on-dark);--muted:var(--on-dark-muted);
+  --line:var(--dark-line2);--accent:var(--lime);--accent2:var(--lime);
+  --shadow:0 14px 40px rgba(0,0,0,.55);--warnbg:#3a2c10;--warn:#fbbf24;--bad:#f87171;--good:#4ade80}
+html[data-design="neon"] body{background-image:
+    radial-gradient(900px 460px at 100% 0%,rgba(var(--glow),.16),transparent 65%),
+    radial-gradient(800px 420px at 0% 1400px,rgba(var(--glow),.11),transparent 65%),
+    radial-gradient(800px 420px at 100% 3000px,rgba(var(--glow),.09),transparent 65%)}
+html[data-design="neon"] header{background:color-mix(in srgb,var(--dark) 74%,transparent);border-bottom:1px solid rgba(var(--glow),.85);
+  box-shadow:0 1px 22px rgba(var(--glow),.45),0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-design="neon"] .logo-mark{box-shadow:0 0 30px rgba(var(--glow),.85),inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-design="neon"] .logo b{text-shadow:0 0 18px rgba(var(--glow),.55)}
+html[data-design="neon"] nav.main button.on{background:linear-gradient(135deg,rgba(var(--glow),.42),rgba(var(--glow),.14));
+  box-shadow:inset 0 0 0 1px rgba(var(--glow),.95),0 0 24px rgba(var(--glow),.45)}
+html[data-design="neon"] .priv{border-color:rgba(var(--glow),.9);box-shadow:0 0 20px rgba(var(--glow),.35)}
+html[data-design="neon"] .design-btn{box-shadow:0 0 16px rgba(var(--glow),.35)}
+html[data-design="neon"] .bnav{border-top:1px solid rgba(var(--glow),.85);box-shadow:0 -1px 22px rgba(var(--glow),.40)}
+html[data-design="neon"] .hero{background:radial-gradient(760px 380px at 88% -10%,rgba(var(--glow),.34),transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--dark2) 82%,#000),color-mix(in srgb,var(--dark) 72%,#000) 68%);
+  border-bottom:1px solid rgba(var(--glow),.95);box-shadow:0 28px 70px rgba(0,0,0,.6),0 2px 34px rgba(var(--glow),.55)}
+html[data-design="neon"] .hero::before{background:
+    radial-gradient(560px 320px at 84% 4%,rgba(var(--glow),.62),transparent 65%),
+    radial-gradient(460px 300px at 62% 108%,color-mix(in srgb,var(--lime2) 48%,transparent),transparent 68%),
+    radial-gradient(420px 280px at 4% 96%,rgba(var(--glow),.30),transparent 68%),
+    radial-gradient(300px 200px at 34% -8%,color-mix(in srgb,var(--lime2) 30%,transparent),transparent 70%)}
+html[data-design="neon"] .hero::after{background-image:
+    radial-gradient(circle at 90% 16%,transparent 104px,rgba(var(--glow),.75) 105px,transparent 107px,
+      transparent 158px,rgba(var(--glow),.45) 159px,transparent 161px,
+      transparent 226px,rgba(var(--glow),.28) 227px,transparent 229px),
+    linear-gradient(rgba(var(--glow),.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(var(--glow),.10) 1px,transparent 1px)}
+html[data-design="neon"] .hero h1 em{filter:drop-shadow(0 0 20px rgba(var(--glow),.65))}
+html[data-design="neon"] .sec-head h2::after{width:72px;box-shadow:0 0 18px rgba(var(--glow),1)}
+html[data-design="neon"] .searchbar{border-color:rgba(var(--glow),.85);
+  box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 44px rgba(var(--glow),.35),inset 0 1px 0 rgba(255,255,255,.24)}
+html[data-design="neon"] .searchbar:focus-within{border-color:var(--lime);
+  box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 0 4px rgba(var(--glow),.28),0 0 64px rgba(var(--glow),.55)}
+html[data-design="neon"] .chip,html[data-design="neon"] .pill{background:linear-gradient(135deg,rgba(var(--glow),.10),rgba(0,0,0,.38));border-color:rgba(var(--glow),.60);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 16px rgba(var(--glow),.16)}
+html[data-design="neon"] .btn.primary{box-shadow:0 0 34px rgba(var(--glow),.65),inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-design="neon"] .card::before,html[data-design="neon"] .sx-suite::before{
+  background:linear-gradient(135deg,var(--lime),rgba(var(--glow),.45) 36%,rgba(var(--glow),.12) 60%,rgba(var(--glow),.85))}
+html[data-design="neon"] .card,html[data-design="neon"] .why .w{background:
+    radial-gradient(280px 170px at 100% 0%,rgba(var(--glow),.20),transparent 70%),
+    linear-gradient(165deg,var(--surface),color-mix(in srgb,var(--dark) 86%,#000));
+  box-shadow:0 18px 42px rgba(0,0,0,.5),0 0 20px rgba(var(--glow),.10),inset 0 1px 0 rgba(255,255,255,.09)}
+html[data-design="neon"] .tile{box-shadow:0 0 22px rgba(var(--glow),.35),0 12px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-design="neon"] .cat-btn{background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--dark) 88%,#000));
+  border-color:rgba(var(--glow),.35);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+html[data-design="neon"] .cat-btn.on{background:linear-gradient(135deg,var(--accent-hover),var(--lime));color:var(--accent-ink);
+  border-color:transparent;box-shadow:0 0 30px rgba(var(--glow),.70)}
+html[data-design="neon"] .tgl.on{background:var(--lime);color:var(--accent-ink);border-color:transparent;box-shadow:0 0 24px rgba(var(--glow),.60)}
+html[data-design="neon"] .sx-suites{background:
+    radial-gradient(680px 340px at 94% -14%,rgba(var(--glow),.48),transparent 65%),
+    radial-gradient(560px 320px at 0% 112%,color-mix(in srgb,var(--lime2) 38%,transparent),transparent 68%),
+    linear-gradient(165deg,color-mix(in srgb,var(--dark2) 82%,#000),color-mix(in srgb,var(--dark) 72%,#000) 68%);
+  border:1px solid rgba(var(--glow),.85);box-shadow:0 34px 80px rgba(0,0,0,.6),0 0 56px rgba(var(--glow),.28)}
+html[data-design="neon"] .sx-suite{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(0,0,0,.28) 58%,rgba(var(--glow),.09));
+  box-shadow:0 20px 46px rgba(0,0,0,.55),0 0 22px rgba(var(--glow),.14),inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-design="neon"] .panel{background:linear-gradient(170deg,var(--surface),color-mix(in srgb,var(--dark) 88%,#000));
+  border-color:rgba(var(--glow),.40);box-shadow:0 22px 52px rgba(0,0,0,.55),0 0 26px rgba(var(--glow),.12),inset 0 1px 0 rgba(255,255,255,.09)}
+html[data-design="neon"] .drop{border-color:rgba(var(--glow),.9);box-shadow:inset 0 0 44px rgba(var(--glow),.18),0 0 24px rgba(var(--glow),.16)}
+html[data-design="neon"] select.inp:focus,html[data-design="neon"] input.inp:focus,html[data-design="neon"] textarea.inp:focus{border-color:var(--lime);box-shadow:0 0 0 4px rgba(var(--glow),.24),0 0 26px rgba(var(--glow),.30)}
+html[data-design="neon"] footer{background:radial-gradient(740px 280px at 88% 0%,rgba(var(--glow),.24),transparent 68%),color-mix(in srgb,var(--dark) 74%,#000);
+  border-top:1px solid rgba(var(--glow),.85);box-shadow:0 -1px 26px rgba(var(--glow),.35)}
+html[data-design="neon"] .ad{border-color:rgba(var(--glow),.45);box-shadow:0 0 24px rgba(var(--glow),.14)}
+html[data-design="neon"] .tag{border-color:rgba(var(--glow),.7);box-shadow:0 0 12px rgba(var(--glow),.18)}
+@media(hover:hover) and (pointer:fine){
+  html[data-design="neon"] .card:hover{box-shadow:0 24px 52px rgba(0,0,0,.6),0 0 0 1px rgba(var(--glow),.8),0 0 44px rgba(var(--glow),.45)}
+  html[data-design="neon"] .sx-suite:hover{box-shadow:0 26px 56px rgba(0,0,0,.6),0 0 48px rgba(var(--glow),.42)}
+  html[data-design="neon"] .why .w:hover{border-color:rgba(var(--glow),.9);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 32px rgba(var(--glow),.32)}
+  html[data-design="neon"] .btn.primary:hover:not(:disabled){box-shadow:0 0 52px rgba(var(--glow),.9)}
+  html[data-design="neon"] .chip:hover{box-shadow:0 0 26px rgba(var(--glow),.45)}
+}
+
+/* ----- Aurora Glass: colour in the sky, glass in front of it -----
+   The aurora is one fixed layer behind everything, so the colour is there
+   wherever you scroll to without repainting the page. Real backdrop blur
+   stays on the header, search console, suites and tool panels; the long
+   card grid uses translucent gradients, which read as glass over a
+   background this soft and cost nothing while scrolling. */
+:root[data-design="aurora"]{--radius:22px}
+html[data-design="aurora"] body{background-image:none}
+html[data-design="aurora"] body::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(46% 38% at 12% 6%,rgba(45,212,191,.42),transparent 70%),
+    radial-gradient(42% 36% at 88% 10%,rgba(232,121,249,.36),transparent 70%),
+    radial-gradient(48% 40% at 78% 88%,rgba(129,140,248,.40),transparent 72%),
+    radial-gradient(40% 34% at 16% 92%,rgba(var(--glow),.40),transparent 72%),
+    radial-gradient(36% 30% at 50% 48%,rgba(56,189,248,.24),transparent 72%);
+  animation:fxAurora 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes fxAurora{from{transform:translate3d(-1.6%,-1%,0) scale(1)}to{transform:translate3d(1.6%,1.4%,0) scale(1.06)}}
+@media(prefers-color-scheme:dark){html[data-design="aurora"] body::before{opacity:.85}}
+html[data-design="aurora"] .hero h1,html[data-design="aurora"] .sec-head h2,html[data-design="aurora"] .tool-head h1,
+html[data-design="aurora"] .sx-suite h3,html[data-design="aurora"] .logo b,html[data-design="aurora"] .panel h3{
+  font-family:"Sora",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+html[data-design="aurora"] .sec-head h2::after{width:68px;height:4px;
+  background:linear-gradient(90deg,var(--lime),#2dd4bf,#818cf8,#e879f9,transparent);box-shadow:0 0 16px rgba(129,140,248,.55)}
+html[data-design="aurora"] header{background:color-mix(in srgb,var(--dark) 66%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.22);box-shadow:0 14px 40px rgba(10,12,30,.26),inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-design="aurora"] .bnav{background:color-mix(in srgb,var(--dark) 72%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-top:1px solid rgba(255,255,255,.22)}
+html[data-design="aurora"] .hero{background:linear-gradient(160deg,color-mix(in srgb,var(--dark2) 92%,transparent),color-mix(in srgb,var(--dark) 94%,transparent) 68%);
+  border-bottom:1px solid rgba(255,255,255,.28);border-radius:0 0 36px 36px;
+  box-shadow:0 30px 70px rgba(10,12,30,.34),0 2px 30px rgba(129,140,248,.30)}
+html[data-design="aurora"] .hero::before{background:
+    radial-gradient(620px 380px at 84% 14%,rgba(232,121,249,.72),transparent 68%),
+    radial-gradient(580px 360px at 60% 102%,rgba(129,140,248,.70),transparent 70%),
+    radial-gradient(520px 340px at 6% 92%,rgba(45,212,191,.62),transparent 70%),
+    radial-gradient(380px 260px at 32% 0%,rgba(var(--glow),.55),transparent 72%)}
+html[data-design="aurora"] .hero::after{background-image:none}
+html[data-design="aurora"] .hero h1 em{
+  background:linear-gradient(100deg,var(--lime),#2dd4bf 32%,#818cf8 58%,#e879f9 82%,var(--lime));
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+html[data-design="aurora"] .searchbar{border-radius:26px;border-color:rgba(255,255,255,.42);
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+  box-shadow:0 24px 56px rgba(8,10,28,.40),0 0 40px rgba(129,140,248,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-design="aurora"] .searchbar:focus-within{border-color:rgba(255,255,255,.8);
+  box-shadow:0 24px 56px rgba(8,10,28,.40),0 0 0 4px rgba(129,140,248,.30),0 0 56px rgba(45,212,191,.35)}
+html[data-design="aurora"] .chip,html[data-design="aurora"] .pill{background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.05));
+  border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 8px 20px rgba(8,10,28,.20)}
+html[data-design="aurora"] .btn{border-radius:999px}
+html[data-design="aurora"] .btn.primary{background:linear-gradient(120deg,var(--accent-hover),var(--lime) 34%,#2dd4bf 78%,#38bdf8);
+  box-shadow:0 14px 34px rgba(45,212,191,.40),inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-design="aurora"] .btn.primary:hover:not(:disabled){background:linear-gradient(120deg,#ffffff,var(--lime) 30%,#2dd4bf 72%,#818cf8)}
+html[data-design="aurora"] .card::before,html[data-design="aurora"] .sx-suite::before{
+  background:linear-gradient(135deg,rgba(45,212,191,.95),rgba(129,140,248,.45) 38%,transparent 62%,rgba(232,121,249,.80))}
+html[data-design="aurora"] .card,html[data-design="aurora"] .why .w{background:
+    radial-gradient(280px 170px at 100% 0%,rgba(129,140,248,.16),transparent 70%),
+    linear-gradient(160deg,color-mix(in srgb,var(--surface) 82%,transparent),color-mix(in srgb,var(--surface) 62%,transparent));
+  box-shadow:0 18px 44px rgba(14,16,40,.14),inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-design="aurora"] .cat-btn{background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 85%,transparent),color-mix(in srgb,var(--surface) 66%,transparent));
+  border-color:rgba(129,140,248,.35);box-shadow:0 8px 22px rgba(14,16,40,.10),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-design="aurora"] .cat-btn.on{background:linear-gradient(140deg,var(--dark2),color-mix(in srgb,var(--dark) 78%,#312e81));color:#fff;
+  border-color:rgba(129,140,248,.85);box-shadow:0 12px 30px rgba(10,12,34,.34),0 0 26px rgba(129,140,248,.40)}
+@media(prefers-color-scheme:dark){
+  html[data-design="aurora"] .cat-btn.on{background:linear-gradient(120deg,var(--lime),#2dd4bf 70%,#38bdf8);color:var(--accent-ink);border-color:transparent}
+  html[data-design="aurora"] .card,html[data-design="aurora"] .why .w{box-shadow:0 20px 48px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14)}
+}
+html[data-design="aurora"] .sx-suites{background:
+    radial-gradient(660px 340px at 94% -14%,rgba(232,121,249,.44),transparent 68%),
+    radial-gradient(560px 320px at 0% 112%,rgba(45,212,191,.42),transparent 70%),
+    radial-gradient(400px 240px at 48% 118%,rgba(129,140,248,.38),transparent 72%),
+    linear-gradient(165deg,color-mix(in srgb,var(--dark2) 90%,transparent),color-mix(in srgb,var(--dark) 92%,transparent) 68%);
+  border:1px solid rgba(255,255,255,.30);border-radius:32px;
+  box-shadow:0 34px 80px rgba(10,12,34,.38),0 0 54px rgba(129,140,248,.24),inset 0 1px 0 rgba(255,255,255,.20)}
+html[data-design="aurora"] .sx-suite{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(129,140,248,.10));
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border-radius:22px;box-shadow:0 20px 48px rgba(6,8,26,.38),inset 0 1px 0 rgba(255,255,255,.30)}
+html[data-design="aurora"] .panel{border-radius:26px;border-color:rgba(129,140,248,.32);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--surface) 86%,transparent),color-mix(in srgb,var(--surface) 70%,transparent));
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:0 22px 54px rgba(14,16,40,.16),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-design="aurora"] .drop{background:radial-gradient(460px 200px at 50% 0%,rgba(45,212,191,.20),transparent 72%),color-mix(in srgb,var(--surface2) 80%,transparent);
+  border-radius:20px}
+html[data-design="aurora"] .ad{background:linear-gradient(140deg,rgba(45,212,191,.12),rgba(129,140,248,.10) 55%,rgba(232,121,249,.10)),color-mix(in srgb,var(--surface) 76%,transparent)}
+html[data-design="aurora"] footer{background:radial-gradient(760px 300px at 88% 0%,rgba(129,140,248,.34),transparent 70%),
+    radial-gradient(560px 260px at 4% 0%,rgba(45,212,191,.26),transparent 70%),color-mix(in srgb,var(--dark) 94%,transparent);
+  border-top:1px solid rgba(255,255,255,.26)}
+html[data-design="aurora"] .design-panel,html[data-design="aurora"] .theme-panel{
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
+@media(max-width:760px){
+  html[data-design="aurora"] header{-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+  html[data-design="aurora"] .sx-suite{-webkit-backdrop-filter:blur(11px) saturate(170%);backdrop-filter:blur(11px) saturate(170%)}
+  html[data-design="aurora"] .panel{-webkit-backdrop-filter:blur(11px) saturate(160%);backdrop-filter:blur(11px) saturate(160%)}
+}
+@media(hover:hover) and (pointer:fine){
+  html[data-design="aurora"] .card:hover{box-shadow:0 26px 56px rgba(14,16,40,.20),0 0 0 1px rgba(129,140,248,.55),0 14px 40px rgba(45,212,191,.24)}
+  html[data-design="aurora"] .sx-suite:hover{box-shadow:0 28px 60px rgba(6,8,26,.46),0 0 46px rgba(129,140,248,.40)}
+  html[data-design="aurora"] .why .w:hover{border-color:rgba(129,140,248,.7);box-shadow:0 20px 46px rgba(14,16,40,.18)}
+  html[data-design="aurora"] .btn.primary:hover:not(:disabled){box-shadow:0 18px 44px rgba(45,212,191,.55)}
+}
+
+/* reduced motion covers the new aurora drift too; the earlier block
+   already stops the hero drift, sheen, reveals, lifts and ripples */
+@media(prefers-reduced-motion:reduce){
+  html[data-design="aurora"] body::before{animation:none!important}
+}
+
+/* ---------- pop-up effects (demo) ----------
+   One spring language for the whole page. Cards do not just fade up any
+   more: they arrive small and low, overshoot a little, then settle, and
+   their icon tile and badge pop in a beat behind them. The same easing
+   drives the panels, the search dialog, the toast and every button press,
+   so the page feels like one springy object instead of a pile of separate
+   animations. Everything still animates transform or opacity only, the
+   reveal still comes from the same IntersectionObserver, and ad slots are
+   deliberately left out of the bounce — a placeholder (or a real ad later)
+   should never jump around to catch a tap. */
+:root{--pop:cubic-bezier(.34,1.56,.64,1);--pop-soft:cubic-bezier(.3,1.38,.6,1)}
+
+/* cards pop in as they reach the screen, staggered across their row by the
+   --fx-d delay the reveal script already hands out. The overshoot lives in
+   the easing itself, so there is no keyframe bookkeeping to go wrong when
+   a grid re-renders mid-scroll. */
+body .card.fx-rv,body .why .w.fx-rv{opacity:0;transform:translateY(28px) scale(.91);transform-origin:50% 85%;
+  transition:opacity .3s ease var(--fx-d,0ms),transform .62s var(--pop) var(--fx-d,0ms)}
+body .sx-suite.fx-rv{opacity:0;transform:translateY(36px) scale(.93);transform-origin:50% 85%;
+  transition:opacity .32s ease var(--fx-d,0ms),transform .7s var(--pop-soft) var(--fx-d,0ms)}
+body .sec-head.fx-rv{opacity:0;transform:translateY(16px) scale(.985);transform-origin:0 100%;
+  transition:opacity .32s ease var(--fx-d,0ms),transform .55s var(--pop-soft) var(--fx-d,0ms)}
+body .ad.fx-rv{opacity:0;transform:translateY(10px);
+  transition:opacity .5s ease var(--fx-d,0ms),transform .5s ease var(--fx-d,0ms)}
+body .fx-rv.fx-in{opacity:1;transform:none}
+/* the icon lands a moment after its card, with a little twist; NEW and
+   POPULAR badges stamp themselves on last. Fill is backwards only, so the
+   hover lift owns transform again the instant the pop finishes. */
+@keyframes popTile{0%{transform:scale(.35) rotate(-16deg)}62%{transform:scale(1.16) rotate(5deg)}100%{transform:none}}
+.card.fx-in .tile,.sx-suite.fx-in .tile{animation:popTile .62s var(--pop) backwards;
+  animation-delay:calc(var(--fx-d,0ms) + 100ms)}
+@keyframes popBadge{from{opacity:0;transform:scale(0) rotate(-14deg)}to{opacity:1;transform:none}}
+.card.fx-in .pop-badge,.card.fx-in .new-badge{animation:popBadge .5s var(--pop) backwards;
+  animation-delay:calc(var(--fx-d,0ms) + 260ms)}
+/* hero chips and pills pop in one after another on load */
+@keyframes popItem{from{opacity:0;transform:translateY(14px) scale(.86)}to{opacity:1;transform:none}}
+.hero #popChips .chip,.hero .pill{animation:popItem .55s var(--pop) backwards}
+.hero #popChips .chip:nth-child(1){animation-delay:0.26s}.hero #popChips .chip:nth-child(2){animation-delay:0.30s}.hero #popChips .chip:nth-child(3){animation-delay:0.34s}
+.hero #popChips .chip:nth-child(4){animation-delay:0.38s}.hero #popChips .chip:nth-child(5){animation-delay:0.42s}.hero #popChips .chip:nth-child(6){animation-delay:0.46s}
+.hero #popChips .chip:nth-child(7){animation-delay:0.50s}.hero #popChips .chip:nth-child(8){animation-delay:0.54s}.hero #popChips .chip:nth-child(9){animation-delay:0.58s}
+.hero #popChips .chip:nth-child(10){animation-delay:0.62s}.hero #popChips .chip:nth-child(11){animation-delay:0.66s}.hero #popChips .chip:nth-child(12){animation-delay:0.70s}
+.hero #popChips .chip:nth-child(13){animation-delay:0.74s}.hero #popChips .chip:nth-child(14){animation-delay:0.78s}.hero #popChips .chip:nth-child(15){animation-delay:0.82s}
+.hero #popChips .chip:nth-child(16){animation-delay:0.86s}
+.hero .pill:nth-child(1){animation-delay:.55s}.hero .pill:nth-child(2){animation-delay:.62s}
+.hero .pill:nth-child(3){animation-delay:.69s}.hero .pill:nth-child(4){animation-delay:.76s}
+
+/* hover grows the card towards you on a spring, a tap squashes it down
+   fast and lets it bounce back. Classic and Minimal keep the same idea at
+   a quieter volume, because a big bounce would fight those designs. */
+.card{transition:transform .44s var(--pop-soft),border-color .2s,box-shadow .25s}
+.sx-suite{transition:transform .5s var(--pop-soft),border-color .2s,box-shadow .25s}
+.why .w{transition:transform .44s var(--pop-soft),border-color .2s,box-shadow .25s}
+@media(hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-6px) scale(1.02);z-index:3}
+  .sx-suite:hover{transform:translateY(-7px) scale(1.018);z-index:3}
+  .why .w:hover{transform:translateY(-5px) scale(1.015)}
+  .emoji-btn:hover{transform:scale(1.14) rotate(-4deg)}
+  .calc-key:hover{transform:translateY(-2px) scale(1.05)}
+  .hash-chip:hover,.tgl:hover{transform:translateY(-2px) scale(1.04)}
+  .fav-star:hover{transform:scale(1.3) rotate(12deg)}
+  html[data-design="classic"] .card:hover{transform:translateY(-3px) scale(1.01)}
+  html[data-design="classic"] .sx-suite:hover{transform:translateY(-3px) scale(1.008)}
+  html[data-design="classic"] .why .w:hover{transform:translateY(-3px) scale(1.008)}
+  html[data-design="minimal"] .card:hover{transform:translateY(-5px) scale(1.012)}
+  html[data-design="minimal"] .sx-suite:hover{transform:translateY(-5px) scale(1.01)}
+  html[data-design="minimal"] .why .w:hover{transform:translateY(-4px) scale(1.01)}
+}
+.card:active{transform:scale(.968);transition:transform .08s ease-out,border-color .2s,box-shadow .2s}
+.sx-suite:active{transform:scale(.985);transition:transform .09s ease-out,border-color .2s,box-shadow .2s}
+.fav-star{display:inline-block;transition:transform .45s var(--pop)}
+.fav-star:active{transform:scale(1.55) rotate(20deg);transition:transform .07s ease-out}
+
+/* buttons squash under the finger and spring back past their normal size.
+   Going down is fast, coming back is the spring — that split is what makes
+   a press feel physical instead of slow. */
+.btn,.cat-btn,.chip,.tgl,.hash-chip,.calc-key,.emoji-btn,.theme-opt,.design-opt,
+nav.main button,.bnav button,.theme-btn,.design-btn,.ad-close,.crumbs a{
+  transition:transform .4s var(--pop),background .15s,color .15s,border-color .15s,box-shadow .18s}
+.btn:active:not(:disabled),.cat-btn:active,.chip:active,.tgl:active,.hash-chip:active,
+.theme-opt:active,.design-opt:active,nav.main button:active,.theme-btn:active,.design-btn:active{
+  transform:scale(.93);transition:transform .07s ease-out,background .15s,color .15s,border-color .15s,box-shadow .15s}
+.calc-key:active,.emoji-btn:active,.bnav button:active,.ad-close:active{
+  transform:scale(.88);transition:transform .07s ease-out,background .15s,color .15s,border-color .15s}
+/* choosing a category or a toggle pops the chosen one, so the eye lands
+   on what just changed */
+@keyframes popSelect{from{transform:scale(.86)}to{transform:none}}
+.cat-btn.on,.tgl.on{animation:popSelect .5s var(--pop)}
+/* a file dragged over a drop zone makes the zone reach for it */
+.drop{transition:transform .4s var(--pop),background .2s,border-color .2s,box-shadow .2s}
+.drop.over{transform:scale(1.02)}
+
+/* popovers grow out of the button that opened them, and their options
+   follow one by one. The panels toggle with [hidden], so the animation
+   runs fresh every time one opens. */
+@keyframes popPanel{from{opacity:0;transform:translateY(-10px) scale(.78)}to{opacity:1;transform:none}}
+.theme-panel,.design-panel{transform-origin:calc(100% - 22px) 0;animation:popPanel .46s var(--pop) backwards}
+.theme-panel .theme-opt,.design-panel .design-opt{animation:popItem .48s var(--pop) backwards}
+.theme-panel .theme-opt:nth-child(1),.design-panel .design-opt:nth-child(1){animation-delay:.06s}
+.theme-panel .theme-opt:nth-child(2),.design-panel .design-opt:nth-child(2){animation-delay:.12s}
+.theme-panel .theme-opt:nth-child(3),.design-panel .design-opt:nth-child(3){animation-delay:.18s}
+.theme-panel .theme-opt:nth-child(4),.design-panel .design-opt:nth-child(4){animation-delay:.24s}
+.theme-panel .theme-opt:nth-child(5),.design-panel .design-opt:nth-child(5){animation-delay:.30s}
+.theme-panel .theme-opt:nth-child(6){animation-delay:.36s}
+
+/* dialogs: the backdrop simply fades, the card itself springs up */
+@keyframes popFade{from{opacity:0}to{opacity:1}}
+@keyframes popModal{from{opacity:0;transform:translateY(30px) scale(.86)}to{opacity:1;transform:none}}
+.cmdk,.dl-fallback{animation:popFade .24s ease backwards}
+.cmdk-card{transform-origin:50% 0;animation:popModal .5s var(--pop) backwards}
+.dl-fallback .dl-card{animation:popModal .52s var(--pop) backwards}
+
+/* the toast pops up like a speech bubble instead of sliding in flat */
+.toast{transform:translateX(-50%) translateY(28px) scale(.78);
+  transition:opacity .18s ease,transform .52s cubic-bezier(.34,1.8,.64,1)}
+.toast.show{transform:translateX(-50%) translateY(0) scale(1)}
+
+/* opening a tool pops the tool itself in: heading first, the working
+   panel a beat later, the icon twisting into place */
+@keyframes popToolHead{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes popToolBody{from{opacity:0;transform:translateY(28px) scale(.978)}to{opacity:1;transform:none}}
+#toolWrap .tool-head{animation:popToolHead .55s var(--pop-soft) backwards}
+#toolWrap .tool-head .tile{animation:popTile .68s var(--pop) .12s backwards}
+#toolBody{transform-origin:50% 0;animation:popToolBody .62s var(--pop-soft) .09s backwards}
+#toolWrap .back{animation:popItem .5s var(--pop) backwards}
+/* answers unfold with a small spring */
+@keyframes popFaq{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+details.faq[open] p{transform-origin:50% 0;animation:popFaq .42s var(--pop-soft) backwards}
+/* the phone anchor slides in gently once, without any bounce */
+@keyframes popAnchor{from{transform:translateX(-50%) translateY(72px)}to{transform:translateX(-50%) translateY(0)}}
+.ad-anchor{animation:popAnchor .45s cubic-bezier(.22,.8,.32,1) backwards}
+
+/* welcome card: one small springy hello in the corner on a first visit.
+   It never covers the phone nav or the anchor slot, it does not take
+   focus, and closing it (or using either button) means it never returns. */
+.pop-welcome{position:fixed;right:20px;z-index:85;width:min(342px,calc(100vw - 28px));
+  bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:radial-gradient(300px 150px at 100% 0%,rgba(var(--glow),.30),transparent 65%),linear-gradient(160deg,var(--dark2),var(--dark) 72%);
+  color:var(--on-dark);border:1px solid rgba(var(--glow),.6);border-radius:20px;
+  padding:18px 18px 16px;box-shadow:0 26px 62px rgba(0,0,0,.40),0 0 36px rgba(var(--glow),.22),inset 0 1px 0 rgba(255,255,255,.14);
+  transform-origin:100% 100%;animation:popWelcome .68s var(--pop) backwards}
+@keyframes popWelcome{from{opacity:0;transform:translateY(38px) scale(.76)}to{opacity:1;transform:none}}
+.pop-welcome.pop-bye{transition:opacity .2s ease,transform .28s ease-in;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none}
+.pop-welcome .pw-top{display:flex;align-items:center;gap:11px;padding-right:34px}
+.pop-welcome .pw-mark{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--lime),var(--lime2));box-shadow:0 0 18px rgba(var(--glow),.55);
+  animation:popTile .7s var(--pop) .16s backwards}
+.pop-welcome h2{margin:0;font-size:17.5px;line-height:1.25;color:#fff;letter-spacing:-.01em}
+.pop-welcome p{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--on-dark-soft)}
+.pop-welcome p b{color:var(--lime)}
+.pop-welcome .pw-tip{font-size:12.5px;color:var(--on-dark-muted)}
+.pop-welcome .pw-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pop-welcome .pw-actions .btn{min-height:42px;padding:9px 16px;font-size:14px}
+.pop-welcome .pw-ghost{background:rgba(255,255,255,.07);border-color:var(--dark-line2);color:var(--on-dark)}
+.pop-welcome .pw-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.pop-welcome .pw-close{position:absolute;top:9px;right:9px;width:40px;height:40px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.08);color:var(--on-dark-soft);font-size:19px;line-height:1;display:grid;place-items:center;padding:0;
+  transition:transform .4s var(--pop),background .15s,color .15s}
+.pop-welcome .pw-close:hover{background:rgba(255,255,255,.16);color:#fff;transform:rotate(90deg) scale(1.08)}
+.pop-welcome .pw-close:active{transform:scale(.86);transition:transform .07s ease-out}
+.pop-welcome .pw-close:focus-visible,.pop-welcome .btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(max-width:760px){
+  .pop-welcome{left:14px;right:14px;width:auto;padding:15px 15px 14px;border-radius:18px;
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .pop-welcome p{font-size:13px;margin-top:7px;line-height:1.5}
+  /* the search bar matters more than the tip on a small screen: a compact
+     card sits below it instead of covering the main way into the tools */
+  .pop-welcome .pw-tip{display:none}
+  .pop-welcome .pw-mark{width:32px;height:32px;border-radius:9px}
+  .pop-welcome h2{font-size:16px}
+  .pop-welcome .pw-actions{margin-top:11px}
+  .pop-welcome .pw-actions .btn{min-height:40px;padding:8px 14px;font-size:13.5px}
+}
+
+/* reduced motion: the springs all rest. The reveal script already skips
+   hiding anything, the welcome card simply appears, and colour feedback
+   on hover, focus and press keeps working without movement. */
+@media(prefers-reduced-motion:reduce){
+  .card.fx-in .tile,.sx-suite.fx-in .tile,.card.fx-in .pop-badge,.card.fx-in .new-badge,
+  .hero #popChips .chip,.hero .pill,.cat-btn.on,.tgl.on,.theme-panel,.design-panel,
+  .theme-panel .theme-opt,.design-panel .design-opt,.cmdk,.dl-fallback,.cmdk-card,
+  .dl-fallback .dl-card,#toolWrap .tool-head,#toolWrap .tool-head .tile,#toolBody,
+  #toolWrap .back,details.faq[open] p,.ad-anchor,.pop-welcome,.pop-welcome .pw-mark{
+    animation:none!important}
+  .card:hover,.sx-suite:hover,.why .w:hover,.card:active,.sx-suite:active,.emoji-btn:hover,
+  .calc-key:hover,.hash-chip:hover,.tgl:hover,.fav-star:hover,.fav-star:active,.drop.over,
+  .btn:active,.cat-btn:active,.chip:active,.tgl:active,.calc-key:active,.emoji-btn:active,
+  .bnav button:active,nav.main button:active,.pop-welcome .pw-close:hover{
+    transform:none!important}
+  .toast{transform:translateX(-50%)!important}
+  .pop-welcome.pop-bye{transform:none!important}
+}
+
+/* ---------- sticky live results + steady numbers (demo) ----------
+   On a wide screen a calculator should not make you scroll away from its
+   own answer. Panels that hold both inputs and a populated results grid
+   split in two: inputs keep the left, the numbers move into a sticky rail
+   on the right and stay in view while you change things. The split only
+   happens where the markup honestly supports it — image and PDF tools,
+   previews and reference tables keep their own layouts — and phones keep
+   the single column they already had. */
+.kv b,.tbl td,.tbl th,.big-out,.mono-out,input[type=number],.inv-totals,.inv-amt,
+.sx-count,.namepick-counter,.clock-display,.rand-num,.re-scen-rows b,.calc-key,
+.sx-limit .sx-count,.namepick-count{font-variant-numeric:tabular-nums}
+@media(min-width:1100px){
+  #toolBody .panel:has(> .kv[id]:not(:empty)):has(input,textarea,select){
+    display:grid;grid-template-columns:minmax(0,1fr) 332px;column-gap:26px;align-items:start}
+  #toolBody .panel:has(> .kv[id]:not(:empty)):has(input,textarea,select) > *{grid-column:1;min-width:0}
+  #toolBody .panel:has(> .kv[id]:not(:empty)):has(input,textarea,select) > .kv[id]{
+    grid-column:2;grid-row:1 / span 30;position:sticky;top:92px;margin-top:0!important;
+    grid-template-columns:1fr 1fr;gap:10px;padding:16px;border:1px solid var(--line);
+    border-radius:16px;background:var(--surface2)}
+  #toolBody .panel:has(> .kv[id]:not(:empty)):has(input,textarea,select) > .kv[id]::before{
+    content:"Live results";grid-column:1 / -1;font-size:11px;font-weight:800;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  #toolBody .panel:has(> .kv[id]:not(:empty)):has(input,textarea,select) > .kv[id] .k{
+    background:var(--surface);border:1px solid var(--line)}
+  /* the Name Arena already has two columns; its arena side just sticks */
+  .namepick-grid > *:last-child{position:sticky;top:92px}
+}
+
+/* ---------- four more designs (demo) ----------
+   Clean SaaS, Bento Grid, Soft Glass Elevated and High Contrast join the
+   first five in the same picker. Bento and Soft Glass keep the chosen
+   theme colour; Clean SaaS and High Contrast bring their own fixed
+   palettes, because slate-and-emerald and black-and-white are the whole
+   point of those looks. The pop-up effects run in all of them, quieter
+   where the design is quiet. */
+.design-panel{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+.design-panel .design-opt:nth-child(6){animation-delay:.36s}
+.design-panel .design-opt:nth-child(7){animation-delay:.42s}
+.design-panel .design-opt:nth-child(8){animation-delay:.48s}
+.design-panel .design-opt:nth-child(9){animation-delay:.54s}
+.design-prev[data-design="saas"]{background:linear-gradient(#ffffff 0 34%,#f1f5f9 34%);border-color:#cbd5e1}
+.design-prev[data-design="saas"]::before{background:#059669}
+.design-prev[data-design="saas"]::after{background:#fff;border:1px solid #e2e8f0;box-shadow:21px 0 0 #0b1b33}
+.design-prev[data-design="bento"]{background:linear-gradient(160deg,var(--dark2),var(--dark))}
+.design-prev[data-design="bento"]::after{width:26px;height:16px;border-radius:6px;background:rgba(255,255,255,.92);box-shadow:30px -2px 0 -4px var(--lime)}
+.design-prev[data-design="softglass"]{background:radial-gradient(30px 22px at 10% 0%,rgba(125,211,252,.9),transparent 72%),radial-gradient(30px 24px at 92% 100%,rgba(249,168,212,.9),transparent 72%),#eef3f9}
+.design-prev[data-design="softglass"]::before{background:rgba(255,255,255,.95);box-shadow:0 3px 8px rgba(30,41,59,.18)}
+.design-prev[data-design="softglass"]::after{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);box-shadow:21px 0 0 rgba(255,255,255,.6),0 5px 10px rgba(30,41,59,.16)}
+.design-prev[data-design="contrast"]{background:linear-gradient(90deg,#fff 50%,#000 50%);border:2px solid #000}
+.design-prev[data-design="contrast"]::before{background:#000;box-shadow:26px 0 0 #ffe600}
+.design-prev[data-design="contrast"]::after{background:#fff;border:2px solid #000;border-radius:2px;box-shadow:24px 0 0 #000}
+
+/* ----- Clean SaaS: white, slate, navy, emerald, system font -----
+   The fintech look: crisp one-pixel borders, flat surfaces, navy where
+   weight is needed and emerald only for the action that matters. It uses
+   the device's own font, the way a real SaaS product would, and numbers
+   line up in columns because tabular figures are on everywhere. */
+:root[data-design="saas"]{
+  color-scheme:light;--radius:12px;
+  --bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--ink:#0f172a;--muted:#5b6b82;
+  --line:#e2e8f0;--accent:#047857;--accent2:#059669;--lime:#34d399;--lime2:#059669;
+  --dark:#0b1b33;--dark2:#13294d;--on-dark:#e8eef7;--on-dark-muted:#9db1cc;--on-dark-soft:#c3d2e8;
+  --hero-ink:#0f172a;--dark-line:#1e3a5f;--dark-line2:#2c4d78;--dark-surface:#132741;
+  --dark-hover:#1a3355;--dark-input:#0f2340;--accent-ink:#052e22;--accent-hover:#6ee7b7;
+  --glow:16,185,129;--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+  --warnbg:#fef3c7;--warn:#92400e;--bad:#b91c1c;--good:#047857}
+html[data-design="saas"] body{background-image:none;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[data-design="saas"] .hero h1,html[data-design="saas"] .sec-head h2,html[data-design="saas"] .tool-head h1,
+html[data-design="saas"] .sx-suite h3,html[data-design="saas"] .logo b,html[data-design="saas"] .empty h3,
+html[data-design="saas"] .panel h3,html[data-design="saas"] .logo small,html[data-design="saas"] .sx-suites .sx-kicker,
+html[data-design="saas"] .tag,html[data-design="saas"] .pill,html[data-design="saas"] .priv,
+html[data-design="saas"] .ad-label,html[data-design="saas"] .card .open{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[data-design="saas"] .hero h1,html[data-design="saas"] .sec-head h2,html[data-design="saas"] .tool-head h1{
+  font-weight:700;letter-spacing:-.03em}
+html[data-design="saas"] .logo small{letter-spacing:.06em;font-size:10.5px;color:var(--muted)}
+html[data-design="saas"] .sec-head h2::after{display:none}
+html[data-design="saas"] .tag{border:1px solid #a7f3d0;background:#ecfdf5;color:#047857;letter-spacing:.04em}
+html[data-design="saas"] header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);box-shadow:none;color:var(--ink)}
+html[data-design="saas"] .logo{color:#0b1b33}
+html[data-design="saas"] .logo-mark{background:#059669;box-shadow:none;border-radius:10px}
+html[data-design="saas"] .logo-mark svg{stroke:#fff}
+html[data-design="saas"] nav.main button{color:#475569;border-radius:8px}
+html[data-design="saas"] nav.main button:hover{background:#f1f5f9;color:#0f172a}
+html[data-design="saas"] nav.main button.on{background:#0b1b33;color:#fff;box-shadow:none}
+html[data-design="saas"] .priv{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;box-shadow:none}
+html[data-design="saas"] .theme-btn,html[data-design="saas"] .design-btn{border-color:#cbd5e1}
+html[data-design="saas"] .design-btn{background:#f1f5f9;color:#0b1b33}
+html[data-design="saas"] .bnav{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+html[data-design="saas"] .bnav button{color:#64748b}
+html[data-design="saas"] .bnav button.on{color:#047857}
+html[data-design="saas"] .hero{background:#ffffff;color:var(--ink);border-bottom:1px solid var(--line);
+  box-shadow:none;border-radius:0;padding:60px 0 52px}
+html[data-design="saas"] .hero::before,html[data-design="saas"] .hero::after{display:none}
+html[data-design="saas"] .hero h1{color:#0b1b33}
+html[data-design="saas"] .hero h1 em{background:none;-webkit-text-fill-color:#059669;color:#059669;animation:none}
+html[data-design="saas"] .hero p.lead{color:#475569}
+html[data-design="saas"] .searchbar{padding:6px;border-radius:14px;background:#fff;border:1px solid #cbd5e1;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 32px rgba(15,23,42,.08)}
+html[data-design="saas"] .searchbar:focus-within{border-color:#059669;box-shadow:0 0 0 4px rgba(16,185,129,.16)}
+html[data-design="saas"] .searchbar input{color:var(--ink)}
+html[data-design="saas"] .searchbar input::placeholder{color:#94a3b8}
+html[data-design="saas"] .chips span{color:#64748b}
+html[data-design="saas"] .chip,html[data-design="saas"] .pill{background:#fff;color:#334155;border:1px solid #e2e8f0;box-shadow:none}
+html[data-design="saas"] .chip:hover{border-color:#059669;color:#047857}
+html[data-design="saas"] .pill b{color:#047857}
+html[data-design="saas"] .btn{border-radius:9px;box-shadow:none}
+html[data-design="saas"] .btn.primary{background:#059669;border-color:#059669;color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.24)}
+html[data-design="saas"] .btn.primary:hover:not(:disabled){background:#047857}
+html[data-design="saas"] .btn.dark{background:#0b1b33;border-color:#0b1b33}
+html[data-design="saas"] .card,html[data-design="saas"] .why .w{background:#fff;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+html[data-design="saas"] .card::before,html[data-design="saas"] .sx-suite::before,
+html[data-design="saas"] .card::after,html[data-design="saas"] .sx-suite::after{display:none}
+html[data-design="saas"] .tile{background-image:none!important;box-shadow:none;border-radius:10px}
+html[data-design="saas"] .cat-btn{background:#fff;border-radius:9px;box-shadow:none}
+html[data-design="saas"] .cat-btn.on{background:#0b1b33;color:#fff;border-color:#0b1b33;box-shadow:none}
+html[data-design="saas"] .sx-suites{background:#0b1b33;border:1px solid #0b1b33;border-radius:16px;box-shadow:none}
+html[data-design="saas"] .sx-suite{background:#132741;border:1px solid #1e3a5f;border-radius:12px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html[data-design="saas"] .sx-suite-tools a:hover{background:#1a3355;border-color:transparent;color:#6ee7b7}
+html[data-design="saas"] .sx-suite .btn{background:transparent;border-color:#2c4d78;box-shadow:none}
+html[data-design="saas"] .panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+html[data-design="saas"] select.inp,html[data-design="saas"] input.inp,html[data-design="saas"] textarea.inp{
+  background:#fff;border-color:#cbd5e1;border-radius:9px}
+html[data-design="saas"] select.inp:focus,html[data-design="saas"] input.inp:focus,html[data-design="saas"] textarea.inp:focus{
+  border-color:#059669;box-shadow:0 0 0 4px rgba(16,185,129,.15)}
+html[data-design="saas"] .drop{background:#f8fafc;border-color:#a7f3d0;box-shadow:none}
+html[data-design="saas"] .tgl.on{background:#0b1b33;color:#6ee7b7;box-shadow:none}
+html[data-design="saas"] .kv .k{background:#f8fafc;border:1px solid #e2e8f0}
+html[data-design="saas"] footer{background:#0b1b33;border-top:0}
+html[data-design="saas"] .ad{background:#f1f5f9;box-shadow:none}
+html[data-design="saas"] .ad::before{display:none}
+html[data-design="saas"] .fx-ripple{display:none}
+html[data-design="saas"] .toast{background:#0b1b33}
+@media(max-width:760px){html[data-design="saas"] .hero{padding:40px 0 38px}}
+@media(hover:hover) and (pointer:fine){
+  html[data-design="saas"] .card:hover{transform:translateY(-3px) scale(1.008);border-color:#cbd5e1;
+    box-shadow:0 14px 32px rgba(15,23,42,.10)}
+  html[data-design="saas"] .sx-suite:hover{transform:translateY(-3px) scale(1.008);border-color:#059669;box-shadow:none}
+  html[data-design="saas"] .why .w:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.08)}
+  html[data-design="saas"] .btn.primary:hover:not(:disabled){box-shadow:0 10px 22px rgba(5,150,105,.30)}
+}
+
+/* ----- Bento Grid: the homepage as mixed-size tiles -----
+   Popular tools lead with a wide dark feature tile and a few more wide
+   ones, the hero floats as one big rounded tile with its stats as little
+   tiles of their own, and the long tool grid gets an occasional wide card
+   so 122 tools do not read as one endless uniform wall. Dense packing
+   fills the gaps, ads keep their full rows, and phones get a two-column
+   popular grid instead of a single-file march. */
+:root[data-design="bento"]{--radius:24px}
+html[data-design="bento"] .hero h1,html[data-design="bento"] .sec-head h2,html[data-design="bento"] .tool-head h1,
+html[data-design="bento"] .sx-suite h3,html[data-design="bento"] .logo b,html[data-design="bento"] .panel h3{
+  font-family:"Sora",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+html[data-design="bento"] .hero{margin:14px;border-radius:32px;border:1px solid rgba(var(--glow),.45)}
+html[data-design="bento"] .pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:780px;margin-top:22px}
+html[data-design="bento"] .pill{display:block;padding:15px 16px;border-radius:18px;font-size:12.5px;line-height:1.5;
+  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+html[data-design="bento"] .pill b{display:block;font-size:16px;letter-spacing:-.01em}
+html[data-design="bento"] .card{padding:22px;gap:11px}
+html[data-design="bento"] .card:nth-child(4n+2){background:linear-gradient(160deg,color-mix(in srgb,var(--lime) 13%,var(--surface)),var(--surface))}
+html[data-design="bento"] .card:nth-child(4n+4){background:linear-gradient(160deg,color-mix(in srgb,var(--lime2) 10%,var(--surface)),var(--surface))}
+html[data-design="bento"] .sx-suites{border-radius:30px}
+html[data-design="bento"] .sx-suite{border-radius:22px}
+html[data-design="bento"] .panel{border-radius:24px}
+html[data-design="bento"] .why .w{border-radius:22px;padding:24px}
+html[data-design="bento"] .ad{border-radius:20px}
+@media(min-width:981px){
+  html[data-design="bento"] #popGrid,html[data-design="bento"] #toolGrid{
+    grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:18px}
+  html[data-design="bento"] #popGrid .card:nth-child(1),
+  html[data-design="bento"] #popGrid .card:nth-child(6),
+  html[data-design="bento"] #popGrid .card:nth-child(11){grid-column:span 2}
+  html[data-design="bento"] #toolGrid .card:nth-of-type(9n+1){grid-column:span 2}
+  /* the feature tile goes dark and large, the way a bento box leads */
+  html[data-design="bento"] #popGrid .card:nth-child(1){
+    background:radial-gradient(420px 220px at 100% 0%,rgba(var(--glow),.34),transparent 68%),linear-gradient(155deg,var(--dark2),var(--dark) 72%);
+    color:var(--on-dark);padding:30px}
+  html[data-design="bento"] #popGrid .card:nth-child(1) h3{color:#fff;font-size:26px;letter-spacing:-.02em}
+  html[data-design="bento"] #popGrid .card:nth-child(1) p{color:var(--on-dark-soft);font-size:15.5px;max-width:460px}
+  html[data-design="bento"] #popGrid .card:nth-child(1) .tile{width:68px;height:68px;border-radius:19px}
+  html[data-design="bento"] #popGrid .card:nth-child(1) .open{color:var(--lime)}
+  html[data-design="bento"] #popGrid .card:nth-child(1) .fav-star{color:var(--lime)}
+  html[data-design="bento"] #popGrid .card:nth-child(6) h3,
+  html[data-design="bento"] #popGrid .card:nth-child(11) h3{font-size:20px}
+  html[data-design="bento"] .why{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense}
+  html[data-design="bento"] .why .w:first-child{grid-column:span 2}
+}
+@media(min-width:621px) and (max-width:980px){
+  html[data-design="bento"] #popGrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}
+  html[data-design="bento"] #popGrid .card:nth-child(1),
+  html[data-design="bento"] #popGrid .card:nth-child(8){grid-column:span 2}
+  html[data-design="bento"] .pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  html[data-design="bento"] .hero{margin:10px;border-radius:26px}
+  html[data-design="bento"] .pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-design="bento"] .pill{padding:12px 13px;border-radius:15px}
+  html[data-design="bento"] #popGrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:12px}
+  html[data-design="bento"] #popGrid .card{padding:15px;gap:8px;border-radius:19px}
+  html[data-design="bento"] #popGrid .card:nth-child(1){grid-column:span 2;
+    background:radial-gradient(340px 180px at 100% 0%,rgba(var(--glow),.34),transparent 68%),linear-gradient(155deg,var(--dark2),var(--dark) 72%);
+    color:var(--on-dark)}
+  html[data-design="bento"] #popGrid .card:nth-child(1) h3{color:#fff;font-size:20px}
+  html[data-design="bento"] #popGrid .card:nth-child(1) p{color:var(--on-dark-soft)}
+  html[data-design="bento"] #popGrid .card:nth-child(1) .open{display:inline-block;color:var(--lime)}
+  html[data-design="bento"] #popGrid .card h3{font-size:15px;line-height:1.3}
+  html[data-design="bento"] #popGrid .card p{font-size:12.5px;line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  html[data-design="bento"] #popGrid .card .tile{width:42px;height:42px;border-radius:12px}
+  html[data-design="bento"] #popGrid .card .open{display:none}
+  html[data-design="bento"] #popGrid .pop-badge{display:none}
+}
+
+/* ----- Soft Glass Elevated: pale sky, floating glass -----
+   Aurora's calmer sibling. A pale wash of colour sits behind everything
+   and the cards float well above it on deep, soft shadows — translucent
+   white rather than real blur in the long grid, so a mid-range phone still
+   scrolls smoothly, with true backdrop blur kept for the header, search
+   bar, suites and tool panels. */
+:root[data-design="softglass"]{
+  color-scheme:light;--radius:26px;
+  --bg:color-mix(in srgb,var(--lime) 5%,#eef2f8);--surface:#ffffff;
+  --surface2:color-mix(in srgb,var(--lime) 7%,#e7edf5);
+  --ink:color-mix(in srgb,var(--dark) 94%,#000);--muted:color-mix(in srgb,var(--dark) 62%,#ffffff);
+  --line:rgba(30,41,59,.14);--accent:color-mix(in srgb,var(--lime) 40%,#151515);
+  --accent2:color-mix(in srgb,var(--lime) 55%,#2a2a2a);
+  --shadow:0 24px 60px rgba(30,41,59,.13);--warnbg:#fef3c7;--warn:#92400e;--bad:#b91c1c;--good:#15803d}
+html[data-design="softglass"] body{background-image:none}
+html[data-design="softglass"] body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(44% 36% at 10% 4%,rgba(125,211,252,.55),transparent 72%),
+    radial-gradient(42% 36% at 90% 8%,rgba(249,168,212,.50),transparent 72%),
+    radial-gradient(46% 40% at 82% 92%,rgba(165,180,252,.55),transparent 74%),
+    radial-gradient(42% 36% at 14% 94%,rgba(var(--glow),.42),transparent 74%)}
+html[data-design="softglass"] .hero h1,html[data-design="softglass"] .sec-head h2,html[data-design="softglass"] .tool-head h1,
+html[data-design="softglass"] .sx-suite h3,html[data-design="softglass"] .logo b,html[data-design="softglass"] .panel h3{
+  font-family:"Sora",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+html[data-design="softglass"] .sec-head h2::after{background:linear-gradient(90deg,var(--lime),#7dd3fc,#f9a8d4,transparent);box-shadow:none}
+html[data-design="softglass"] header{background:rgba(255,255,255,.68);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.9);box-shadow:0 12px 36px rgba(30,41,59,.10);color:var(--ink)}
+html[data-design="softglass"] .logo{color:var(--ink)}
+html[data-design="softglass"] .logo small{color:var(--muted)}
+html[data-design="softglass"] nav.main button{color:var(--muted)}
+html[data-design="softglass"] nav.main button:hover{background:rgba(255,255,255,.8);color:var(--ink)}
+html[data-design="softglass"] nav.main button.on{background:rgba(255,255,255,.95);color:var(--ink);
+  box-shadow:0 8px 22px rgba(30,41,59,.13),inset 0 1px 0 #fff}
+html[data-design="softglass"] .priv{color:var(--accent);background:rgba(255,255,255,.75);border-color:rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(30,41,59,.08)}
+html[data-design="softglass"] .design-btn{background:rgba(255,255,255,.8);color:var(--accent);border-color:rgba(255,255,255,.95)}
+html[data-design="softglass"] .theme-btn{border-color:rgba(255,255,255,.95)}
+html[data-design="softglass"] .bnav{background:rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border-top:1px solid rgba(255,255,255,.95)}
+html[data-design="softglass"] .bnav button{color:var(--muted)}
+html[data-design="softglass"] .bnav button.on{color:var(--accent)}
+html[data-design="softglass"] .hero{margin:16px;border-radius:34px;color:var(--ink);
+  background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.48) 60%,rgba(255,255,255,.62));
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 34px 90px rgba(30,41,59,.17),inset 0 1px 0 #fff;padding:56px 0 50px}
+html[data-design="softglass"] .hero::before{background:
+  radial-gradient(560px 300px at 88% 0%,rgba(249,168,212,.55),transparent 70%),
+  radial-gradient(500px 300px at 4% 104%,rgba(125,211,252,.55),transparent 72%),
+  radial-gradient(380px 220px at 55% 110%,rgba(var(--glow),.35),transparent 72%)}
+html[data-design="softglass"] .hero::after{display:none}
+html[data-design="softglass"] .hero h1 em{background:none;-webkit-text-fill-color:var(--accent);color:var(--accent);animation:none}
+html[data-design="softglass"] .hero p.lead{color:var(--muted)}
+html[data-design="softglass"] .searchbar{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:22px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 20px 48px rgba(30,41,59,.15),inset 0 1px 0 #fff}
+html[data-design="softglass"] .searchbar input{color:var(--ink)}
+html[data-design="softglass"] .searchbar input::placeholder{color:var(--muted)}
+html[data-design="softglass"] .chips span{color:var(--muted)}
+html[data-design="softglass"] .chip,html[data-design="softglass"] .pill{background:rgba(255,255,255,.78);
+  color:var(--ink);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 26px rgba(30,41,59,.09)}
+html[data-design="softglass"] .chip:hover{color:var(--accent)}
+html[data-design="softglass"] .pill b{color:var(--accent)}
+html[data-design="softglass"] .btn{border-radius:999px}
+html[data-design="softglass"] .card,html[data-design="softglass"] .why .w{
+  background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(255,255,255,.64));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 24px 58px rgba(30,41,59,.13),inset 0 1px 0 #fff;padding:24px}
+html[data-design="softglass"] .card::before{display:none}
+html[data-design="softglass"] .tile{border-radius:17px;box-shadow:0 14px 30px rgba(30,41,59,.22),inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-design="softglass"] .cat-btn{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 12px 30px rgba(30,41,59,.09)}
+html[data-design="softglass"] .cat-btn.on{background:linear-gradient(150deg,var(--dark2),var(--dark));color:#fff;
+  border-color:transparent;box-shadow:0 18px 40px rgba(15,23,42,.30)}
+html[data-design="softglass"] .sx-suites{border-radius:34px;color:var(--ink);
+  background:linear-gradient(160deg,rgba(255,255,255,.66),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 34px 90px rgba(30,41,59,.16),inset 0 1px 0 #fff}
+html[data-design="softglass"] .sx-suites .sec-head h2{color:var(--ink)}
+html[data-design="softglass"] .sx-suites .sec-head p{color:var(--muted)}
+html[data-design="softglass"] .sx-suites .sx-kicker{color:var(--accent)}
+html[data-design="softglass"] .sx-suite{background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,255,255,.70));
+  border:1px solid #fff;border-radius:24px;-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 24px 56px rgba(30,41,59,.14),inset 0 1px 0 #fff}
+html[data-design="softglass"] .sx-suite::before{display:none}
+html[data-design="softglass"] .sx-suite h3{color:var(--ink)}
+html[data-design="softglass"] .sx-suite p{color:var(--muted)}
+html[data-design="softglass"] .sx-suite-tools a{color:var(--ink)}
+html[data-design="softglass"] .sx-suite-tools a::before{color:var(--accent)}
+html[data-design="softglass"] .sx-suite-tools a:hover{background:rgba(255,255,255,.9);color:var(--accent);border-color:transparent}
+html[data-design="softglass"] .sx-suite .btn{background:rgba(255,255,255,.85);border-color:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(30,41,59,.10)}
+html[data-design="softglass"] .sx-suite .btn:hover{color:var(--accent);box-shadow:0 14px 32px rgba(30,41,59,.14)}
+html[data-design="softglass"] .panel{background:linear-gradient(170deg,rgba(255,255,255,.90),rgba(255,255,255,.72));
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:0 28px 70px rgba(30,41,59,.14),inset 0 1px 0 #fff}
+html[data-design="softglass"] select.inp,html[data-design="softglass"] input.inp,html[data-design="softglass"] textarea.inp{
+  background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:15px}
+html[data-design="softglass"] .drop{background:rgba(255,255,255,.6);border-radius:20px;box-shadow:none}
+html[data-design="softglass"] footer{background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border-top:1px solid rgba(255,255,255,.95);color:var(--muted)}
+html[data-design="softglass"] footer h4{color:var(--ink)}
+html[data-design="softglass"] footer button.flink,html[data-design="softglass"] footer a.flink,html[data-design="softglass"] .legal-links a{color:var(--muted)}
+html[data-design="softglass"] footer button.flink:hover,html[data-design="softglass"] footer a.flink:hover{color:var(--accent)}
+html[data-design="softglass"] .copyright{border-top:1px solid rgba(255,255,255,.9);color:var(--muted)}
+html[data-design="softglass"] .ad{background:rgba(255,255,255,.5);border-radius:20px}
+html[data-design="softglass"] .design-panel,html[data-design="softglass"] .theme-panel{background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
+@media(max-width:760px){
+  html[data-design="softglass"] .hero{margin:10px;border-radius:28px;padding:40px 0 38px}
+  html[data-design="softglass"] .sx-suites{-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%)}
+  html[data-design="softglass"] .panel{-webkit-backdrop-filter:blur(11px) saturate(160%);backdrop-filter:blur(11px) saturate(160%)}
+}
+@media(hover:hover) and (pointer:fine){
+  html[data-design="softglass"] .card:hover{transform:translateY(-8px) scale(1.02);
+    box-shadow:0 40px 90px rgba(30,41,59,.20),inset 0 1px 0 #fff}
+  html[data-design="softglass"] .sx-suite:hover{transform:translateY(-8px) scale(1.015);
+    box-shadow:0 40px 90px rgba(30,41,59,.20),inset 0 1px 0 #fff}
+}
+
+/* ----- High Contrast: black, white, yellow, nothing in between -----
+   A utility look that follows the device: white with black ink in the day,
+   true black with white ink at night. Two-pixel borders, hard offset
+   shadows, no gradients or glow anywhere, and focus rings you cannot
+   miss. It is the design to pick in bright sunlight or with tired eyes. */
+:root[data-design="contrast"]{
+  color-scheme:light dark;--radius:8px;
+  --bg:#ffffff;--surface:#ffffff;--surface2:#f0f0f0;--ink:#000000;--muted:#1c1c1c;
+  --line:#000000;--accent:#003fa3;--accent2:#003fa3;--lime:#ffe600;--lime2:#ffd600;
+  --dark:#000000;--dark2:#000000;--on-dark:#ffffff;--on-dark-muted:#e8e8e8;--on-dark-soft:#f2f2f2;
+  --hero-ink:#ffffff;--dark-line:#ffffff;--dark-line2:#ffffff;--dark-surface:#000000;
+  --dark-hover:#262626;--dark-input:#000000;--accent-ink:#000000;--accent-hover:#fff176;
+  --glow:255,230,0;--shadow:6px 6px 0 #000000;--warnbg:#fff3b0;--warn:#5c3d00;--bad:#a30000;--good:#005c1f}
+@media(prefers-color-scheme:dark){
+  :root[data-design="contrast"]{--bg:#000000;--surface:#000000;--surface2:#161616;--ink:#ffffff;
+    --muted:#ededed;--line:#ffffff;--accent:#ffe600;--accent2:#ffe600;--shadow:6px 6px 0 #ffffff;
+    --warnbg:#3a3000;--warn:#ffe600;--bad:#ff8a80;--good:#69f0ae}
+}
+html[data-design="contrast"] body{background-image:none}
+html[data-design="contrast"] .hero h1,html[data-design="contrast"] .sec-head h2,html[data-design="contrast"] .tool-head h1,
+html[data-design="contrast"] .sx-suite h3,html[data-design="contrast"] .logo b,html[data-design="contrast"] .panel h3{
+  font-family:"Sora",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+html[data-design="contrast"] .sec-head h2::after{width:64px;height:5px;background:var(--ink);box-shadow:none;border-radius:0}
+html[data-design="contrast"] .sx-suites .sec-head h2::after{background:#ffe600}
+html[data-design="contrast"] .tag{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+html[data-design="contrast"] :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-design="contrast"] header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;
+  border-bottom:3px solid var(--line);box-shadow:none;color:var(--ink)}
+html[data-design="contrast"] .logo{color:var(--ink)}
+html[data-design="contrast"] .logo small{color:var(--muted)}
+html[data-design="contrast"] .logo-mark{background:#ffe600;border:2px solid #000;border-radius:8px;box-shadow:none}
+html[data-design="contrast"] nav.main button{color:var(--ink);border-radius:8px;font-weight:700}
+html[data-design="contrast"] nav.main button:hover{background:var(--surface2);color:var(--ink)}
+html[data-design="contrast"] nav.main button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+html[data-design="contrast"] .priv{color:var(--ink);background:var(--surface);border:2px solid var(--line);box-shadow:none}
+html[data-design="contrast"] .theme-btn,html[data-design="contrast"] .design-btn{border:2px solid var(--line)}
+html[data-design="contrast"] .design-btn{background:var(--surface);color:var(--ink)}
+html[data-design="contrast"] .bnav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:3px solid var(--line)}
+html[data-design="contrast"] .bnav button{color:var(--muted)}
+html[data-design="contrast"] .bnav button.on{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+html[data-design="contrast"] .hero{background:#000;color:#fff;border-bottom:3px solid var(--line);
+  box-shadow:none;border-radius:0}
+html[data-design="contrast"] .hero::before,html[data-design="contrast"] .hero::after{display:none}
+html[data-design="contrast"] .hero h1 em{background:none;-webkit-text-fill-color:#ffe600;color:#ffe600;animation:none}
+html[data-design="contrast"] .hero p.lead{color:#f2f2f2}
+html[data-design="contrast"] .searchbar{background:#fff;border:3px solid #fff;border-radius:10px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:8px 8px 0 #ffe600;padding:5px}
+html[data-design="contrast"] .searchbar:focus-within{box-shadow:8px 8px 0 #ffe600,0 0 0 3px #000}
+html[data-design="contrast"] .searchbar input{color:#000}
+html[data-design="contrast"] .searchbar input::placeholder{color:#333}
+html[data-design="contrast"] .chips span{color:#f2f2f2}
+html[data-design="contrast"] .chip,html[data-design="contrast"] .pill{background:#000;color:#fff;border:2px solid #fff;box-shadow:none}
+html[data-design="contrast"] .chip:hover{background:#ffe600;color:#000;border-color:#ffe600}
+html[data-design="contrast"] .pill b{color:#ffe600}
+html[data-design="contrast"] .btn{border:2px solid var(--line);border-radius:8px;box-shadow:4px 4px 0 var(--line)}
+html[data-design="contrast"] .btn.primary{background:#ffe600;border-color:#000;color:#000;box-shadow:4px 4px 0 #000}
+html[data-design="contrast"] .btn.primary:hover:not(:disabled){background:#fff176}
+html[data-design="contrast"] .btn.dark{background:var(--ink);color:var(--bg);border-color:var(--line)}
+html[data-design="contrast"] .card,html[data-design="contrast"] .why .w{background:var(--surface);
+  border:2px solid var(--line);box-shadow:6px 6px 0 var(--line)}
+html[data-design="contrast"] .card::before,html[data-design="contrast"] .sx-suite::before,
+html[data-design="contrast"] .card::after,html[data-design="contrast"] .sx-suite::after{display:none}
+html[data-design="contrast"] .tile{background-image:none!important;box-shadow:none;border:2px solid var(--line);border-radius:10px}
+html[data-design="contrast"] .card p,html[data-design="contrast"] .why p{color:var(--muted)}
+html[data-design="contrast"] .card .open{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+html[data-design="contrast"] .pop-badge{background:#ffe600;color:#000;border:2px solid #000}
+html[data-design="contrast"] .new-badge{background:#000;color:#ffe600;border:2px solid var(--line)}
+html[data-design="contrast"] .cat-btn{background:var(--surface);border:2px solid var(--line);border-radius:8px;box-shadow:none}
+html[data-design="contrast"] .cat-btn.on{background:var(--ink);color:var(--bg);border-color:var(--line);box-shadow:4px 4px 0 var(--accent)}
+html[data-design="contrast"] .sx-suites{background:#000;border:3px solid var(--line);border-radius:12px;box-shadow:8px 8px 0 var(--line)}
+html[data-design="contrast"] .sx-suite{background:#000;border:2px solid #fff;border-radius:10px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html[data-design="contrast"] .sx-suite p{color:#e8e8e8}
+html[data-design="contrast"] .sx-suite-tools a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+html[data-design="contrast"] .sx-suite-tools a::before{color:#ffe600}
+html[data-design="contrast"] .sx-suite-tools a:hover{background:#ffe600;color:#000;border-color:transparent}
+html[data-design="contrast"] .sx-suite .btn{background:#000;border:2px solid #fff;color:#fff;box-shadow:4px 4px 0 #fff}
+html[data-design="contrast"] .sx-suite .btn:hover{background:#ffe600;color:#000;border-color:#ffe600;box-shadow:4px 4px 0 #fff}
+html[data-design="contrast"] .panel{background:var(--surface);border:2px solid var(--line);border-radius:12px;box-shadow:6px 6px 0 var(--line)}
+html[data-design="contrast"] select.inp,html[data-design="contrast"] input.inp,html[data-design="contrast"] textarea.inp{
+  background:var(--surface);border:2px solid var(--line);border-radius:8px}
+html[data-design="contrast"] select.inp:focus,html[data-design="contrast"] input.inp:focus,html[data-design="contrast"] textarea.inp:focus{
+  border-color:var(--line);box-shadow:0 0 0 3px var(--accent)}
+html[data-design="contrast"] .drop{background:var(--surface2);border:3px dashed var(--line);box-shadow:none}
+html[data-design="contrast"] .tgl{border:2px solid var(--line)}
+html[data-design="contrast"] .tgl.on{background:var(--ink);color:var(--bg);box-shadow:none}
+html[data-design="contrast"] .kv .k{background:var(--surface2);border:2px solid var(--line)}
+html[data-design="contrast"] .big-out,html[data-design="contrast"] .mono-out{border:2px solid var(--line)}
+html[data-design="contrast"] details.faq{border:2px solid var(--line)}
+html[data-design="contrast"] footer{background:#000;border-top:3px solid var(--line)}
+html[data-design="contrast"] footer a.flink,html[data-design="contrast"] .legal-links a{text-decoration:underline;text-underline-offset:3px}
+html[data-design="contrast"] .ad{background:var(--surface2);border:2px dashed var(--line);box-shadow:none}
+html[data-design="contrast"] .ad::before{display:none}
+html[data-design="contrast"] .fx-ripple{display:none}
+html[data-design="contrast"] .toast{background:#ffe600;color:#000;border:2px solid #000;box-shadow:5px 5px 0 #000}
+html[data-design="contrast"] .design-panel,html[data-design="contrast"] .theme-panel{border:2px solid var(--line);box-shadow:7px 7px 0 var(--line)}
+html[data-design="contrast"] .design-opt,html[data-design="contrast"] .theme-opt{border:2px solid var(--line)}
+@media(hover:hover) and (pointer:fine){
+  html[data-design="contrast"] .card:hover{transform:translate(-2px,-4px) scale(1.008);border-color:var(--line);
+    box-shadow:10px 12px 0 var(--line)}
+  html[data-design="contrast"] .sx-suite:hover{transform:translate(-2px,-4px);border-color:#ffe600;box-shadow:8px 10px 0 #ffe600}
+  html[data-design="contrast"] .why .w:hover{transform:translate(-2px,-3px);box-shadow:9px 10px 0 var(--line)}
 }
 
 /* GEO answer-first (2026-12-20) */

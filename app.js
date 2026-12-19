@@ -1,8 +1,6 @@
-/* ToolSpy app.js — 122 tools (6 pro suites), GEO answer-first upgrade.
-   Synced from demo 2026-12-20; live adapters preserved: real /p/ link
-   interception, static-page detection, absolute canonical/schema URLs
-   (absUrl), multi-candidate asset resolver, theme colors, ad placeholders.
-   Cache-bust: ?v=20261220geo122 */
+/* ToolSpy app.js — 122 tools, 9 designs + pop effects, GEO preserved.
+   Live adapters preserved: absUrl canonical/schema, asset resolver,
+   static detection, real /p/ interception. Cache-bust: ?v=20261220design */
 "use strict";
 
 /* ---------- theme colors ---------- */
@@ -46,6 +44,80 @@ function applyToolspyTheme(name,save){
         var name=applyToolspyTheme(opt.getAttribute("data-theme"),true);
         setOpen(false);btn.focus();
         if(typeof toast==="function")toast("Theme: "+toolspyThemeName(name));
+      });
+    })(opts[j]);
+    document.addEventListener("click",function(){if(!panel.hidden)setOpen(false)});
+    document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!panel.hidden){setOpen(false);btn.focus()}});
+  }
+  if(document.querySelector(".hbar"))buildPicker();
+  else document.addEventListener("DOMContentLoaded",buildPicker);
+})();
+/* ---------- designs ---------- */
+/* Design sits beside theme colour in the header and answers a different
+   question: colour picks the palette, design picks the shape of the page
+   (glass, glow, type, spacing). Both choices are independent, both are
+   remembered on this device, and neither one reloads the page. */
+var TOOLSPY_DESIGNS=[
+  ["futuristic","Futuristic","Glass, neon, HUD grid"],
+  ["classic","Classic Clean","Flat, simple, no glow"],
+  ["minimal","Minimal Light","Bright, airy, lots of space"],
+  ["neon","Neon Night","Dark, strong glow"],
+  ["aurora","Aurora Glass","Colourful sky behind glass"],
+  ["saas","Clean SaaS","White, slate, navy, emerald"],
+  ["bento","Bento Grid","Big mixed-size homepage tiles"],
+  ["softglass","Soft Glass Elevated","Pale glass, deep soft shadows"],
+  ["contrast","High Contrast","Bold black and white utility"]];
+function toolspyDesignName(n){for(var i=0;i<TOOLSPY_DESIGNS.length;i++)if(TOOLSPY_DESIGNS[i][0]===n)return TOOLSPY_DESIGNS[i][1];return null}
+function applyToolspyDesign(name,save){
+  if(!toolspyDesignName(name))name="futuristic";
+  document.documentElement.setAttribute("data-design",name);
+  if(save){try{localStorage.setItem("toolspy-design",name)}catch(e){}}
+  var btn=document.getElementById("designBtn");
+  if(btn)btn.setAttribute("aria-label","Design: "+toolspyDesignName(name)+". Change design");
+  var opts=document.querySelectorAll(".design-opt");
+  for(var i=0;i<opts.length;i++){var on=opts[i].getAttribute("data-design")===name;opts[i].classList.toggle("on",on);opts[i].setAttribute("aria-pressed",on?"true":"false")}
+  return name;
+}
+(function(){
+  /* the head script already applied the saved design before first paint;
+     this only re-checks it in case that script could not run */
+  var saved=document.documentElement.getAttribute("data-design")||"futuristic";
+  if(!toolspyDesignName(saved)){try{saved=localStorage.getItem("toolspy-design")||"futuristic"}catch(e){saved="futuristic"}}
+  applyToolspyDesign(saved,false);
+  function buildPicker(){
+    var bar=document.querySelector(".hbar");
+    if(!bar||document.getElementById("designBtn"))return;
+    var wrap=document.createElement("div");
+    wrap.className="design-picker";
+    var html='<button type="button" class="design-btn" id="designBtn" aria-haspopup="true" aria-expanded="false" aria-controls="designPanel" aria-label="Design" title="Design">'
+      +'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>';
+    html+='<div class="design-panel" id="designPanel" role="group" aria-label="Choose a design" hidden><h2>Design</h2>'
+      +'<p class="design-note">Changes the whole look. Clean SaaS and High Contrast bring their own colours.</p><div class="design-opts">';
+    for(var i=0;i<TOOLSPY_DESIGNS.length;i++){
+      html+='<button type="button" class="design-opt" data-design="'+TOOLSPY_DESIGNS[i][0]+'" aria-pressed="false" aria-label="'+TOOLSPY_DESIGNS[i][1]+' design">'
+        +'<span class="design-prev" data-design="'+TOOLSPY_DESIGNS[i][0]+'" aria-hidden="true"></span>'
+        +'<span><b>'+TOOLSPY_DESIGNS[i][1]+'</b><small>'+TOOLSPY_DESIGNS[i][2]+'</small></span>'
+        +'<span class="theme-check" aria-hidden="true">&#10003;</span></button>';
+    }
+    html+='</div></div>';
+    wrap.innerHTML=html;
+    bar.appendChild(wrap);
+    var btn=document.getElementById("designBtn"),panel=document.getElementById("designPanel");
+    applyToolspyDesign(document.documentElement.getAttribute("data-design")||"futuristic",false);
+    function setOpen(open){panel.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false")}
+    /* one popover at a time, whichever button was tapped last */
+    function closeTheme(){var p=document.getElementById("themePanel"),b=document.getElementById("themeBtn");
+      if(p&&!p.hidden){p.hidden=true;if(b)b.setAttribute("aria-expanded","false")}}
+    btn.addEventListener("click",function(ev){ev.stopPropagation();var open=panel.hidden;closeTheme();setOpen(open)});
+    var themeBtn=document.getElementById("themeBtn");
+    if(themeBtn)themeBtn.addEventListener("click",function(){if(!panel.hidden)setOpen(false)});
+    panel.addEventListener("click",function(ev){ev.stopPropagation()});
+    var opts=panel.querySelectorAll(".design-opt");
+    for(var j=0;j<opts.length;j++)(function(opt){
+      opt.addEventListener("click",function(){
+        var name=applyToolspyDesign(opt.getAttribute("data-design"),true);
+        setOpen(false);btn.focus();
+        if(typeof toast==="function")toast("Design: "+toolspyDesignName(name));
       });
     })(opts[j]);
     document.addEventListener("click",function(){if(!panel.hidden)setOpen(false)});
@@ -12338,6 +12410,14 @@ function geoEnsureShell(){
         pop.parentNode.insertBefore(sec,pop);
       }
     }
+    var suitesSec=document.getElementById("suitesSec");
+    if(suitesSec&&!suitesSec.parentNode.classList.contains("suites-row")){
+      var row=document.createElement("div");row.className="suites-row";
+      suitesSec.parentNode.insertBefore(row,suitesSec);row.appendChild(suitesSec);
+      var rail=document.querySelector('[data-ad-slot="side-rail"]');
+      if(!rail){rail=document.createElement("div");rail.className="ad ad-rail";rail.setAttribute("data-ad-slot","side-rail");rail.setAttribute("role","complementary");rail.setAttribute("aria-label","Advertisement placeholder side-rail");rail.innerHTML='<div class="ad-inner"><span class="ad-label">Advertisement</span><small>side-rail \u00b7 <span class="ad-size-lg">160 \u00d7 600</span><span class="ad-size-sm">300 \u00d7 250</span></small></div>';}
+      row.appendChild(rail);
+    }
     var bar=document.getElementById("catBar");
     if(bar){
       [["Creator","🎬 Creator (4)"],["Freelancer","💼 Freelancer (4)"],["E-Commerce","🛒 E-Commerce (4)"],
@@ -12473,7 +12553,8 @@ function renderGrid(){
   var gridHTML="";
   list.forEach(function(t,i){
     gridHTML+=cardHTML(t);
-    if((i+1)%8===0)gridHTML+=adSlot(adPrefix+"-infeed-"+((i+1)/8),"in-feed");
+    /* In-feed ads: one after every 16 tools (122 tools = 7 slots on the homepage). */
+    if((i+1)%16===0)gridHTML+=adSlot(adPrefix+"-infeed-"+((i+1)/16),"in-feed");
   });
   $("#toolGrid").innerHTML=list.length?gridHTML
     :'<div class="empty"><h3 style="margin:0 0 8px">No tools found for “'+esc(currentQuery)+'”</h3><p style="margin:0">Try “ocr”, “spy”, “mortgage”, “invoice”, “pdf” or “emoji”.</p></div>';
@@ -12716,6 +12797,21 @@ function tsRenderFavRecent(){
   wireCards(fav);wireCards(rec);
 }
 
+/* The phone anchor waits until the visitor has scrolled a little, the way
+   real anchor ads behave. Showing it at load put it straight over the
+   popular-tool chips, so the first screen had a link nobody could tap. */
+(function(){
+  var a=document.getElementById("adAnchor");
+  if(!a)return;
+  a.style.display="none";
+  function reveal(){
+    if(window.scrollY<260)return;
+    a.style.display="";
+    window.removeEventListener("scroll",reveal);
+  }
+  window.addEventListener("scroll",reveal,{passive:true});
+  reveal();
+})();
 geoEnsureShell();
 tsInitUX();
 renderHome();
@@ -12749,3 +12845,162 @@ document.addEventListener("click",function(e){
 window.addEventListener("hashchange",routeFromHash);
 routeFromHash();
 
+/* Motion + welcome (demo sync 2026-12-20) */
+if(!TOOLSPY_STATIC){
+
+/* Motion layer: scroll reveal with stagger, button ripple, and pausing the
+   hero glow while it is off-screen. Deliberately separate from the app
+   script — it only observes the DOM, so tools, routing and ads keep working
+   exactly as before if anything here is unsupported. */
+(function(){
+  "use strict";
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced)return; /* nothing hidden, no ripple: the page is simply still */
+
+  /* ---- hero glow rests while nobody can see it ---- */
+  var hero=document.querySelector(".hero");
+  if(hero&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      hero.classList.toggle("fx-paused",!es[0].isIntersecting);
+    }).observe(hero);
+  }
+
+  /* ---- scroll reveal ---- */
+  if("IntersectionObserver" in window){
+    var SEL=".card,.sx-suite,.why .w,.sec-head,.ad:not(.ad-anchor)";
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        io.unobserve(e.target);
+        e.target.classList.add("fx-in");
+        /* hand transform back to the hover transition once settled */
+        var d=parseInt(e.target.style.getPropertyValue("--fx-d"),10)||0;
+        setTimeout(function(){
+          e.target.classList.remove("fx-rv","fx-in");
+          e.target.style.removeProperty("--fx-d");
+        },820+d); /* the badge stamp finishes last */
+      });
+    },{rootMargin:"40px 0px -2% 0px",threshold:0});
+    function scan(){
+      var counters=new WeakMap();
+      document.querySelectorAll(SEL).forEach(function(el){
+        if(el.dataset.fx)return;
+        el.dataset.fx="1";
+        /* stagger within each grid: suites step across their 3-card row,
+           tool cards step gently, everything else just fades up */
+        var parent=el.parentElement||document.body;
+        var i=counters.get(parent)||0; counters.set(parent,i+1);
+        var delay=0;
+        if(el.classList.contains("sx-suite"))delay=(i%3)*130+Math.floor(i/3)*80;
+        else if(el.classList.contains("card"))delay=(i%4)*65;
+        else if(el.classList.contains("w"))delay=(i%4)*85;
+        if(delay)el.style.setProperty("--fx-d",delay+"ms");
+        el.classList.add("fx-rv");
+        io.observe(el);
+      });
+    }
+    scan();
+    /* grids re-render on search, category and favorites changes. Watch for
+       new elements only — text updates from timers and calculators never
+       trigger a rescan — and batch bursts into one pass. */
+    var queued=false;
+    new MutationObserver(function(muts){
+      if(queued)return;
+      for(var i=0;i<muts.length;i++){
+        var nodes=muts[i].addedNodes;
+        for(var j=0;j<nodes.length;j++){
+          var n=nodes[j];
+          if(n.nodeType===1&&(n.matches&&n.matches(SEL)||n.querySelector&&n.querySelector(SEL))){
+            queued=true;
+            requestAnimationFrame(function(){queued=false;scan();});
+            return;
+          }
+        }
+      }
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+
+  /* ---- button ripple, one delegated listener for the whole page ---- */
+  document.addEventListener("pointerdown",function(e){
+    var b=e.target.closest&&e.target.closest(".btn,.cat-btn,.chip");
+    if(!b||b.disabled)return;
+    var r=b.getBoundingClientRect();
+    if(!r.width)return;
+    var size=Math.max(r.width,r.height)*2.2;
+    var s=document.createElement("span");
+    s.className="fx-ripple"; s.setAttribute("aria-hidden","true");
+    s.style.width=s.style.height=size+"px";
+    /* keyboard and assistive clicks report 0,0 — ripple from the centre */
+    var x=e.clientX?e.clientX-r.left:r.width/2;
+    var y=e.clientY?e.clientY-r.top:r.height/2;
+    s.style.left=x+"px"; s.style.top=y+"px";
+    b.appendChild(s);
+    setTimeout(function(){s.remove();},600);
+  },{passive:true});
+})();
+
+
+/* Welcome card: one small springy hello in the corner, once, on a first
+   visit to the home page. It is deliberately not a modal — nothing dims,
+   nothing blocks a tap, focus stays where it was, and the page underneath
+   keeps working. Closing it or using either button remembers the choice on
+   this device, the same way the theme and design pickers do, so it never
+   comes back. It also stays away from tool and category links people
+   arrive on directly, because they already know what they came for. */
+(function(){
+  "use strict";
+  var KEY="toolspy-welcome-seen";
+  try{if(localStorage.getItem(KEY)==="1")return}catch(e){}
+  if(document.documentElement.classList.contains("static-page"))return;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function remember(){try{localStorage.setItem(KEY,"1")}catch(e){}}
+  function show(){
+    /* check again at show time: a fast tap may already have opened a tool */
+    if(typeof currentView!=="undefined"&&currentView.kind!=="home")return;
+    var home=document.getElementById("homeView");
+    if(!home||home.style.display==="none"||document.querySelector(".pop-welcome"))return;
+    var count=(typeof TOOLS!=="undefined"&&TOOLS.length)?TOOLS.length:122;
+    var el=document.createElement("aside");
+    el.className="pop-welcome";
+    el.setAttribute("aria-label","Welcome to ToolSpy");
+    el.innerHTML=
+      '<button type="button" class="pw-close" aria-label="Close welcome message">&times;</button>'
+      +'<div class="pw-top"><span class="pw-mark" aria-hidden="true">'
+      +'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#16250a" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></span>'
+      +'<h2>Welcome to ToolSpy</h2></div>'
+      +'<p><b>'+count+' free tools</b> run right in your browser — no sign-up, and your files never leave your device.</p>'
+      +'<p class="pw-tip">Tip: the layers button up top changes the whole design, and the colour wheel beside it changes the theme.</p>'
+      +'<div class="pw-actions"><button type="button" class="btn primary" data-pw="explore">Explore tools</button>'
+      +'<a class="btn pw-ghost" href="/p/image-to-text.html" data-pw="ocr">Try Image to Text</a></div>';
+    document.body.appendChild(el);
+
+    var gone=false;
+    function dismiss(){
+      if(gone)return; gone=true; remember();
+      document.removeEventListener("keydown",onKey);
+      window.removeEventListener("scroll",onScroll);
+      if(reduced){el.remove();return}
+      el.classList.add("pop-bye");
+      setTimeout(function(){el.remove()},320);
+    }
+    function onKey(e){if(e.key==="Escape")dismiss()}
+    document.addEventListener("keydown",onKey);
+    function onScroll(){if(window.scrollY>(window.innerWidth<=760?240:900))dismiss()}
+    window.addEventListener("scroll",onScroll,{passive:true});
+    el.querySelector(".pw-close").addEventListener("click",dismiss);
+    el.querySelector('[data-pw="explore"]').addEventListener("click",function(){
+      dismiss();
+      var sec=document.getElementById("popularSec");
+      if(sec)sec.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+    });
+    /* the page's own link handler opens the tool in-app; this only has to
+       remember the choice and clear the card out of the way first */
+    el.querySelector('[data-pw="ocr"]').addEventListener("click",dismiss);
+  }
+  /* let the hero finish settling first, so the hello reads as a second
+     beat instead of competing with everything else on load */
+  setTimeout(show,1150);
+})();
+
+}
